@@ -32,6 +32,12 @@ export type ValistheaRealm =
 
 export type StoryStepKind = 'main' | 'cutoff' | 'boss' | 'side' | 'dlc' | 'ng-plus';
 
+export interface StagePickupEntry {
+  item: string;
+  location: string;
+  category?: string;
+}
+
 export interface StoryStep {
   id: string;
   title: string;
@@ -41,6 +47,7 @@ export interface StoryStep {
   kind: StoryStepKind;
   details: string;
   tactics?: string[];
+  stagePickups?: StagePickupEntry[];
   checkIds?: string[];
   missable?: boolean;
   linkedEnemyIds?: string[];
@@ -50,6 +57,8 @@ export interface StoryStep {
   linkedTrialIds?: string[];
   linkedCuriosityIds?: string[];
 }
+
+export type WalkthroughStep = StoryStep;
 
 export interface StoryActEntry {
   act: number;
@@ -224,6 +233,51 @@ export interface CombatEnemyEntry {
   telegraphs: string;
   staggerAndCounterTips: string;
   tags: ScopeTag[];
+}
+
+export type BestiarySpecies =
+  | 'Humanoid'
+  | 'Goblin'
+  | 'Beast'
+  | 'Plant'
+  | 'Insect'
+  | 'Avian'
+  | 'Aquatic'
+  | 'Dragon'
+  | 'Demon'
+  | 'Fallen Automaton'
+  | 'Eikon';
+
+export interface FullBestiaryEntry {
+  id: string;
+  name: string;
+  species: BestiarySpecies;
+  staggerable: boolean;
+  notoriousMark: boolean;
+  quests: string;
+  drops: string;
+  dropEnemies?: string[];
+  actionSummary: string;
+  ffSummary: string;
+  abilities: string[];
+  notes: string;
+  spoilerName?: string;
+  tags: ScopeTag[];
+}
+
+export interface ShopStockRow {
+  item: string;
+  type: string;
+  cost: string;
+  available: string;
+}
+
+export interface ShopEntry {
+  id: string;
+  name: string;
+  location: string;
+  notes: string;
+  items: ShopStockRow[];
 }
 
 export interface EikonCodexEntry {

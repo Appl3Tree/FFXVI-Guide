@@ -2,6 +2,7 @@ import { AP_FARMING_GUIDE, COMBAT_ENEMIES, EIKON_CODEX } from '../data/bestiaryA
 import { ARCADE_ULTIMANIAC_NOTE, CHRONOLITH_TRIALS, KAIROS_GATE_GUIDE, MEDALS_OF_VALOR } from '../data/chronolithsAndKairos';
 import { FFXVI_ACHIEVEMENTS, FFXVI_GEAR, LIMITED_MATERIALS_AND_SHOPS, NG_PLUS_CARRYOVER_GUIDE } from '../data/forgeAndTrophies';
 import { FULL_INVENTORY } from '../data/fullInventory';
+import { FULL_BESTIARY, VALISTHEA_SHOPS } from '../data/fullBestiaryAndShops';
 import { NOTORIOUS_MARKS } from '../data/notoriousMarks';
 import { SIDE_QUESTS } from '../data/sideQuests';
 import { STORY_WALKTHROUGH } from '../data/storyWalkthrough';
@@ -122,6 +123,26 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       enemy.questOrLocation, enemy.category, enemy.tags,
       `${enemy.realm} ${spoilerSafe ? '' : `${enemy.telegraphs} ${enemy.staggerAndCounterTips} ${enemy.keyDrops ?? ''}`}`);
   }
+  for (const foe of FULL_BESTIARY) {
+    const rawTitle = spoilerSafe ? foe.spoilerName ?? foe.name : foe.name;
+    const primaryLoc = (foe.actionSummary || foe.ffSummary).split(';')[0]?.trim() ?? '';
+    const subtitleParts = [
+      foe.species,
+      foe.notoriousMark ? 'Notorious Mark' : foe.staggerable ? 'Staggerable' : 'Regular Foe',
+      foe.quests || primaryLoc,
+    ].filter(Boolean);
+    add(
+      'bestiary',
+      foe.id,
+      rawTitle,
+      subtitleParts.join(' · '),
+      `Bestiary · ${foe.species}`,
+      foe.tags,
+      spoilerSafe
+        ? `${foe.species} ${foe.quests} ${foe.drops} ${foe.staggerable ? 'staggerable' : ''} ${foe.notoriousMark ? 'notorious mark' : ''}`
+        : `${foe.species} ${foe.quests} ${foe.drops} ${foe.actionSummary} ${foe.ffSummary} ${foe.abilities.join(' ')} ${foe.notes}`,
+    );
+  }
   for (const eikon of EIKON_CODEX) {
     add('bestiary', eikon.id, spoilerSafe ? eikon.spoilerSafeName ?? eikon.name : eikon.name,
       `${eikon.element} · ${eikon.feat}`, 'Eikon Codex', eikon.tags,
@@ -137,6 +158,18 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   for (const material of LIMITED_MATERIALS_AND_SHOPS) {
     add('forge-trophies', material.id, material.name, material.supplyOrRealm,
       material.kind, material.tags, spoilerSafe ? '' : `${material.sourcesOrStock} ${material.warningOrTip}`);
+  }
+  for (const shop of VALISTHEA_SHOPS) {
+    const stockNames = shop.items.map((row) => row.item).join(' ');
+    add(
+      'forge-trophies',
+      shop.id,
+      shop.name,
+      `${shop.location} · ${shop.items.length} items`,
+      'Merchant Shop',
+      shop.id === 'shop-17' ? ['dlc'] : ['base'],
+      `shop merchant vendor ${shop.location} ${stockNames} ${spoilerSafe ? '' : shop.notes}`,
+    );
   }
   for (const item of FULL_INVENTORY) {
     add(

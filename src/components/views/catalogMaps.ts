@@ -5,7 +5,7 @@ import { CHRONOLITH_TRIALS } from '../../data/chronolithsAndKairos';
 import { FFXVI_ACHIEVEMENTS, FFXVI_GEAR } from '../../data/forgeAndTrophies';
 import { NOTORIOUS_MARKS } from '../../data/notoriousMarks';
 import { SIDE_QUESTS } from '../../data/sideQuests';
-import { WALL_CURIOSITIES } from '../../data/wallAndRolls';
+import { ORCHESTRION_ROLLS, WALL_CURIOSITIES } from '../../data/wallAndRolls';
 import type {
   AchievementEntry,
   ChronolithTrialEntry,
@@ -13,6 +13,7 @@ import type {
   CuriosityEntry,
   GearEntry,
   NotoriousMarkEntry,
+  OrchestrionRollEntry,
   SideQuestEntry,
 } from '../../types/guide';
 
@@ -23,6 +24,7 @@ let gearMap: Map<string, GearEntry> | undefined;
 let trialMap: Map<string, ChronolithTrialEntry> | undefined;
 let curiosityMap: Map<string, CuriosityEntry> | undefined;
 let achievementMap: Map<string, AchievementEntry> | undefined;
+let rollMap: Map<string, OrchestrionRollEntry> | undefined;
 let idToNameMap: Map<string, string> | undefined;
 let preTimeskipQuestsCache: SideQuestEntry[] | undefined;
 
@@ -54,6 +56,10 @@ export function getAchievementMap(): ReadonlyMap<string, AchievementEntry> {
   return (achievementMap ??= new Map(FFXVI_ACHIEVEMENTS.map((a) => [a.id, a])));
 }
 
+export function getRollMap(): ReadonlyMap<string, OrchestrionRollEntry> {
+  return (rollMap ??= new Map(ORCHESTRION_ROLLS.map((r) => [r.id, r])));
+}
+
 export function getPreTimeskipQuests(): readonly SideQuestEntry[] {
   return (preTimeskipQuestsCache ??= SIDE_QUESTS.filter((q) => Boolean(q.missable)));
 }
@@ -64,6 +70,7 @@ export function getIdToDisplayNameMap(): ReadonlyMap<string, string> {
   for (const q of SIDE_QUESTS) map.set(q.id, q.title);
   for (const m of NOTORIOUS_MARKS) map.set(m.id, m.name);
   for (const c of WALL_CURIOSITIES) map.set(c.id, c.name);
+  for (const r of ORCHESTRION_ROLLS) map.set(r.id, r.title);
   for (const t of CHRONOLITH_TRIALS) map.set(t.id, t.chronolithName);
   for (const g of FFXVI_GEAR) map.set(g.id, g.name);
   for (const e of COMBAT_ENEMIES) map.set(e.id, e.name);

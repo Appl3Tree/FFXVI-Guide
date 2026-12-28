@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Flame, Search, Shield, Sparkles } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Flame, Search, Shield, Sparkles } from 'lucide-react';
 import {
   AP_FARMING_GUIDE,
   COMBAT_ENEMIES,
   EIKON_CODEX,
 } from '../../data/bestiaryAndEikons';
+import { BESTIARY_SPECIES, FULL_BESTIARY } from '../../data/fullBestiaryAndShops';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
+import type { BestiarySpecies } from '../../types/guide';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { cleanDisplayText } from '../ui/prose';
@@ -24,13 +26,24 @@ interface BestiaryEikonsViewProps {
   onNavigationConsumed: (nonce: number) => void;
 }
 
-type BestiaryTab = 'bestiary' | 'eikons';
-const BESTIARY_TAB_IDS: readonly BestiaryTab[] = ['bestiary', 'eikons'];
+type BestiaryTab = 'bestiary' | 'full-bestiary' | 'eikons';
+const BESTIARY_TAB_IDS: readonly BestiaryTab[] = ['bestiary', 'full-bestiary', 'eikons'];
+const FULL_BESTIARY_PAGE_SIZE = 40;
 
 const ENEMY_CATEGORY_COUNTS = new Map<string, number>();
 for (const e of COMBAT_ENEMIES) {
   ENEMY_CATEGORY_COUNTS.set(e.category, (ENEMY_CATEGORY_COUNTS.get(e.category) ?? 0) + 1);
 }
+
+const SPECIES_COUNTS = new Map<BestiarySpecies, number>();
+let STAGGERABLE_FOE_COUNT = 0;
+let NOTORIOUS_FOE_COUNT = 0;
+for (const f of FULL_BESTIARY) {
+  SPECIES_COUNTS.set(f.species, (SPECIES_COUNTS.get(f.species) ?? 0) + 1);
+  if (f.staggerable) STAGGERABLE_FOE_COUNT += 1;
+  if (f.notoriousMark) NOTORIOUS_FOE_COUNT += 1;
+}
+
 const BASE_EIKON_COUNT = EIKON_CODEX.filter((e) => !e.isDlc).length;
 const DLC_EIKON_COUNT = EIKON_CODEX.length - BASE_EIKON_COUNT;
 
@@ -45,6 +58,10 @@ export function BestiaryEikonsView({
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [realmFilter, setRealmFilter] = useState<string>('all');
   const [medalOnly, setMedalOnly] = useState(false);
+  const [speciesFilter, setSpeciesFilter] = useState<'all' | BestiarySpecies>('all');
+  const [staggerOnly, setStaggerOnly] = useState(false);
+  const [notoriousOnly, setNotoriousOnly] = useState(false);
+  const [fullVisibleCount, setFullVisibleCount] = useState(FULL_BESTIARY_PAGE_SIZE);
   const [eikonEdition, setEikonEdition] = useState<'all' | 'base' | 'dlc'>('all');
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
 
@@ -79,25 +96,66 @@ export function BestiaryEikonsView({
       return undefined;
     }
 
-    const targetTab: BestiaryTab =
-      anchorId === 'ap-farming' || anchorId.startsWith('eikon-') ? 'eikons' : 'bestiary';
+    const targetTab: BestiaryTab = anchorId.startsWith('foe-')
+      ? 'full-bestiary'
+      : anchorId === 'ap-farming' || anchorId.startsWith('eikon-')
+        ? 'eikons'
+        : 'bestiary';
 
     setQuery('');
     setCategoryFilter('all');
     setRealmFilter('all');
     setMedalOnly(false);
+    setSpeciesFilter('all');
+    setStaggerOnly(false);
+    setNotoriousOnly(false);
     setEikonEdition('all');
     setHighlightedAnchorId(anchorId);
 
-    if (activeTab !== targetTab) {
+    if (targetTab === 'full-bestiary') {
+      const targetIdx = FULL_BESTIARY.findIndex((entry) => entry.id === anchorId);
+      const neededCount =
+        targetIdx >= 0
+          ? Math.ceil((targetIdx + 1) / FULL_BESTIARY_PAGE_SIZE) * FULL_BESTIARY_PAGE_SIZE
+          : FULL_BESTIARY_PAGE_SIZE;
+      if (activeTab !== 'full-bestiary') {
+        setFullVisibleCount((prev) => Math.max(prev, neededCount));
+        setActiveTab('full-bestiary');
+        return undefined;
+      }
+      if (neededCount > fullVisibleCount) {
+        setFullVisibleCount(neededCount);
+        return undefined;
+      }
+    } else if (activeTab !== targetTab) {
       setActiveTab(targetTab);
       return undefined;
     }
 
-    return scheduleAnchorFocus(anchorId, () =>
-      onNavigationConsumed(navigationRequest.nonce),
+    return scheduleAnchorFocus(
+      anchorId,
+      () => onNavigationConsumed(navigationRequest.nonce),
+      { fallbackId: `bestiary-panel-${targetTab}` },
     );
-  }, [navigationRequest, activeTab, onNavigationConsumed]);
+  }, [navigationRequest, activeTab, fullVisibleCount, onNavigationConsumed]);
+
+  // Precomputed spoiler-safe search haystack across all 638 Bestiary foes
+  const fullBestiarySearchIndex = useMemo(
+    () =>
+      FULL_BESTIARY.map((foe) => {
+        const displayName = spoilerSafe
+          ? (foe.spoilerName ?? foe.name)
+          : `${foe.name} ${foe.spoilerName ?? ''}`;
+        const raw = spoilerSafe
+          ? `${displayName} ${foe.species} ${foe.quests} ${foe.drops} ${foe.actionSummary} ${foe.ffSummary}`
+          : `${displayName} ${foe.species} ${foe.quests} ${foe.drops} ${foe.actionSummary} ${foe.ffSummary} ${foe.abilities.join(' ')} ${foe.notes}`;
+        return {
+          foe,
+          hay: cleanDisplayText(raw, spoilerSafe).toLowerCase(),
+        };
+      }),
+    [spoilerSafe],
+  );
 
   const scopesNarrowed = activeScopes.length < ALL_SCOPES.length;
 
@@ -139,6 +197,32 @@ export function BestiaryEikonsView({
     spoilerSafe,
   ]);
 
+  const filteredFullBestiary = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return fullBestiarySearchIndex
+      .filter(({ foe, hay }) => {
+        if (foe.id === highlightedAnchorId) return true;
+        if (speciesFilter !== 'all' && foe.species !== speciesFilter) return false;
+        if (staggerOnly && !foe.staggerable) return false;
+        if (notoriousOnly && !foe.notoriousMark) return false;
+        if (q && !hay.includes(q)) return false;
+        return true;
+      })
+      .map(({ foe }) => foe);
+  }, [
+    fullBestiarySearchIndex,
+    query,
+    speciesFilter,
+    staggerOnly,
+    notoriousOnly,
+    highlightedAnchorId,
+  ]);
+
+  const visibleFullBestiary = useMemo(
+    () => filteredFullBestiary.slice(0, fullVisibleCount),
+    [filteredFullBestiary, fullVisibleCount],
+  );
+
   const filteredEikons = useMemo(() => {
     const q = query.trim().toLowerCase();
     const baseFiltered = EIKON_CODEX.filter((eikon) => {
@@ -167,6 +251,7 @@ export function BestiaryEikonsView({
 
   const tabs: readonly { id: BestiaryTab; label: string }[] = [
     { id: 'bestiary', label: `Combat Bestiary (${COMBAT_ENEMIES.length})` },
+    { id: 'full-bestiary', label: `Full Bestiary (${FULL_BESTIARY.length})` },
     { id: 'eikons', label: `Eikon Codex (${EIKON_CODEX.length}) & AP Farming` },
   ];
 
@@ -379,6 +464,299 @@ export function BestiaryEikonsView({
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* TAB 2: FULL 638-ENTRY BESTIARY */}
+      {activeTab === 'full-bestiary' && (
+        <div
+          id="bestiary-panel-full-bestiary"
+          role="tabpanel"
+          aria-labelledby="bestiary-tab-full-bestiary"
+          tabIndex={-1}
+          className="space-y-4"
+        >
+          <div className="xvi-grimoire space-y-3 p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 min-w-[220px]">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                  }}
+                  placeholder="Search all 638 foes by name, species, quest, drop, or location…"
+                  aria-label="Filter Full Bestiary"
+                  className="xvi-control w-full py-2 pl-9 pr-3 text-sm"
+                />
+              </div>
+
+              <select
+                aria-label="Filter by species"
+                value={speciesFilter}
+                onChange={(e) => {
+                  setSpeciesFilter(e.target.value as 'all' | BestiarySpecies);
+                  setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                }}
+                className="xvi-control px-3 py-2 text-xs font-medium"
+              >
+                <option value="all">All 11 Species ({FULL_BESTIARY.length})</option>
+                {BESTIARY_SPECIES.map((sp) => (
+                  <option key={sp} value={sp}>
+                    {sp} ({SPECIES_COUNTS.get(sp) ?? 0})
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                aria-pressed={staggerOnly}
+                onClick={() => {
+                  setStaggerOnly((prev) => !prev);
+                  setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                }}
+                className={`xvi-touch-target rounded-[2px] border px-3 py-2 text-xs font-semibold ${
+                  staggerOnly
+                    ? 'xvi-badge-gold'
+                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                }`}
+              >
+                Staggerable ({STAGGERABLE_FOE_COUNT})
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={notoriousOnly}
+                onClick={() => {
+                  setNotoriousOnly((prev) => !prev);
+                  setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                }}
+                className={`xvi-touch-target rounded-[2px] border px-3 py-2 text-xs font-semibold ${
+                  notoriousOnly
+                    ? 'xvi-badge-ember'
+                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                }`}
+              >
+                Notorious Marks ({NOTORIOUS_FOE_COUNT})
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick species filter">
+              <button
+                type="button"
+                aria-pressed={speciesFilter === 'all'}
+                onClick={() => {
+                  setSpeciesFilter('all');
+                  setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                }}
+                className={`xvi-touch-target rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                  speciesFilter === 'all'
+                    ? 'xvi-btn-active'
+                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                All ({FULL_BESTIARY.length})
+              </button>
+              {BESTIARY_SPECIES.map((sp) => {
+                const active = speciesFilter === sp;
+                return (
+                  <button
+                    key={sp}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSpeciesFilter(sp);
+                      setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                    }}
+                    className={`xvi-touch-target rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'xvi-btn-active'
+                        : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {sp} ({SPECIES_COUNTS.get(sp) ?? 0})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+            <p className="font-semibold tabular-nums">
+              Showing {visibleFullBestiary.length} of {filteredFullBestiary.length} matching foes (
+              {FULL_BESTIARY.length} total across 11 species)
+            </p>
+            {(query || speciesFilter !== 'all' || staggerOnly || notoriousOnly) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setSpeciesFilter('all');
+                  setStaggerOnly(false);
+                  setNotoriousOnly(false);
+                  setFullVisibleCount(FULL_BESTIARY_PAGE_SIZE);
+                }}
+                className="xvi-touch-target inline-flex items-center px-2 font-semibold text-[var(--accent-aether-strong)] underline-offset-2 hover:underline"
+              >
+                Reset bestiary filters
+              </button>
+            )}
+          </div>
+
+          {visibleFullBestiary.length === 0 ? (
+            <div className="xvi-grimoire p-6 text-center text-sm text-[var(--text-secondary)]">
+              No bestiary entries match your current filters.
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {visibleFullBestiary.map((foe) => {
+                const isHighlighted = highlightedAnchorId === foe.id;
+                const hasExpandableDetails = foe.abilities.length > 0 || Boolean(foe.notes);
+                return (
+                  <article
+                    key={foe.id}
+                    id={foe.id}
+                    tabIndex={-1}
+                    className={`xvi-grimoire space-y-2 p-3.5 sm:p-4 ${
+                      isHighlighted ? 'xvi-target-highlight' : ''
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                          {foe.species}
+                        </span>
+                        {foe.staggerable && (
+                          <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            Staggerable
+                          </span>
+                        )}
+                        {foe.notoriousMark && (
+                          <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            Notorious Mark
+                          </span>
+                        )}
+                        {foe.tags.includes('dlc') && (
+                          <span className="xvi-badge-aether rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            DLC
+                          </span>
+                        )}
+                        {!foe.tags.includes('base') &&
+                          !foe.tags.includes('dlc') &&
+                          foe.tags.includes('ng-plus') && (
+                            <span className="xvi-badge-aether rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                              FF Mode
+                            </span>
+                          )}
+                        <h3 className="font-grimoire text-lg font-bold leading-snug text-[var(--text-primary)] sm:text-xl">
+                          <SpoilerRevealTitle
+                            safeText={foe.spoilerName ?? foe.name}
+                            realText={foe.name}
+                            itemLabel={foe.species}
+                          />
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                      {foe.quests && (
+                        <p>
+                          <strong className="font-semibold text-[var(--text-primary)]">
+                            Quests:{' '}
+                          </strong>
+                          <SpoilerText text={foe.quests} />
+                        </p>
+                      )}
+                      {foe.drops && (
+                        <p>
+                          <strong className="font-semibold text-[var(--accent-gold-strong)]">
+                            Drops:{' '}
+                          </strong>
+                          <SpoilerText text={foe.drops} />
+                        </p>
+                      )}
+                      {foe.actionSummary && (
+                        <p>
+                          <strong className="font-semibold text-[var(--text-primary)]">
+                            Action / Story Mode:{' '}
+                          </strong>
+                          <SpoilerText text={foe.actionSummary} />
+                        </p>
+                      )}
+                      {foe.ffSummary && (
+                        <p className="text-[var(--accent-gold-strong)]">
+                          <strong className="font-semibold">Final Fantasy Mode: </strong>
+                          <SpoilerText text={foe.ffSummary} />
+                        </p>
+                      )}
+                    </div>
+
+                    {hasExpandableDetails && (
+                      <details open={isHighlighted} className="xvi-disclosure">
+                        <summary className="flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                          <span>
+                            Abilities ({foe.abilities.length})
+                            {foe.notes ? ' & Combat Notes' : ''}
+                          </span>
+                          <ChevronDown
+                            className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                            aria-hidden="true"
+                          />
+                        </summary>
+                        <div className="space-y-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                          {foe.abilities.length > 0 && (
+                            <p>
+                              <strong className="font-semibold text-[var(--text-primary)]">
+                                Moveset:{' '}
+                              </strong>
+                              <SpoilerText text={foe.abilities.join(', ')} />
+                            </p>
+                          )}
+                          {foe.notes && (
+                            <p>
+                              <strong className="font-semibold text-[var(--accent-gold-strong)]">
+                                Notes:{' '}
+                              </strong>
+                              <SpoilerText text={foe.notes} />
+                            </p>
+                          )}
+                        </div>
+                      </details>
+                    )}
+                  </article>
+                );
+              })}
+
+              {visibleFullBestiary.length < filteredFullBestiary.length && (
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setFullVisibleCount((c) => c + FULL_BESTIARY_PAGE_SIZE)}
+                    className="xvi-btn-active xvi-touch-target rounded-[2px] border px-4 py-2 text-xs font-semibold"
+                  >
+                    Show{' '}
+                    {Math.min(
+                      FULL_BESTIARY_PAGE_SIZE,
+                      filteredFullBestiary.length - visibleFullBestiary.length,
+                    )}{' '}
+                    More ({filteredFullBestiary.length - visibleFullBestiary.length} remaining)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFullVisibleCount(filteredFullBestiary.length)}
+                    className="xvi-btn-ghost xvi-touch-target rounded-[2px] border px-4 py-2 text-xs font-semibold"
+                  >
+                    Show All ({filteredFullBestiary.length})
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 

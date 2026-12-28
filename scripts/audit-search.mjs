@@ -10,6 +10,7 @@ const guide = await loadGuide([
   'data/chronolithsAndKairos',
   'data/wallAndRolls',
   'data/bestiaryAndEikons',
+  'data/fullBestiaryAndShops',
   'data/forgeAndTrophies',
   'data/fullInventory',
 ]);
@@ -48,12 +49,14 @@ const validAnchorsByView = {
   ]),
   bestiary: new Set([
     ...guide.COMBAT_ENEMIES.map((e) => e.id),
+    ...guide.FULL_BESTIARY.map((f) => f.id),
     ...guide.EIKON_CODEX.map((e) => e.id),
     'ap-farming',
   ]),
   'forge-trophies': new Set([
     ...guide.FFXVI_GEAR.map((g) => g.id),
     ...guide.LIMITED_MATERIALS_AND_SHOPS.map((m) => m.id),
+    ...guide.VALISTHEA_SHOPS.map((s) => s.id),
     ...guide.FULL_INVENTORY.map((i) => i.id),
     ...guide.FFXVI_ACHIEVEMENTS.map((a) => a.id),
     'ng-plus',
@@ -65,7 +68,7 @@ for (const [mode, index] of [
   ['safe', safe],
   ['full', full],
 ]) {
-  check(index.length >= 740, `[${mode}] Expected 740+ search items, got ${index.length}`);
+  check(index.length >= 1390, `[${mode}] Expected 1390+ search items, got ${index.length}`);
   check(
     index.filter((i) => i.targetAnchorId?.startsWith('sq-')).length === 87,
     `[${mode}] Expected 87 side quest search items`,
@@ -77,6 +80,14 @@ for (const [mode, index] of [
   check(
     index.filter((i) => i.targetAnchorId?.startsWith('inv-')).length === 284,
     `[${mode}] Expected 284 Full Inventory search items`,
+  );
+  check(
+    index.filter((i) => i.targetAnchorId?.startsWith('foe-')).length === 638,
+    `[${mode}] Expected 638 Full Bestiary search items`,
+  );
+  check(
+    index.filter((i) => i.targetAnchorId?.startsWith('shop-')).length === 17,
+    `[${mode}] Expected 17 Valisthea Shop search items`,
   );
   const seen = new Set();
   const coveredViews = new Set();
@@ -115,6 +126,7 @@ const spoilerLeakPatterns = [
   [/\bBarnabas\b/i, 'Barnabas'],
   [/\bDion\b/i, 'Dion'],
   [/\bHugo\b/i, 'Hugo'],
+  [/\bKupka\b/i, 'Kupka'],
   [/\bBenedikta\b/i, 'Benedikta'],
   [/\bCid's\s+death\b/i, "Cid's death"],
   [/\bMythos\b/i, 'Mythos'],
@@ -172,6 +184,10 @@ for (const [query, expectedView, expectedTitlePart] of [
   ['Eludium Belt', 'forge-trophies', 'Eludium Belt'],
   ['Last Elixir', 'forge-trophies', 'Last Elixir'],
   ["One Man's Treasure", 'forge-trophies', 'One Man'],
+  ['Master Tonberry', 'bestiary', 'Master Tonberry'],
+  ['Tonberry King', 'bestiary', 'Tonberry King'],
+  ['Nadena', 'forge-trophies', 'Nadena'],
+  ['Charon', 'forge-trophies', 'Charon'],
 ]) {
   const results = guide.runSearch(safe, query, 10);
   check(

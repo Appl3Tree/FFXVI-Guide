@@ -354,6 +354,21 @@ export default function App() {
     setNavigationRequest((prev) => (prev && prev.nonce === nonce ? null : prev));
   }, []);
 
+  const handleNavigateToTarget = useCallback(
+    (view: ActiveView, anchorId: string) => {
+      setActiveView(view);
+      setUserOverlay(null);
+      navNonceRef.current += 1;
+      setNavigationRequest({
+        view,
+        anchorId,
+        nonce: navNonceRef.current,
+      });
+      setLiveAnnouncement('Navigated to linked encyclopedia entry.');
+    },
+    [],
+  );
+
   const activeTabMeta = NAV_TABS.find((t) => t.id === activeView) ?? NAV_TABS[0]!;
   const syncLabel = getCompactSyncLabel(syncStatus, Boolean(user));
   const hasSyncAlert = syncStatus === 'conflict' || syncStatus === 'error';
@@ -626,6 +641,7 @@ export default function App() {
                 <ForgeGearNgPlusView
                   navigationRequest={navigationRequest}
                   onNavigationConsumed={handleNavigationConsumed}
+                  onNavigateToTarget={handleNavigateToTarget}
                 />
               )}
             </Suspense>

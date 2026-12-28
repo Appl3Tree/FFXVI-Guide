@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import {
   CRITICAL_CUTOFF_WATCHLIST,
-  ORCHESTRION_TOTAL_COUNT,
   STORY_ACT_META,
   VALISTHEA_PRIMER_GUIDE,
 } from '../../data/actMeta';
@@ -150,9 +149,17 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
       view: 'collectibles',
     },
     {
+      label: 'Orchestrion Rolls',
+      value: `${summary.rollsDone} / ${summary.rollsTotal}`,
+      note: 'Zero missable',
+      view: 'collectibles',
+    },
+    {
       label: 'Trophies / Achievements',
       value: `${summary.allAchievementsDone} / ${summary.allAchievementsTotal}`,
-      note: summary.chroniclerDone ? 'Chronicler unlocked' : `${ORCHESTRION_TOTAL_COUNT} Rolls indexed`,
+      note: summary.chroniclerDone
+        ? 'Chronicler unlocked'
+        : `${summary.achievementsDone}/${summary.achievementsTotal} core`,
       view: 'forge-trophies',
     },
   ];

@@ -8,6 +8,8 @@ import {
   Eye,
   EyeOff,
   ListChecks,
+  Music,
+  Package,
   ShieldAlert,
   Swords,
 } from 'lucide-react';
@@ -22,6 +24,7 @@ import type {
   CuriosityEntry,
   GearEntry,
   NotoriousMarkEntry,
+  OrchestrionRollEntry,
   SideQuestEntry,
   StoryStep,
 } from '../../types/guide';
@@ -41,6 +44,7 @@ import {
   getIdToDisplayNameMap,
   getPreTimeskipQuests,
   getQuestMap,
+  getRollMap,
   getTrialMap,
 } from './catalogMaps';
 import {
@@ -179,6 +183,7 @@ export function StoryWalkthroughView({
 
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
   const [stepIndexOpen, setStepIndexOpen] = useState(false);
+  const [revealedScopedSteps, setRevealedScopedSteps] = useState<Record<string, boolean>>({});
 
   const activeActNum = state.preferences.activeAct;
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -192,6 +197,7 @@ export function StoryWalkthroughView({
   const gearMap = getGearMap();
   const trialMap = getTrialMap();
   const curiosityMap = getCuriosityMap();
+  const rollMap = getRollMap();
   const achievementMap = getAchievementMap();
   const idLookup = getIdToDisplayNameMap();
   const preTimeskipQuests = getPreTimeskipQuests();
@@ -272,8 +278,9 @@ export function StoryWalkthroughView({
       const checked = isChecked(step.id);
       if (hideCompleted && checked) {
         const unfinishedMissables = stepUnfinishedMissables.get(step.id) ?? [];
-        // Critical safety invariant: if a step is checked, unfinished missable tasks still stay visible!
-        return unfinishedMissables.length > 0;
+        const hasUncheckedStepTasks = step.checkIds?.some((id) => !isChecked(id)) ?? false;
+        // Critical safety invariant: NEVER hide a checked step while ANY of its checkIds or missables remains unchecked!
+        return unfinishedMissables.length > 0 || hasUncheckedStepTasks;
       }
       return true;
     });
@@ -646,8 +653,9 @@ export function StoryWalkthroughView({
             <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
               <span>
                 {hiddenCompletedStepCount} completed{' '}
-                {hiddenCompletedStepCount === 1 ? 'step' : 'steps'} hidden (steps with unfinished
-                missables and Point of No Return audits stay visible).
+                {hiddenCompletedStepCount === 1 ? 'step' : 'steps'} hidden (steps with any
+                unchecked checklist tasks, unfinished missables, and Point of No Return audits stay
+                visible).
               </span>
               <button
                 type="button"
@@ -708,6 +716,12 @@ export function StoryWalkthroughView({
                 .map((id) => curiosityMap.get(id))
                 .filter((c): c is CuriosityEntry => Boolean(c));
 
+              const allRolls: OrchestrionRollEntry[] = dedupeIds(
+                step.checkIds?.filter((id) => id.startsWith('roll-')),
+              )
+                .map((id) => rollMap.get(id))
+                .filter((r): r is OrchestrionRollEntry => Boolean(r));
+
               const allGear: GearEntry[] = dedupeIds(step.linkedGearIds)
                 .map((id) => gearMap.get(id))
                 .filter((g): g is GearEntry => Boolean(g));
@@ -718,48 +732,82 @@ export function StoryWalkthroughView({
                 .map((id) => achievementMap.get(id))
                 .filter((a): a is AchievementEntry => Boolean(a));
 
-              // Scope-filter optional items while NEVER hiding missables, crafting traps, or combat dossiers
+              const unfinishedCheckCount =
+                step.checkIds?.reduce((sum, id) => sum + (isChecked(id) ? 0 : 1), 0) ?? 0;
+              const stepScopeExpanded = Boolean(revealedScopedSteps[step.id]);
+
+              // Filter safety: NEVER hide unchecked items, missables, crafting traps, combat dossiers, or stage pickups!
+              // Only checked out-of-scope optional entries fold behind an inline one-click step reveal toggle.
               let filteredOutOptionalCount = 0;
 
               const visibleQuests = allQuests.filter((q) => {
-                if (q.missable && !isChecked(q.id)) return true;
-                if (q.missable) return true;
+                if (q.missable || !isChecked(q.id)) return true;
                 const keep = matchesScope(q.tags, activeScopes);
-                if (!keep) filteredOutOptionalCount += 1;
-                return keep;
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
               });
 
               const visibleHunts = allHunts.filter((h) => {
-                if (h.craftingCritical) return true;
+                if (h.craftingCritical || !isChecked(h.id)) return true;
                 const keep = matchesScope(h.tags, activeScopes);
-                if (!keep) filteredOutOptionalCount += 1;
-                return keep;
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
               });
 
               const visibleTrials = allTrials.filter((t) => {
+                if (!isChecked(t.id)) return true;
                 const keep = matchesScope(t.tags, activeScopes);
-                if (!keep) filteredOutOptionalCount += 1;
-                return keep;
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
               });
 
               const visibleCuriosities = allCuriosities.filter((c) => {
+                if (!isChecked(c.id)) return true;
                 const keep = matchesScope(c.tags, activeScopes);
-                if (!keep) filteredOutOptionalCount += 1;
-                return keep;
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
+              });
+
+              const visibleRolls = allRolls.filter((r) => {
+                if (!isChecked(r.id)) return true;
+                const keep = matchesScope(r.tags, activeScopes);
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
               });
 
               const visibleGear = allGear.filter((g) => {
                 if (g.craftTrapWarning) return true;
                 const keep = matchesScope(g.tags, activeScopes);
-                if (!keep) filteredOutOptionalCount += 1;
-                return keep;
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
               });
 
               const visibleAchievements = allAchievements.filter((a) => {
-                if (a.missable) return true;
+                if (a.missable || !isChecked(a.id)) return true;
                 const keep = matchesScope(a.tags, activeScopes);
-                if (!keep) filteredOutOptionalCount += 1;
-                return keep;
+                if (!keep) {
+                  filteredOutOptionalCount += 1;
+                  return stepScopeExpanded;
+                }
+                return true;
               });
 
               const safeStepTitle = cleanDisplayText(
@@ -857,6 +905,25 @@ export function StoryWalkthroughView({
                           {unfinishedMissables.length === 1 ? 'task remains' : 'tasks remain'}
                         </strong>{' '}
                         visible below so nothing expires by accident.
+                      </p>
+                    </div>
+                  )}
+                  {checked && unfinishedMissables.length === 0 && unfinishedCheckCount > 0 && (
+                    <div
+                      role="status"
+                      className="callout-gold mt-3 flex items-start gap-2 p-3 text-xs font-medium text-[var(--text-primary)]"
+                    >
+                      <ListChecks
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
+                        aria-hidden="true"
+                      />
+                      <p>
+                        Step checked, but{' '}
+                        <strong>
+                          {unfinishedCheckCount} unchecked{' '}
+                          {unfinishedCheckCount === 1 ? 'checklist item remains' : 'checklist items remain'}
+                        </strong>{' '}
+                        visible below.
                       </p>
                     </div>
                   )}
@@ -1022,6 +1089,49 @@ export function StoryWalkthroughView({
                           />
                         ))}
                       </div>
+                    )}
+
+                    {/* Stage & Field Coffer Pickups — ALWAYS VISIBLE */}
+                    {step.stagePickups && step.stagePickups.length > 0 && (
+                      <details className="xvi-disclosure">
+                        <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
+                          <span className="inline-flex items-center gap-2">
+                            <Package
+                              className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              Stage &amp; Field Coffer Pickups ({step.stagePickups.length})
+                            </span>
+                          </span>
+                          <ChevronDown
+                            className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                            aria-hidden="true"
+                          />
+                        </summary>
+                        <ul className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs">
+                          {step.stagePickups.map((pickup, pIdx) => (
+                            <li
+                              key={`${step.id}-pickup-${pIdx}`}
+                              className="space-y-0.5 py-2"
+                            >
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {pickup.category && (
+                                  <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                                    {pickup.category}
+                                  </span>
+                                )}
+                                <span className="font-semibold text-[var(--text-primary)]">
+                                  <SpoilerText text={pickup.item} idLookup={idLookup} />
+                                </span>
+                              </div>
+                              <p className="text-[var(--text-secondary)]">
+                                <SpoilerText text={pickup.location} idLookup={idLookup} />
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
                     )}
 
                     {/* 2. Inline Side Quests (deduplicated) */}
@@ -1241,6 +1351,77 @@ export function StoryWalkthroughView({
                       </div>
                     )}
 
+                    {/* 5b. Inline Orchestrion Rolls (checkable in place!) */}
+                    {visibleRolls.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          Orchestrion Rolls in This Step ({visibleRolls.length})
+                        </p>
+                        <ul className="space-y-1.5">
+                          {visibleRolls.map((roll) => {
+                            const rDone = isChecked(roll.id);
+                            return (
+                              <li
+                                key={roll.id}
+                                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5"
+                              >
+                                <div className="flex items-start gap-1">
+                                  <XviCheckbox
+                                    checked={rDone}
+                                    onChange={() => toggleChecked(roll.id)}
+                                    ariaLabel={`Mark Orchestrion Roll collected: ${cleanDisplayText(roll.title, spoilerSafe, idLookup)}`}
+                                  />
+                                  <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
+                                    <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                      <span className="flex flex-wrap items-center gap-1.5">
+                                        <Music
+                                          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]"
+                                          aria-hidden="true"
+                                        />
+                                        <span
+                                          className={
+                                            rDone ? 'text-[var(--text-muted)] line-through' : ''
+                                          }
+                                        >
+                                          #{roll.number} <SpoilerText text={roll.title} idLookup={idLookup} />
+                                        </span>
+                                        <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 text-[10px] font-semibold">
+                                          {roll.acquisitionType}
+                                        </span>
+                                        {roll.price && (
+                                          <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                                            {roll.price}
+                                          </span>
+                                        )}
+                                      </span>
+                                      <ChevronDown
+                                        className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                        aria-hidden="true"
+                                      />
+                                    </summary>
+                                    <div className="space-y-1 border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2 text-xs text-[var(--text-secondary)]">
+                                      <p>
+                                        <strong className="font-semibold text-[var(--text-primary)]">
+                                          Location:{' '}
+                                        </strong>
+                                        <SpoilerText text={roll.location} idLookup={idLookup} />
+                                      </p>
+                                      <p>
+                                        <strong className="font-semibold text-[var(--text-primary)]">
+                                          Unlock:{' '}
+                                        </strong>
+                                        <SpoilerText text={roll.unlockCondition} idLookup={idLookup} />
+                                      </p>
+                                    </div>
+                                  </details>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+
                     {/* 6. Inline Weapons, Armor & Accessories (sell traps expanded by default!) */}
                     {visibleGear.length > 0 && (
                       <div className="space-y-1.5">
@@ -1332,19 +1513,44 @@ export function StoryWalkthroughView({
                     )}
 
                     {filteredOutOptionalCount > 0 && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--text-muted)]">
                         <span>
-                          {filteredOutOptionalCount} optional{' '}
-                          {filteredOutOptionalCount === 1 ? 'entry' : 'entries'} outside active
-                          scope filter.
+                          {stepScopeExpanded
+                            ? `Showing ${filteredOutOptionalCount} scope-filtered step ${
+                                filteredOutOptionalCount === 1 ? 'item' : 'items'
+                              }.`
+                            : `${filteredOutOptionalCount} scope-filtered step ${
+                                filteredOutOptionalCount === 1 ? 'item' : 'items'
+                              } folded (unchecked tasks, combat dossiers & coffer pickups always stay visible).`}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
-                          className="xvi-btn-ghost xvi-touch-target px-3 py-2 text-xs font-semibold text-[var(--accent-gold-strong)]"
-                        >
-                          Show all scopes
-                        </button>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <button
+                            type="button"
+                            aria-pressed={stepScopeExpanded}
+                            onClick={() =>
+                              setRevealedScopedSteps((prev) => ({
+                                ...prev,
+                                [step.id]: !prev[step.id],
+                              }))
+                            }
+                            className="xvi-btn-active xvi-touch-target px-3 py-1.5 text-xs font-semibold"
+                          >
+                            {stepScopeExpanded
+                              ? `Hide ${filteredOutOptionalCount} scope-filtered step ${
+                                  filteredOutOptionalCount === 1 ? 'item' : 'items'
+                                }`
+                              : `Show ${filteredOutOptionalCount} scope-filtered step ${
+                                  filteredOutOptionalCount === 1 ? 'item' : 'items'
+                                }`}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+                            className="xvi-btn-ghost xvi-touch-target px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+                          >
+                            Show all scopes
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>

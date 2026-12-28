@@ -57,6 +57,7 @@ export const ALL_HUNT_IDS: string[] = numberedIds('hunt', 32, 2);
 export const ALL_CHRONOLITH_IDS: string[] = numberedIds('trial', 8, 2);
 export const ALL_CURIOSITY_IDS: string[] = numberedIds('cur', 25, 2);
 export const BASE_CURIOSITY_IDS: string[] = ALL_CURIOSITY_IDS.slice(0, 22);
+export const ALL_ORCHESTRION_ROLL_IDS: string[] = numberedIds('roll', 77, 2);
 
 export const CHRONICLER_ID = 'ach-16-01';
 export const ALL_ACHIEVEMENT_IDS: string[] = numberedIds('ach-16', 69, 2);
@@ -70,6 +71,7 @@ export const ALL_TRACKABLE_IDS: string[] = [
   ...ALL_HUNT_IDS,
   ...ALL_CHRONOLITH_IDS,
   ...ALL_CURIOSITY_IDS,
+  ...ALL_ORCHESTRION_ROLL_IDS,
   ...ALL_ACHIEVEMENT_IDS,
 ];
 
@@ -95,6 +97,9 @@ export interface ProgressSummary {
   curiositiesPercent: number;
   baseCuriositiesDone: number;
   baseCuriositiesTotal: number;
+  rollsDone: number;
+  rollsTotal: number;
+  rollsPercent: number;
   achievementsDone: number;
   achievementsTotal: number;
   achievementsPercent: number;
@@ -130,6 +135,7 @@ export function getProgressSummary(
   const chronolithsDone = countChecked(ALL_CHRONOLITH_IDS, checked);
   const curiositiesDone = countChecked(ALL_CURIOSITY_IDS, checked);
   const baseCuriositiesDone = countChecked(BASE_CURIOSITY_IDS, checked);
+  const rollsDone = countChecked(ALL_ORCHESTRION_ROLL_IDS, checked);
   const achievementsDone = countChecked(CORE_ACHIEVEMENT_IDS, checked);
   const chroniclerDone = Object.prototype.hasOwnProperty.call(checked, CHRONICLER_ID);
   const allAchievementsDone = achievementsDone + (chroniclerDone ? 1 : 0);
@@ -142,6 +148,7 @@ export function getProgressSummary(
     huntsDone +
     chronolithsDone +
     curiositiesDone +
+    rollsDone +
     achievementsDone;
 
   const overallTotal =
@@ -150,6 +157,7 @@ export function getProgressSummary(
     ALL_HUNT_IDS.length +
     ALL_CHRONOLITH_IDS.length +
     ALL_CURIOSITY_IDS.length +
+    ALL_ORCHESTRION_ROLL_IDS.length +
     CORE_ACHIEVEMENT_IDS.length;
 
   return {
@@ -174,6 +182,9 @@ export function getProgressSummary(
     curiositiesPercent: toPercent(curiositiesDone, ALL_CURIOSITY_IDS.length),
     baseCuriositiesDone,
     baseCuriositiesTotal: BASE_CURIOSITY_IDS.length,
+    rollsDone,
+    rollsTotal: ALL_ORCHESTRION_ROLL_IDS.length,
+    rollsPercent: toPercent(rollsDone, ALL_ORCHESTRION_ROLL_IDS.length),
     achievementsDone,
     achievementsTotal: CORE_ACHIEVEMENT_IDS.length,
     achievementsPercent: toPercent(achievementsDone, CORE_ACHIEVEMENT_IDS.length),

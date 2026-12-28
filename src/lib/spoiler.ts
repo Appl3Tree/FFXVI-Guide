@@ -31,6 +31,8 @@ const SPOILER_REPLACEMENTS: readonly [RegExp, string][] = [
   [/\bHugo\s+Kupka\b/gi, 'Dhalmekian Adviser'],
   [/\bHugo['’]s\b/gi, 'Dhalmekian Adviser’s'],
   [/\bHugo\b/gi, 'Dhalmekian Adviser'],
+  [/\bKupka['’]s\b/gi, 'Dhalmekian Adviser’s'],
+  [/\bKupka\b/gi, 'Dhalmekian Adviser'],
   [/\bBenedikta\s+Harman['’]s\b/gi, 'Waloeder Intelligencer’s'],
   [/\bBenedikta\s+Harman\b/gi, 'Waloeder Intelligencer'],
   [/\bBenedikta['’]s\b/gi, 'Waloeder Intelligencer’s'],

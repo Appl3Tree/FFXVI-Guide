@@ -7,6 +7,8 @@ import {
   Hammer,
   Search,
   ShieldCheck,
+  Store,
+  Swords,
   Trophy,
 } from 'lucide-react';
 import {
@@ -16,10 +18,16 @@ import {
   NG_PLUS_CARRYOVER_GUIDE,
   PLATFORM_EDITION_MATRIX,
 } from '../../data/forgeAndTrophies';
+import { FULL_BESTIARY, VALISTHEA_SHOPS } from '../../data/fullBestiaryAndShops';
 import { FULL_INVENTORY } from '../../data/fullInventory';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
-import type { AchievementEntry, InventoryCategory } from '../../types/guide';
+import type {
+  AchievementEntry,
+  ActiveView,
+  FullBestiaryEntry,
+  InventoryCategory,
+} from '../../types/guide';
 import { WeaponForgeTreeSvg } from '../svg/WeaponForgeTreeSvg';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -37,18 +45,21 @@ import { AchievementEntryBody, GearEntryBody } from './entryBodies';
 interface ForgeGearNgPlusViewProps {
   navigationRequest: NavigationRequest | null;
   onNavigationConsumed: (nonce: number) => void;
+  onNavigateToTarget?: (view: ActiveView, anchorId: string) => void;
 }
 
 type ForgeTab =
   | 'weapons'
   | 'armor-accessories'
   | 'materials-shops'
+  | 'shops'
   | 'full-inventory'
   | 'trophies';
 const FORGE_TAB_IDS: readonly ForgeTab[] = [
   'weapons',
   'armor-accessories',
   'materials-shops',
+  'shops',
   'full-inventory',
   'trophies',
 ];
@@ -96,9 +107,232 @@ for (const a of FFXVI_ACHIEVEMENTS) {
   TROPHY_GRADE_COUNTS.set(a.grade, (TROPHY_GRADE_COUNTS.get(a.grade) ?? 0) + 1);
 }
 
+const TOTAL_SHOP_ROWS = VALISTHEA_SHOPS.reduce((sum, s) => sum + s.items.length, 0);
+const SHOP_ITEM_TYPES = Array.from(
+  new Set(VALISTHEA_SHOPS.flatMap((s) => s.items.map((row) => row.type))),
+).sort();
+
+// Precompute accurate Bestiary enemy links for Limited Materials & Full Inventory cards
+const FOE_BY_ID = new Map<string, FullBestiaryEntry>(
+  FULL_BESTIARY.map((f) => [f.id, f]),
+);
+
+function normalizeForEnemyMatch(text: string): string {
+  return text.replace(/[‘’]/g, "'").replace(/[–—]/g, '-');
+}
+
+const STANDALONE_EIKON_NAMES: Record<string, true> = {
+  Titan: true,
+  Garuda: true,
+  Bahamut: true,
+  Ultima: true,
+  Omega: true,
+  Leviathan: true,
+};
+
+const FALSE_POSITIVE_MASK_RE =
+  /\b(?:Ultima Weapon|Omega Weapon|Omega Nodule|Titan's Wake|Hand of Titan|Titanomachy|Leviathan Serpent Rings|Bahamut's Mercy|Shiva's Kiss|Garuda's|Phoenix, Heal Thyself|Phoenix Gate|Goblin Coin|Dragon Talon|Coeurl Whisker|Minotaur Mane|Behemoth Shackle|Morbol Flower|Some Morbol|Bombardment|past the lower Quindim)\b/gi;
+
+const NAMED_FOE_PATTERNS: readonly { foeId: string; re: RegExp }[] = (() => {
+  const nameToId = new Map<string, string>();
+  for (const foe of FULL_BESTIARY) {
+    const n = normalizeForEnemyMatch(foe.name);
+    const existing = nameToId.get(n);
+    if (!existing || (foe.drops && !FOE_BY_ID.get(existing)?.drops)) {
+      nameToId.set(n, foe.id);
+    }
+  }
+  nameToId.set('Garuda', 'foe-627');
+  nameToId.set('Bahamut', 'foe-635');
+  nameToId.set('Titan', 'foe-631');
+  nameToId.set('Ultima', 'foe-567');
+
+  const candidates = new Map<string, string>();
+  for (const foe of FULL_BESTIARY) {
+    const n = normalizeForEnemyMatch(foe.name);
+    if (n.includes('(') || n.includes('/')) continue;
+    const isBossOrUnique =
+      foe.notoriousMark ||
+      foe.species === 'Eikon' ||
+      (!foe.actionSummary.includes('Lv.') && !foe.ffSummary.includes('Lv.'));
+    if (isBossOrUnique) {
+      candidates.set(n, nameToId.get(n) ?? foe.id);
+    }
+  }
+
+  const aliases: readonly [string, string][] = [
+    ['War Panther', 'foe-210'],
+    ['Ten of Clubs', 'foe-121'],
+    ['Sagespire Final Boss', 'foe-624'],
+    ['Omega Aionios', 'foe-624'],
+    ['Hugo Kupka', 'foe-135'],
+    ['Barnabas Tharmr', 'foe-137'],
+    ['Benedikta Harman', 'foe-133'],
+    ['Sleipnir Harbard', 'foe-136'],
+    ['The Knight of the Dying Sun', 'foe-025'],
+    ["Shiva's Dominant", 'foe-131'],
+  ];
+  for (const [alias, fid] of aliases) {
+    if (FOE_BY_ID.has(fid)) candidates.set(alias, fid);
+  }
+
+  const extraNamedFoes = [
+    'Master Tonberry',
+    'Tonberry King',
+    'Thalaos',
+    'Perykos',
+    'Hreidmar',
+    'Timekeeper',
+    'Sigma',
+    'Omicron',
+    'Angra Mainyu',
+    'Asterios',
+    'Liquid Flame',
+    'White Dragon',
+    'Chirada',
+    'Suparna',
+    'Fafnir',
+    'Flame Lizard',
+    'Iron Giant',
+    'Aurum Giant',
+    'Midnight Raven',
+    'Republican War Panther',
+    'Imperial Cannonier',
+    'Undertaker',
+    'Necrophobe',
+    'Grimalkin',
+    'Wind Elemental',
+    'Gizamaluk',
+    'Aruna',
+    'Firebound Plague',
+    'Windbound Coeurl',
+    'Thunderbound Griffon',
+    'Earthbound Giant',
+    'Lightbound Warlord',
+    'Icebound Necrophobe',
+    'Darkbound Chimera',
+    'Waterbound King',
+    'Akashic Morbol',
+    'Tiamat',
+    'Quindim',
+    'Lesser Archelon',
+    'Bygul',
+    'Kuza Beast',
+    'Gigas',
+    'Control Node',
+    'Coeurl',
+    'Behemoth',
+  ];
+  for (const extra of extraNamedFoes) {
+    const fid = nameToId.get(extra);
+    if (fid) candidates.set(extra, fid);
+  }
+
+  return Array.from(candidates.entries())
+    .sort((a, b) => b[0].length - a[0].length)
+    .map(([cname, foeId]) => {
+      const escaped = cname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return {
+        foeId,
+        re: new RegExp(
+          Object.prototype.hasOwnProperty.call(STANDALONE_EIKON_NAMES, cname)
+            ? `(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9'])`
+            : `(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`,
+          'i',
+        ),
+      };
+    });
+})();
+
+function matchSourceToFoes(sourceText: string, directItemName?: string): FullBestiaryEntry[] {
+  const seen = new Set<string>();
+  const out: FullBestiaryEntry[] = [];
+
+  // 1. Direct drop-table match for unique/boss drops (1..6 droppers in FULL_BESTIARY)
+  if (directItemName) {
+    const cleanName = normalizeForEnemyMatch(directItemName).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const dropRe = new RegExp(`(?<![A-Za-z0-9])${cleanName}(?![A-Za-z0-9])`, 'i');
+    const directMatches: FullBestiaryEntry[] = [];
+    for (const foe of FULL_BESTIARY) {
+      if (foe.drops && dropRe.test(normalizeForEnemyMatch(foe.drops))) {
+        directMatches.push(foe);
+        if (directMatches.length > 6) break;
+      }
+    }
+    if (directMatches.length > 0 && directMatches.length <= 6) {
+      for (const foe of directMatches) {
+        if (!seen.has(foe.id)) {
+          seen.add(foe.id);
+          out.push(foe);
+        }
+      }
+    }
+  }
+
+  // 2. Named Bestiary foe / Notorious Mark match in source text
+  let masked = normalizeForEnemyMatch(sourceText).replace(FALSE_POSITIVE_MASK_RE, ' ');
+  for (const { foeId, re } of NAMED_FOE_PATTERNS) {
+    if (re.test(masked)) {
+      const foe = FOE_BY_ID.get(foeId);
+      if (foe && !seen.has(foe.id)) {
+        seen.add(foe.id);
+        out.push(foe);
+      }
+      masked = masked.replace(new RegExp(re.source, 'gi'), ' ');
+    }
+  }
+
+  return out;
+}
+
+const MATERIAL_DROPPED_BY = new Map<string, FullBestiaryEntry[]>(
+  LIMITED_MATERIALS_AND_SHOPS.map((mat) => [
+    mat.id,
+    mat.kind === 'Limited Material' ? matchSourceToFoes(mat.sourcesOrStock) : [],
+  ]),
+);
+
+const INVENTORY_DROPPED_BY = new Map<string, FullBestiaryEntry[]>(
+  FULL_INVENTORY.map((item) => [
+    item.id,
+    item.category === 'Consumable'
+      ? []
+      : matchSourceToFoes(item.source, item.name),
+  ]),
+);
+
+function DroppedByBestiaryRow({
+  foes,
+  onNavigateToTarget,
+}: {
+  foes: readonly FullBestiaryEntry[];
+  onNavigateToTarget?: (view: ActiveView, anchorId: string) => void;
+}) {
+  if (foes.length === 0 || !onNavigateToTarget) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+      <span className="inline-flex items-center gap-1 font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+        <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>Dropped By — View in Bestiary:</span>
+      </span>
+      {foes.map((foe) => (
+        <button
+          key={foe.id}
+          type="button"
+          onClick={() => onNavigateToTarget('bestiary', foe.id)}
+          className="xvi-btn-ghost xvi-touch-target inline-flex items-center rounded-[2px] border border-[var(--border-control)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-aether-strong)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"
+        >
+          <SpoilerText safeText={foe.spoilerName ?? foe.name} realText={foe.name} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function ForgeGearNgPlusView({
   navigationRequest,
   onNavigationConsumed,
+  onNavigateToTarget,
 }: ForgeGearNgPlusViewProps) {
   const {
     state,
@@ -117,6 +351,8 @@ export function ForgeGearNgPlusView({
   const [packFilter, setPackFilter] = useState<string>('all');
   const [gradeFilter, setGradeFilter] = useState<'all' | AchievementEntry['grade']>('all');
   const [ffModeOnly, setFfModeOnly] = useState(false);
+  const [selectedShopId, setSelectedShopId] = useState<string>('all');
+  const [shopTypeFilter, setShopTypeFilter] = useState<string>('all');
   const [invCategory, setInvCategory] = useState<'all' | InventoryCategory>('all');
   const [invVisibleCount, setInvVisibleCount] = useState(INV_PAGE_SIZE);
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
@@ -176,11 +412,12 @@ export function ForgeGearNgPlusView({
     const foundGear = FFXVI_GEAR.find((g) => g.id === anchorId);
     if (foundGear) {
       targetTab = foundGear.slot === 'Weapon' ? 'weapons' : 'armor-accessories';
+    } else if (anchorId.startsWith('shop-')) {
+      targetTab = 'shops';
     } else if (
       anchorId === 'ng-plus' ||
       LIMITED_MATERIALS_AND_SHOPS.some((m) => m.id === anchorId) ||
-      anchorId.startsWith('mat-') ||
-      anchorId.startsWith('shop-')
+      anchorId.startsWith('mat-')
     ) {
       targetTab = 'materials-shops';
     } else if (
@@ -196,6 +433,8 @@ export function ForgeGearNgPlusView({
     setTrapsOnly(false);
     setSlotFilter('all');
     setMaterialKind('all');
+    setSelectedShopId('all');
+    setShopTypeFilter('all');
     setPackFilter('all');
     setGradeFilter('all');
     setFfModeOnly(false);
@@ -284,6 +523,57 @@ export function ForgeGearNgPlusView({
     });
   }, [query, materialKind, activeScopes, highlightedAnchorId, spoilerSafe]);
 
+  const shopsSearchIndex = useMemo(
+    () =>
+      VALISTHEA_SHOPS.map((shop) => ({
+        shop,
+        shopHay: cleanDisplayText(
+          `${shop.name} ${shop.location} ${shop.notes}`,
+          spoilerSafe,
+        ).toLowerCase(),
+        rows: shop.items.map((row) => ({
+          row,
+          hay: cleanDisplayText(
+            `${row.item} ${row.type} ${row.cost} ${row.available}`,
+            spoilerSafe,
+          ).toLowerCase(),
+        })),
+      })),
+    [spoilerSafe],
+  );
+
+  const filteredShops = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const out: { shop: (typeof VALISTHEA_SHOPS)[number]; items: (typeof VALISTHEA_SHOPS)[number]['items'] }[] = [];
+    for (const entry of shopsSearchIndex) {
+      const isHighlighted = entry.shop.id === highlightedAnchorId;
+      if (!isHighlighted && selectedShopId !== 'all' && entry.shop.id !== selectedShopId) {
+        continue;
+      }
+      const shopHeaderMatches = Boolean(q) && entry.shopHay.includes(q);
+      const matchingItems = entry.rows
+        .filter(({ row, hay }) => {
+          if (shopTypeFilter !== 'all' && row.type !== shopTypeFilter) return false;
+          if (!q || shopHeaderMatches) return true;
+          return hay.includes(q);
+        })
+        .map(({ row }) => row);
+
+      if (isHighlighted || matchingItems.length > 0) {
+        out.push({
+          shop: entry.shop,
+          items: matchingItems.length > 0 ? matchingItems : entry.shop.items,
+        });
+      }
+    }
+    return out;
+  }, [shopsSearchIndex, query, selectedShopId, shopTypeFilter, highlightedAnchorId]);
+
+  const filteredShopRowCount = useMemo(
+    () => filteredShops.reduce((sum, entry) => sum + entry.items.length, 0),
+    [filteredShops],
+  );
+
   const filteredInventory = useMemo(() => {
     const q = query.trim().toLowerCase();
     return inventorySearchIndex
@@ -339,6 +629,7 @@ export function ForgeGearNgPlusView({
     { id: 'weapons', label: `Weapons (${weapons.length})` },
     { id: 'armor-accessories', label: `Armor & Accessories (${armorAndAccessories.length})` },
     { id: 'materials-shops', label: `Materials, Shops & NG+ (${LIMITED_MATERIALS_AND_SHOPS.length})` },
+    { id: 'shops', label: `Shops Directory (${VALISTHEA_SHOPS.length})` },
     { id: 'full-inventory', label: `Complete Inventory (${FULL_INVENTORY.length})` },
     { id: 'trophies', label: `Trophies / Achievements (${FFXVI_ACHIEVEMENTS.length})` },
   ];
@@ -685,6 +976,10 @@ export function ForgeGearNgPlusView({
                 <div className="callout-gold p-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
                   <SpoilerText text={mat.warningOrTip} />
                 </div>
+                <DroppedByBestiaryRow
+                  foes={MATERIAL_DROPPED_BY.get(mat.id) ?? []}
+                  onNavigateToTarget={onNavigateToTarget}
+                />
               </article>
             ))}
           </div>
@@ -741,6 +1036,191 @@ export function ForgeGearNgPlusView({
               </ul>
             </div>
           </section>
+        </div>
+      )}
+
+      {/* TAB 4: SHOPS DIRECTORY (17 MERCHANTS · 422 STOCK ROWS) */}
+      {activeTab === 'shops' && (
+        <div
+          id="forge-panel-shops"
+          role="tabpanel"
+          aria-labelledby="forge-tab-shops"
+          tabIndex={-1}
+          className="space-y-4"
+        >
+          <div className="xvi-grimoire space-y-3 p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative flex-1 min-w-[220px]">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search all 17 merchants & 422 items by item, shop, location, or unlock…"
+                  aria-label="Filter Valisthea Shops Directory"
+                  className="xvi-control w-full py-2 pl-9 pr-3 text-sm"
+                />
+              </div>
+
+              <select
+                aria-label="Select merchant"
+                value={selectedShopId}
+                onChange={(e) => setSelectedShopId(e.target.value)}
+                className="xvi-control px-3 py-2 text-xs font-medium"
+              >
+                <option value="all">
+                  All Merchants ({VALISTHEA_SHOPS.length} · {TOTAL_SHOP_ROWS} rows)
+                </option>
+                {VALISTHEA_SHOPS.map((shop) => (
+                  <option key={shop.id} value={shop.id}>
+                    {shop.name} ({shop.items.length})
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Filter stock by item type"
+                value={shopTypeFilter}
+                onChange={(e) => setShopTypeFilter(e.target.value)}
+                className="xvi-control px-3 py-2 text-xs font-medium"
+              >
+                <option value="all">All Stock Types</option>
+                {SHOP_ITEM_TYPES.map((typeName) => (
+                  <option key={typeName} value={typeName}>
+                    {typeName}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick merchant filter">
+              <button
+                type="button"
+                aria-pressed={selectedShopId === 'all'}
+                onClick={() => setSelectedShopId('all')}
+                className={`xvi-touch-target rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                  selectedShopId === 'all'
+                    ? 'xvi-btn-active'
+                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                All ({VALISTHEA_SHOPS.length})
+              </button>
+              {VALISTHEA_SHOPS.map((shop) => {
+                const active = selectedShopId === shop.id;
+                return (
+                  <button
+                    key={shop.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedShopId(shop.id)}
+                    className={`xvi-touch-target rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'xvi-btn-active'
+                        : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {shop.name} ({shop.items.length})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+            <p className="font-semibold tabular-nums">
+              Showing {filteredShops.length} of {VALISTHEA_SHOPS.length} merchants (
+              {filteredShopRowCount} of {TOTAL_SHOP_ROWS} stock rows)
+            </p>
+            {(query || selectedShopId !== 'all' || shopTypeFilter !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setSelectedShopId('all');
+                  setShopTypeFilter('all');
+                }}
+                className="xvi-touch-target inline-flex items-center px-2 font-semibold text-[var(--accent-aether-strong)] underline-offset-2 hover:underline"
+              >
+                Reset shop filters
+              </button>
+            )}
+          </div>
+
+          {filteredShops.length === 0 ? (
+            <div className="xvi-grimoire p-6 text-center text-sm text-[var(--text-secondary)]">
+              No merchants or stock items match your current filters.
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {filteredShops.map(({ shop, items }) => (
+                <article
+                  key={shop.id}
+                  id={shop.id}
+                  tabIndex={-1}
+                  className={`xvi-grimoire space-y-3 p-4 sm:p-5 ${
+                    highlightedAnchorId === shop.id ? 'xvi-target-highlight' : ''
+                  }`}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Store
+                        className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
+                        aria-hidden="true"
+                      />
+                      <h3 className="font-grimoire text-xl font-bold text-[var(--text-primary)]">
+                        {shop.name}
+                      </h3>
+                      <span className="text-xs text-[var(--text-muted)]">{shop.location}</span>
+                    </div>
+                    <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold tabular-nums">
+                      {items.length} / {shop.items.length} items
+                    </span>
+                  </div>
+
+                  {shop.notes && (
+                    <p className="callout-gold p-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+                      <SpoilerText text={shop.notes} />
+                    </p>
+                  )}
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border-subtle)] font-crest text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                          <th className="py-1.5 pr-3">Item</th>
+                          <th className="py-1.5 pr-3">Type</th>
+                          <th className="py-1.5 pr-3 text-right">Cost</th>
+                          <th className="py-1.5">Available</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)]">
+                        {items.map((row, idx) => (
+                          <tr key={`${shop.id}-row-${idx}`} className="hover:bg-[var(--bg-elevated)]">
+                            <td className="py-1.5 pr-3 font-semibold text-[var(--text-primary)]">
+                              <SpoilerText text={row.item} />
+                            </td>
+                            <td className="py-1.5 pr-3 text-[var(--text-secondary)]">
+                              {row.type}
+                            </td>
+                            <td className="py-1.5 pr-3 text-right font-semibold tabular-nums text-[var(--accent-gold-strong)]">
+                              {row.cost}
+                            </td>
+                            <td className="py-1.5 text-[var(--text-muted)]">
+                              <SpoilerText text={row.available} />
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -932,6 +1412,10 @@ export function ForgeGearNgPlusView({
                           <SpoilerText text={item.notes} />
                         </p>
                       )}
+                      <DroppedByBestiaryRow
+                        foes={INVENTORY_DROPPED_BY.get(item.id) ?? []}
+                        onNavigateToTarget={onNavigateToTarget}
+                      />
                     </div>
                   </article>
                 );

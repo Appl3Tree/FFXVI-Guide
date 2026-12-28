@@ -14,6 +14,7 @@ const guide = await loadGuide([
   'data/chronolithsAndKairos',
   'data/wallAndRolls',
   'data/bestiaryAndEikons',
+  'data/fullBestiaryAndShops',
   'data/forgeAndTrophies',
   'data/fullInventory',
   'data/progressIds',
@@ -73,8 +74,8 @@ for (const [label, src] of [
 ]) {
   const refs = collectImports(label, src).filter((r) => !r.typeOnly);
   check(
-    !refs.some((r) => /fullInventory|wallAndRolls/.test(r.spec)),
-    `${label} MUST NEVER eagerly import fullInventory or wallAndRolls: ${JSON.stringify(refs)}`,
+    !refs.some((r) => /fullInventory|wallAndRolls|fullBestiaryAndShops/.test(r.spec)),
+    `${label} MUST NEVER eagerly import fullInventory, wallAndRolls, or fullBestiaryAndShops: ${JSON.stringify(refs)}`,
   );
 }
 
@@ -86,8 +87,8 @@ const entryBodiesImports = collectImports('entryBodies.tsx', entryBodiesSource).
   (r) => !r.typeOnly,
 );
 check(
-  !entryBodiesImports.some((r) => /catalogMaps/.test(r.spec)),
-  `entryBodies.tsx MUST NEVER import catalogMaps (prevents fused lazy catalog chunk): ${JSON.stringify(entryBodiesImports)}`,
+  !entryBodiesImports.some((r) => /catalogMaps|fullBestiaryAndShops/.test(r.spec)),
+  `entryBodies.tsx MUST NEVER import catalogMaps or fullBestiaryAndShops: ${JSON.stringify(entryBodiesImports)}`,
 );
 
 // 2. 7 Acts & STORY_ACT_META 1:1 parity
@@ -254,6 +255,7 @@ equal(orchGroups.map((g) => g.count), [24, 5, 3, 39, 6], 'Orchestrion group coun
 const orchRolls = guide.ORCHESTRION_ROLLS;
 check(orchRolls.length === 77, `Expected 77 individual ORCHESTRION_ROLLS, got ${orchRolls.length}`);
 const rollIds = uniqueIds('Orchestrion Rolls', orchRolls);
+equal(orchRolls.map((r) => r.id), guide.ALL_ORCHESTRION_ROLL_IDS, 'ALL_ORCHESTRION_ROLL_IDS parity');
 equal(
   [
     orchRolls.filter((r) => r.releaseGroup === 'Base Game Launch').length,
@@ -270,6 +272,39 @@ equal(
 const enemies = guide.COMBAT_ENEMIES;
 check(enemies.length === 32 && guide.BESTIARY_TOTAL_COUNT === 32, `Expected 32 Combat Enemies, got ${enemies.length}`);
 const enemyIds = uniqueIds('Combat Enemies', enemies);
+
+const fullBestiary = guide.FULL_BESTIARY;
+check(fullBestiary.length === 638, `Expected 638 FULL_BESTIARY entries, got ${fullBestiary.length}`);
+const foeIds = uniqueIds('Full Bestiary', fullBestiary);
+const speciesCounts = {};
+for (const sp of guide.BESTIARY_SPECIES) speciesCounts[sp] = 0;
+for (const foe of fullBestiary) {
+  check(guide.BESTIARY_SPECIES.includes(foe.species), `Invalid species "${foe.species}" on ${foe.id}`);
+  speciesCounts[foe.species] += 1;
+}
+equal(
+  speciesCounts,
+  {
+    Humanoid: 138,
+    Goblin: 34,
+    Beast: 115,
+    Plant: 18,
+    Insect: 37,
+    Avian: 27,
+    Aquatic: 34,
+    Dragon: 39,
+    Demon: 127,
+    'Fallen Automaton': 55,
+    Eikon: 14,
+  },
+  'FULL_BESTIARY 11-species distribution (total 638)',
+);
+
+const valistheaShops = guide.VALISTHEA_SHOPS;
+check(valistheaShops.length === 17, `Expected 17 VALISTHEA_SHOPS entries, got ${valistheaShops.length}`);
+const shopIds = uniqueIds('Valisthea Shops', valistheaShops);
+const totalShopRows = valistheaShops.reduce((sum, s) => sum + s.items.length, 0);
+check(totalShopRows === 422, `Expected 422 total shop stock rows, got ${totalShopRows}`);
 
 const eikons = guide.EIKON_CODEX;
 check(eikons.length === 10, `Expected 10 Eikon Codex entries, got ${eikons.length}`);
@@ -362,6 +397,28 @@ for (const q of quests) {
   check(seenCheckIds.has(q.id), `Side Quest "${q.id}" (${q.title}) missing from STORY_WALKTHROUGH checkIds`);
   check(seenLinkedQuestIds.has(q.id), `Side Quest "${q.id}" (${q.title}) missing from STORY_WALKTHROUGH linkedQuestIds`);
 }
+for (const r of orchRolls) {
+  check(seenCheckIds.has(r.id), `Orchestrion Roll "${r.id}" (${r.title}) missing from STORY_WALKTHROUGH checkIds`);
+}
+
+let stepsWithPickups = 0;
+let totalStagePickups = 0;
+for (const step of allSteps) {
+  if (step.stagePickups && step.stagePickups.length > 0) {
+    stepsWithPickups += 1;
+    totalStagePickups += step.stagePickups.length;
+    for (const pickup of step.stagePickups) {
+      check(Boolean(pickup.item && pickup.location), `Step ${step.id}: incomplete stagePickup`);
+    }
+  }
+}
+check(stepsWithPickups >= 22, `Expected stagePickups across >=22 walkthrough steps, got ${stepsWithPickups}`);
+check(totalStagePickups >= 140, `Expected >=140 notable stagePickups across STORY_WALKTHROUGH, got ${totalStagePickups}`);
+
+check(
+  guide.ALL_TRACKABLE_IDS.length === 340,
+  `Expected 340 ALL_TRACKABLE_IDS (263 + 77 rolls), got ${guide.ALL_TRACKABLE_IDS.length}`,
+);
 const expectedTerminalCheckCount = guide.ALL_TRACKABLE_IDS.length - guide.ALL_STORY_STEP_IDS.length;
 check(
   seenCheckIds.size === expectedTerminalCheckCount,
@@ -381,9 +438,11 @@ for (const [label, set] of [
   ['Orchestrion Groups', orchIds],
   ['Orchestrion Rolls', rollIds],
   ['Enemies', enemyIds],
+  ['Full Bestiary', foeIds],
   ['Eikons', eikonIds],
   ['Gear', gearIds],
   ['Materials/Shops', matIds],
+  ['Valisthea Shops', shopIds],
   ['Full Inventory', invIds],
   ['Achievements', achIds],
 ]) {
@@ -405,6 +464,9 @@ const summary = guide.getProgressSummary(allCoreChecked, 'ps5');
 check(
   summary.overallDone === summary.overallTotal &&
     summary.overallPercent === 100 &&
+    summary.rollsDone === 77 &&
+    summary.rollsTotal === 77 &&
+    summary.rollsPercent === 100 &&
     summary.achievementsTotal === 68 &&
     summary.huntsTotal === 32 &&
     summary.chronolithsTotal === 8 &&
@@ -488,5 +550,5 @@ for (const fullPath of componentFiles) {
 }
 
 finish(
-  `${acts.length} acts, ${allSteps.length} steps, ${quests.length} quests (18/58/11), ${marks.length} marks, ${trials.length} trials, ${curiosities.length} curiosities, ${orchRolls.length} rolls, ${enemies.length} foes, ${eikons.length} Eikons (${baseApSum}+${dlcApSum}=${baseApSum + dlcApSum} AP), ${gear.length} gear, ${fullInv.length} inventory, ${achs.length} trophies, ${guide.ALL_TRACKABLE_IDS.length}/${guide.MAX_CHECKED_KEYS} trackable IDs`,
+  `${acts.length} acts, ${allSteps.length} steps (${totalStagePickups} stage pickups across ${stepsWithPickups} steps), ${quests.length} quests (18/58/11), ${marks.length} marks, ${trials.length} trials, ${curiosities.length} curiosities, ${orchRolls.length} rolls, ${enemies.length} combat dossiers, ${fullBestiary.length} full bestiary foes (11 species), ${eikons.length} Eikons (${baseApSum}+${dlcApSum}=${baseApSum + dlcApSum} AP), ${gear.length} gear, ${valistheaShops.length} shops (${totalShopRows} rows), ${fullInv.length} inventory, ${achs.length} trophies, ${guide.ALL_TRACKABLE_IDS.length}/${guide.MAX_CHECKED_KEYS} trackable IDs`,
 );
