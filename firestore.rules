@@ -1,0 +1,132 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR FFXVI-Guide (slug: ff16) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validFf16Doc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'ff16' || validFf16Doc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validNote(n, k) {
+      return !(k in n) || (n[k] is string && n[k].size() <= 4000);
+    }
+
+    function validNotes(n) {
+      return n is map
+        && n.size() <= 14
+        && n.keys().hasOnly([
+          'act-1-notes',
+          'act-2-notes',
+          'act-3-notes',
+          'act-4-notes',
+          'act-5-notes',
+          'act-6-notes',
+          'act-7-notes',
+          'quests-notes',
+          'hunts-notes',
+          'trials-notes',
+          'wall-notes',
+          'bestiary-notes',
+          'forge-notes',
+          'hub-notes'
+        ])
+        && validNote(n, 'act-1-notes')
+        && validNote(n, 'act-2-notes')
+        && validNote(n, 'act-3-notes')
+        && validNote(n, 'act-4-notes')
+        && validNote(n, 'act-5-notes')
+        && validNote(n, 'act-6-notes')
+        && validNote(n, 'act-7-notes')
+        && validNote(n, 'quests-notes')
+        && validNote(n, 'hunts-notes')
+        && validNote(n, 'trials-notes')
+        && validNote(n, 'wall-notes')
+        && validNote(n, 'bestiary-notes')
+        && validNote(n, 'forge-notes')
+        && validNote(n, 'hub-notes');
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 8
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedCutoffs',
+          'activeAct',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('theme' in p) || p.theme in ['dark', 'light'])
+        && (!('platform' in p) || p.platform in ['ps5', 'steam', 'epic', 'xbox'])
+        && (!('activeAct' in p) || (p.activeAct is int && p.activeAct >= 1 && p.activeAct <= 7))
+        && (!('routeBookmark' in p) || (p.routeBookmark is string && p.routeBookmark.size() <= 87 && p.routeBookmark.matches('^act-[1-7]:[a-z0-9-]{1,80}$')))
+        && (!('reviewedCutoffs' in p) || (p.reviewedCutoffs is list && p.reviewedCutoffs.size() <= 8 && p.reviewedCutoffs.hasOnly([
+          'cutoff-pre-timeskip-18',
+          'cutoff-ragnarok-darksteel',
+          'cutoff-orichalcum-priority',
+          'cutoff-ng-plus-accessories',
+          'cutoff-sagespire-mats',
+          'cutoff-dlc-prereqs',
+          'cutoff-eikon-chain-ngp',
+          'cutoff-kairos-no-save'
+        ])))
+        && (!('activeScopes' in p) || (p.activeScopes is list && p.activeScopes.size() >= 1 && p.activeScopes.size() <= 6 && p.activeScopes.hasOnly([
+          'base',
+          'missable',
+          'postgame',
+          'dlc',
+          'ng-plus',
+          'platform-specific'
+        ])));
+    }
+
+    function validCheckedKeys(c) {
+      let joined = c.keys().join(',');
+      return c.values().hasOnly([true])
+        && !('constructor' in c)
+        && !('prototype' in c)
+        && joined.size() <= 14850
+        && joined.split(',').size() == c.size()
+        && joined.matches('^[a-z0-9][a-z0-9_-]{0,31}(,[a-z0-9][a-z0-9_-]{0,31})*$');
+    }
+
+    function validChecked(c) {
+      return c is map
+        && c.size() <= 450
+        && (c.size() == 0 || validCheckedKeys(c));
+    }
+
+    function validFf16Doc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.guideSlug == 'ff16'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && validChecked(data.checked)
+        && data.updatedAt == request.time
+        && (!('notes' in data) || validNotes(data.notes))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff16 {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf16Doc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

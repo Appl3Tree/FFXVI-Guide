@@ -1,0 +1,1402 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Bookmark,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  ListChecks,
+  ShieldAlert,
+  Swords,
+} from 'lucide-react';
+import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { scrollAndFocusElement } from '../../lib/spoiler';
+import { ALL_SCOPES, type ValidNoteKey } from '../../lib/storage';
+import type {
+  AchievementEntry,
+  ChronolithTrialEntry,
+  CombatEnemyEntry,
+  CuriosityEntry,
+  GearEntry,
+  NotoriousMarkEntry,
+  SideQuestEntry,
+  StoryStep,
+} from '../../types/guide';
+import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
+import { XviCheckbox } from '../ui/XviCheckbox';
+import { cleanDisplayText, hasSpoilerDiff } from '../ui/prose';
+import { ScopeFilterBar } from '../ui/scopeFilter';
+import { matchesScope } from '../ui/scopeUtils';
+import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
+import {
+  getAchievementMap,
+  getCuriosityMap,
+  getEnemyMap,
+  getGearMap,
+  getHuntMap,
+  getIdToDisplayNameMap,
+  getPreTimeskipQuests,
+  getQuestMap,
+  getTrialMap,
+} from './catalogMaps';
+import {
+  AchievementEntryBody,
+  CuriosityEntryBody,
+  EnemyEntryBody,
+  GearEntryBody,
+  HuntEntryBody,
+  SideQuestEntryBody,
+  TrialEntryBody,
+} from './entryBodies';
+
+interface StoryWalkthroughViewProps {
+  navigationRequest: NavigationRequest | null;
+  onNavigationConsumed: (nonce: number) => void;
+}
+
+const STEP_KIND_META: Record<
+  StoryStep['kind'],
+  { label: string; badgeClass: string }
+> = {
+  main: { label: 'Main Story', badgeClass: 'xvi-badge-neutral' },
+  boss: { label: 'Boss & Eikon', badgeClass: 'xvi-badge-ember' },
+  cutoff: { label: 'Point of No Return', badgeClass: 'xvi-badge-ember' },
+  side: { label: 'Side Wave & Hunts', badgeClass: 'xvi-badge-gold' },
+  dlc: { label: 'DLC Chronicle', badgeClass: 'xvi-badge-aether' },
+  'ng-plus': { label: 'NG+ FF Mode', badgeClass: 'xvi-badge-aether' },
+};
+
+function dedupeIds(...lists: (readonly string[] | undefined)[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const list of lists) {
+    if (!list) continue;
+    for (const id of list) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        out.push(id);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Renders an inline boss/enemy disclosure with strictly non-interactive <summary>
+ * text (avoiding nested-interactive <button> inside <summary>) while exposing a
+ * 44px-reachable per-item plot reveal toggle in the expanded dossier header.
+ */
+function StoryEnemyDisclosure({
+  enemy,
+  defaultOpen,
+  idLookup,
+}: {
+  enemy: CombatEnemyEntry;
+  defaultOpen: boolean;
+  idLookup: ReadonlyMap<string, string>;
+}) {
+  const { state } = useGuideProgress();
+  const [revealed, setRevealed] = useState(false);
+
+  const safeName = cleanDisplayText(enemy.spoilerSafeName ?? enemy.name, true, idLookup);
+  const realName = cleanDisplayText(enemy.name, false, idLookup);
+  const canToggle = state.preferences.spoilerSafe && hasSpoilerDiff(safeName, realName);
+  const showingReal = !state.preferences.spoilerSafe || revealed;
+
+  return (
+    <details open={defaultOpen} className="xvi-disclosure">
+      <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
+        <span className="inline-flex flex-wrap items-center gap-2">
+          <Swords
+            className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
+            aria-hidden="true"
+          />
+          <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+            {enemy.category}
+          </span>
+          <span>{showingReal ? realName : safeName}</span>
+        </span>
+        <ChevronDown
+          className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+        {canToggle && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <span className="font-grimoire text-base font-bold text-[var(--text-primary)]">
+              {showingReal ? realName : safeName}
+            </span>
+            <button
+              type="button"
+              aria-pressed={revealed}
+              aria-label={
+                revealed
+                  ? `Hide plot spoiler for ${enemy.category}`
+                  : `Reveal plot spoiler for ${enemy.category}`
+              }
+              onClick={() => setRevealed((prev) => !prev)}
+              className="xvi-btn-ghost xvi-touch-target inline-flex items-center gap-1.5 rounded-[2px] px-2.5 py-2 font-sans text-xs font-semibold text-[var(--accent-aether-strong)]"
+            >
+              {revealed ? (
+                <>
+                  <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Hide plot</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Reveal plot</span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
+        <EnemyEntryBody enemy={enemy} compact revealed={revealed} idLookup={idLookup} />
+      </div>
+    </details>
+  );
+}
+
+export function StoryWalkthroughView({
+  navigationRequest,
+  onNavigationConsumed,
+}: StoryWalkthroughViewProps) {
+  const {
+    state,
+    isChecked,
+    toggleChecked,
+    setActiveAct,
+    setRouteBookmark,
+    setHideCompleted,
+    toggleScope,
+    updatePreferences,
+  } = useGuideProgress();
+
+  const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
+  const [stepIndexOpen, setStepIndexOpen] = useState(false);
+
+  const activeActNum = state.preferences.activeAct;
+  const spoilerSafe = state.preferences.spoilerSafe;
+  const hideCompleted = state.preferences.hideCompleted;
+  const activeScopes = state.preferences.activeScopes;
+  const routeBookmark = state.preferences.routeBookmark;
+
+  const enemyMap = getEnemyMap();
+  const questMap = getQuestMap();
+  const huntMap = getHuntMap();
+  const gearMap = getGearMap();
+  const trialMap = getTrialMap();
+  const curiosityMap = getCuriosityMap();
+  const achievementMap = getAchievementMap();
+  const idLookup = getIdToDisplayNameMap();
+  const preTimeskipQuests = getPreTimeskipQuests();
+
+  const currentAct = useMemo(
+    () => STORY_WALKTHROUGH.find((a) => a.act === activeActNum) ?? STORY_WALKTHROUGH[0]!,
+    [activeActNum],
+  );
+
+  // Consume navigation requests from Global Search or Hub jumps
+  useEffect(() => {
+    if (!navigationRequest || navigationRequest.view !== 'story') return;
+    if (navigationRequest.act && navigationRequest.act !== activeActNum) {
+      setActiveAct(navigationRequest.act);
+      return;
+    }
+
+    const anchorId = navigationRequest.anchorId;
+    if (anchorId) {
+      setHighlightedAnchorId(anchorId);
+      return scheduleAnchorFocus(anchorId, () =>
+        onNavigationConsumed(navigationRequest.nonce),
+      );
+    }
+
+    onNavigationConsumed(navigationRequest.nonce);
+    return undefined;
+  }, [navigationRequest, activeActNum, setActiveAct, onNavigationConsumed]);
+
+  const preTimeskipGrouped = useMemo(() => {
+    const groups = new Map<string, SideQuestEntry[]>();
+    for (const q of preTimeskipQuests) {
+      const list = groups.get(q.realm) ?? [];
+      list.push(q);
+      groups.set(q.realm, list);
+    }
+    return Array.from(groups.entries());
+  }, [preTimeskipQuests]);
+
+  const preTimeskipDoneCount = useMemo(
+    () => preTimeskipQuests.reduce((sum, q) => sum + (isChecked(q.id) ? 1 : 0), 0),
+    [preTimeskipQuests, isChecked],
+  );
+
+  const actNoteKey = `act-${currentAct.act}-notes` as ValidNoteKey;
+
+  const stepUnfinishedMissables = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const step of currentAct.steps) {
+      const missing: string[] = [];
+      if (step.id === 'act2-07') {
+        for (const q of preTimeskipQuests) {
+          if (!isChecked(q.id)) missing.push(q.id);
+        }
+      } else if (step.checkIds) {
+        for (const id of step.checkIds) {
+          if (isChecked(id)) continue;
+          const q = questMap.get(id);
+          if (q?.missable) {
+            missing.push(id);
+            continue;
+          }
+          const a = achievementMap.get(id);
+          if (a?.missable) {
+            missing.push(id);
+          }
+        }
+      }
+      map.set(step.id, missing);
+    }
+    return map;
+  }, [currentAct, preTimeskipQuests, isChecked, questMap, achievementMap]);
+
+  const visibleSteps = useMemo(() => {
+    return currentAct.steps.filter((step) => {
+      if (step.kind === 'cutoff') return true;
+      if (step.id === highlightedAnchorId) return true;
+      const checked = isChecked(step.id);
+      if (hideCompleted && checked) {
+        const unfinishedMissables = stepUnfinishedMissables.get(step.id) ?? [];
+        // Critical safety invariant: if a step is checked, unfinished missable tasks still stay visible!
+        return unfinishedMissables.length > 0;
+      }
+      return true;
+    });
+  }, [currentAct.steps, highlightedAnchorId, hideCompleted, isChecked, stepUnfinishedMissables]);
+
+  const hiddenCompletedStepCount = currentAct.steps.length - visibleSteps.length;
+
+  const handleToggleBookmark = (actNum: number, stepId: string) => {
+    const target = `act-${actNum}:${stepId}`;
+    setRouteBookmark(routeBookmark === target ? '' : target);
+  };
+
+  const handleJumpToStep = (stepId: string) => {
+    setHighlightedAnchorId(stepId);
+    setStepIndexOpen(false);
+    window.requestAnimationFrame(() => {
+      scrollAndFocusElement(stepId);
+    });
+  };
+
+  const actDoneCount = currentAct.steps.reduce(
+    (sum, s) => sum + (isChecked(s.id) ? 1 : 0),
+    0,
+  );
+
+  const prevAct = STORY_WALKTHROUGH.find((a) => a.act === currentAct.act - 1);
+  const nextAct = STORY_WALKTHROUGH.find((a) => a.act === currentAct.act + 1);
+
+  return (
+    <div className="space-y-4">
+      {/* =================================================================
+          MOBILE & TABLET (<lg): NATIVE ACT SELECTOR + STEP DISCLOSURE
+         ================================================================= */}
+      <div className="space-y-2.5 lg:hidden">
+        <div className="xvi-grimoire p-3.5">
+          <label
+            htmlFor="xvi-mobile-act-select"
+            className="mb-1.5 block font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]"
+          >
+            Story Act
+          </label>
+          <select
+            id="xvi-mobile-act-select"
+            aria-label="Select Story Act"
+            value={currentAct.act}
+            onChange={(e) => setActiveAct(Number(e.target.value))}
+            className="xvi-control w-full px-3 py-2 text-sm font-medium"
+          >
+            {STORY_WALKTHROUGH.map((act) => {
+              const done = act.steps.reduce((s, st) => s + (isChecked(st.id) ? 1 : 0), 0);
+              const label = cleanDisplayText(
+                spoilerSafe ? act.safeTitle : act.realTitle,
+                spoilerSafe,
+                idLookup,
+              );
+              return (
+                <option key={act.act} value={act.act}>
+                  {act.actCode}: {label} ({done}/{act.steps.length})
+                </option>
+              );
+            })}
+          </select>
+        </div>
+
+        <details
+          open={stepIndexOpen}
+          onToggle={(e) => setStepIndexOpen((e.currentTarget as HTMLDetailsElement).open)}
+          className="xvi-disclosure"
+        >
+          <summary className="flex items-center justify-between gap-2 px-3.5 py-2.5 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+            <span>
+              Step Index · {currentAct.shortLabel} ({actDoneCount}/{currentAct.steps.length})
+            </span>
+            <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+          </summary>
+          <ol className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] px-3 py-1.5">
+            {currentAct.steps.map((step, idx) => {
+              const done = isChecked(step.id);
+              const missablesLeft = (stepUnfinishedMissables.get(step.id) ?? []).length;
+              const isBookmarked = routeBookmark === `act-${currentAct.act}:${step.id}`;
+              return (
+                <li key={step.id} className="py-1">
+                  <button
+                    type="button"
+                    onClick={() => handleJumpToStep(step.id)}
+                    className="xvi-touch-target flex w-full items-center justify-between gap-2 rounded-[2px] px-2 py-1.5 text-left text-xs hover:bg-[var(--bg-inset)]"
+                  >
+                    <span className="min-w-0 flex-1 truncate">
+                      <span className="mr-1.5 font-crest font-bold text-[var(--accent-gold-strong)]">
+                        {idx + 1}.
+                      </span>
+                      <span
+                        className={
+                          done
+                            ? 'text-[var(--text-muted)] line-through'
+                            : 'font-medium text-[var(--text-primary)]'
+                        }
+                      >
+                        <SpoilerText
+                          safeText={step.safeTitle ?? step.title}
+                          realText={step.title}
+                          idLookup={idLookup}
+                        />
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1">
+                      {isBookmarked && (
+                        <>
+                          <Bookmark
+                            className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only"> (Bookmarked)</span>
+                        </>
+                      )}
+                      {missablesLeft > 0 && (
+                        <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 text-[10px] font-bold">
+                          {missablesLeft} exp.
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
+      </div>
+
+      {/* =================================================================
+          TWO-COLUMN BOUND READING SPREAD (lg+)
+          Left Sticky Spine: Persistent In-View Act & Step Index
+          Right Illuminated Folio: Active Act Spread & Inline Dossiers
+         ================================================================= */}
+      <div className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
+        {/* PERSISTENT IN-VIEW ACT & STEP INDEX (lg+) */}
+        <aside
+          aria-label="Act and Step Index"
+          className="hidden lg:block"
+        >
+          <div className="xvi-grimoire sticky top-[116px] flex max-h-[calc(100vh-132px)] flex-col overflow-hidden">
+            <div className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] px-3.5 py-2.5">
+              <p className="font-crest text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
+                Chronicle Index
+              </p>
+            </div>
+
+            <div className="overflow-y-auto p-3 space-y-4">
+              {/* All 7 Acts */}
+              <nav aria-label="Story Acts">
+                <ul className="space-y-1">
+                  {STORY_WALKTHROUGH.map((act) => {
+                    const selected = act.act === currentAct.act;
+                    const done = act.steps.reduce(
+                      (sum, st) => sum + (isChecked(st.id) ? 1 : 0),
+                      0,
+                    );
+                    return (
+                      <li key={act.act}>
+                        <button
+                          type="button"
+                          aria-current={selected ? 'true' : undefined}
+                          onClick={() => setActiveAct(act.act)}
+                          className={`xvi-touch-target flex w-full items-center justify-between gap-2 rounded-[2px] border px-2.5 py-2 text-left text-xs transition-colors ${
+                            selected
+                              ? 'border-[var(--accent-ember-strong)] bg-[var(--accent-ember-soft)] font-semibold text-[var(--text-primary)]'
+                              : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          <span className="min-w-0 truncate">
+                            <span className="font-crest text-[11px] font-bold text-[var(--accent-gold-strong)]">
+                              {act.act}.
+                            </span>{' '}
+                            {act.shortLabel}
+                            {act.act === 2 && (
+                              <span className="ml-1.5 font-crest text-[10px] font-bold text-[var(--accent-ember-strong)]">
+                                PONR
+                              </span>
+                            )}
+                          </span>
+                          <span className="shrink-0 tabular-nums text-[11px] text-[var(--text-muted)]">
+                            {done}/{act.steps.length}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              {/* Current Act Step Jump Index */}
+              <div className="border-t border-[var(--border-subtle)] pt-3">
+                <p className="mb-2 font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  {currentAct.shortLabel} Steps
+                </p>
+                <ol className="space-y-1">
+                  {currentAct.steps.map((step, idx) => {
+                    const done = isChecked(step.id);
+                    const missablesLeft = (stepUnfinishedMissables.get(step.id) ?? []).length;
+                    const isBookmarked = routeBookmark === `act-${currentAct.act}:${step.id}`;
+                    const isCutoff = step.kind === 'cutoff';
+                    return (
+                      <li key={step.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleJumpToStep(step.id)}
+                          className={`xvi-touch-target flex w-full items-start gap-2 rounded-[2px] border px-2 py-2 text-left text-xs leading-snug transition-colors ${
+                            isCutoff
+                              ? 'border-[var(--accent-ember-strong)] bg-[var(--accent-ember-soft)] text-[var(--text-primary)]'
+                              : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          <span className="mt-0.5 shrink-0 font-crest text-[10px] font-bold text-[var(--accent-gold-strong)]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className={done ? 'text-[var(--text-muted)] line-through' : ''}>
+                              <SpoilerText
+                                safeText={step.safeTitle ?? step.title}
+                                realText={step.title}
+                                idLookup={idLookup}
+                              />
+                            </span>
+                            {(isBookmarked || missablesLeft > 0) && (
+                              <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                                {isBookmarked && (
+                                  <span className="xvi-badge-gold rounded-[2px] px-1 py-0.5 text-[10px] font-semibold">
+                                    Bookmark
+                                  </span>
+                                )}
+                                {missablesLeft > 0 && (
+                                  <span className="xvi-badge-ember rounded-[2px] px-1 py-0.5 text-[10px] font-semibold">
+                                    {missablesLeft} missable left
+                                  </span>
+                                )}
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* MAIN WALKTHROUGH READING FOLIO */}
+        <div className="min-w-0 space-y-5">
+          {/* Act Header Folio */}
+          <header
+            id={`act-${currentAct.act}`}
+            tabIndex={-1}
+            className={`xvi-grimoire xvi-ember-rule space-y-3 p-4 sm:p-6 ${
+              highlightedAnchorId === `act-${currentAct.act}` ? 'xvi-target-highlight' : ''
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
+                  {currentAct.actCode}
+                </span>
+                <span className="text-xs font-medium text-[var(--text-muted)]">
+                  {currentAct.questSpan}
+                </span>
+              </div>
+              <span className="font-crest text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                {actDoneCount} / {currentAct.steps.length} Steps Complete
+              </span>
+            </div>
+
+            <h2 className="font-grimoire text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl">
+              <SpoilerRevealTitle
+                safeText={currentAct.safeTitle}
+                realText={currentAct.realTitle}
+                itemLabel={currentAct.actCode}
+                idLookup={idLookup}
+              />
+            </h2>
+
+            <p className="text-xs font-medium text-[var(--text-muted)]">
+              Realms: {currentAct.realms}
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              <SpoilerText text={currentAct.summary} idLookup={idLookup} />
+            </p>
+
+            <progress
+              value={actDoneCount}
+              max={currentAct.steps.length}
+              aria-label={`${currentAct.actCode} step completion: ${actDoneCount} of ${currentAct.steps.length}`}
+              className="xvi-progress"
+            />
+
+            {/* ALWAYS-VISIBLE Act Cutoff / Crafting Guard Warning (never hidden by filters!) */}
+            {currentAct.cutoffWarning && (
+              <div
+                role="note"
+                className="callout-ember flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+              >
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
+                  aria-hidden="true"
+                />
+                <p className="font-medium">
+                  <SpoilerText text={currentAct.cutoffWarning} idLookup={idLookup} />
+                </p>
+              </div>
+            )}
+
+            {/* Walkthrough Controls: Hide Completed + Scope Filter Bar */}
+            <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  aria-pressed={hideCompleted}
+                  onClick={() => setHideCompleted(!hideCompleted)}
+                  className={`xvi-touch-target inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 text-xs font-semibold transition-colors ${
+                    hideCompleted
+                      ? 'xvi-btn-active'
+                      : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                  }`}
+                >
+                  {hideCompleted ? (
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>
+                    {hideCompleted ? 'Showing Unfinished Only' : 'Hide Completed Steps'}
+                  </span>
+                </button>
+
+                <div className="flex items-center gap-2">
+                  {prevAct && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveAct(prevAct.act)}
+                      className="xvi-btn-ghost xvi-touch-target inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{prevAct.shortLabel}</span>
+                    </button>
+                  )}
+                  {nextAct && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveAct(nextAct.act)}
+                      className="xvi-btn-ghost xvi-touch-target inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      <span>{nextAct.shortLabel}</span>
+                      <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <ScopeFilterBar
+                activeScopes={activeScopes}
+                onToggleScope={toggleScope}
+                onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+                compact
+                caption="Walkthrough directions, cutoff/crafting warnings, combat dossiers, and unfinished missables always remain visible."
+              />
+            </div>
+          </header>
+
+          {hiddenCompletedStepCount > 0 && (
+            <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+              <span>
+                {hiddenCompletedStepCount} completed{' '}
+                {hiddenCompletedStepCount === 1 ? 'step' : 'steps'} hidden (steps with unfinished
+                missables and Point of No Return audits stay visible).
+              </span>
+              <button
+                type="button"
+                onClick={() => setHideCompleted(false)}
+                className="xvi-btn-ghost xvi-touch-target px-3 py-2 text-xs font-semibold text-[var(--accent-gold-strong)]"
+              >
+                Show all steps
+              </button>
+            </div>
+          )}
+
+          {/* CHRONOLOGICAL STORY STEPS */}
+          <div className="space-y-4">
+            {visibleSteps.map((step) => {
+              const stepIdx = currentAct.steps.indexOf(step) + 1;
+              const checked = isChecked(step.id);
+              const isBookmarked = routeBookmark === `act-${currentAct.act}:${step.id}`;
+              const kindMeta = STEP_KIND_META[step.kind];
+              const unfinishedMissables = stepUnfinishedMissables.get(step.id) ?? [];
+              const isPreTimeskipPonr = step.id === 'act2-07';
+
+              // Deduplicated inline entities (ZERO duplicates, ZERO redirects!)
+              const enemyItems: CombatEnemyEntry[] = dedupeIds(step.linkedEnemyIds)
+                .map((id) => enemyMap.get(id))
+                .filter((e): e is CombatEnemyEntry => Boolean(e));
+
+              const allQuestIds = isPreTimeskipPonr
+                ? []
+                : dedupeIds(
+                    step.checkIds?.filter((id) => id.startsWith('sq-')),
+                    step.linkedQuestIds,
+                  );
+              const allQuests: SideQuestEntry[] = allQuestIds
+                .map((id) => questMap.get(id))
+                .filter((q): q is SideQuestEntry => Boolean(q));
+
+              const allHuntIds = dedupeIds(
+                step.checkIds?.filter((id) => id.startsWith('hunt-')),
+                step.linkedHuntIds,
+              );
+              const allHunts: NotoriousMarkEntry[] = allHuntIds
+                .map((id) => huntMap.get(id))
+                .filter((h): h is NotoriousMarkEntry => Boolean(h));
+
+              const allTrialIds = dedupeIds(
+                step.checkIds?.filter((id) => id.startsWith('trial-')),
+                step.linkedTrialIds,
+              );
+              const allTrials: ChronolithTrialEntry[] = allTrialIds
+                .map((id) => trialMap.get(id))
+                .filter((t): t is ChronolithTrialEntry => Boolean(t));
+
+              const allCuriosityIds = dedupeIds(
+                step.checkIds?.filter((id) => id.startsWith('cur-')),
+                step.linkedCuriosityIds,
+              );
+              const allCuriosities: CuriosityEntry[] = allCuriosityIds
+                .map((id) => curiosityMap.get(id))
+                .filter((c): c is CuriosityEntry => Boolean(c));
+
+              const allGear: GearEntry[] = dedupeIds(step.linkedGearIds)
+                .map((id) => gearMap.get(id))
+                .filter((g): g is GearEntry => Boolean(g));
+
+              const allAchievements: AchievementEntry[] = dedupeIds(
+                step.checkIds?.filter((id) => id.startsWith('ach-')),
+              )
+                .map((id) => achievementMap.get(id))
+                .filter((a): a is AchievementEntry => Boolean(a));
+
+              // Scope-filter optional items while NEVER hiding missables, crafting traps, or combat dossiers
+              let filteredOutOptionalCount = 0;
+
+              const visibleQuests = allQuests.filter((q) => {
+                if (q.missable && !isChecked(q.id)) return true;
+                if (q.missable) return true;
+                const keep = matchesScope(q.tags, activeScopes);
+                if (!keep) filteredOutOptionalCount += 1;
+                return keep;
+              });
+
+              const visibleHunts = allHunts.filter((h) => {
+                if (h.craftingCritical) return true;
+                const keep = matchesScope(h.tags, activeScopes);
+                if (!keep) filteredOutOptionalCount += 1;
+                return keep;
+              });
+
+              const visibleTrials = allTrials.filter((t) => {
+                const keep = matchesScope(t.tags, activeScopes);
+                if (!keep) filteredOutOptionalCount += 1;
+                return keep;
+              });
+
+              const visibleCuriosities = allCuriosities.filter((c) => {
+                const keep = matchesScope(c.tags, activeScopes);
+                if (!keep) filteredOutOptionalCount += 1;
+                return keep;
+              });
+
+              const visibleGear = allGear.filter((g) => {
+                if (g.craftTrapWarning) return true;
+                const keep = matchesScope(g.tags, activeScopes);
+                if (!keep) filteredOutOptionalCount += 1;
+                return keep;
+              });
+
+              const visibleAchievements = allAchievements.filter((a) => {
+                if (a.missable) return true;
+                const keep = matchesScope(a.tags, activeScopes);
+                if (!keep) filteredOutOptionalCount += 1;
+                return keep;
+              });
+
+              const safeStepTitle = cleanDisplayText(
+                step.safeTitle ?? step.title,
+                true,
+                idLookup,
+              );
+
+              return (
+                <article
+                  key={step.id}
+                  id={step.id}
+                  tabIndex={-1}
+                  className={`xvi-grimoire p-4 sm:p-5 ${
+                    step.kind === 'cutoff' ? 'border-[var(--accent-ember-strong)]' : ''
+                  } ${highlightedAnchorId === step.id ? 'xvi-target-highlight' : ''}`}
+                >
+                  {/* Step Header */}
+                  <div className="flex items-start gap-2">
+                    <XviCheckbox
+                      checked={checked}
+                      onChange={() => toggleChecked(step.id)}
+                      ariaLabel={`Mark step ${stepIdx} complete: ${safeStepTitle}`}
+                    />
+                    <div className="min-w-0 flex-1 pt-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-crest text-xs font-bold text-[var(--accent-gold-strong)]">
+                            Step {stepIdx}
+                          </span>
+                          <span
+                            className={`rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider ${kindMeta.badgeClass}`}
+                          >
+                            {kindMeta.label}
+                          </span>
+                          {step.missable && (
+                            <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                              Expiring Window
+                            </span>
+                          )}
+                          <span className="text-xs text-[var(--text-muted)]">
+                            {step.realm} · {step.questRange}
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          aria-pressed={isBookmarked}
+                          aria-label={
+                            isBookmarked
+                              ? `Remove reading bookmark from step ${stepIdx}`
+                              : `Bookmark step ${stepIdx} as reading position`
+                          }
+                          onClick={() => handleToggleBookmark(currentAct.act, step.id)}
+                          className={`xvi-touch-target inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                            isBookmarked
+                              ? 'xvi-badge-gold'
+                              : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+                        </button>
+                      </div>
+
+                      <h3
+                        className={`mt-1.5 font-grimoire text-xl font-bold leading-snug sm:text-2xl ${
+                          checked ? 'text-[var(--text-muted)]' : 'text-[var(--text-primary)]'
+                        }`}
+                      >
+                        <SpoilerRevealTitle
+                          safeText={step.safeTitle ?? step.title}
+                          realText={step.title}
+                          itemLabel={`Step ${stepIdx}`}
+                          idLookup={idLookup}
+                        />
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Checked-step Unfinished Missable Guard */}
+                  {checked && unfinishedMissables.length > 0 && (
+                    <div
+                      role="status"
+                      className="callout-ember mt-3 flex items-start gap-2 p-3 text-xs font-medium text-[var(--text-primary)]"
+                    >
+                      <AlertTriangle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
+                        aria-hidden="true"
+                      />
+                      <p>
+                        Step checked, but{' '}
+                        <strong>
+                          {unfinishedMissables.length} unfinished missable{' '}
+                          {unfinishedMissables.length === 1 ? 'task remains' : 'tasks remain'}
+                        </strong>{' '}
+                        visible below so nothing expires by accident.
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Walkthrough Directions — ALWAYS VISIBLE (never hidden in spoiler-safe or scope filters) */}
+                  <div className="mt-3 space-y-3 pl-0 sm:pl-[52px]">
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                      <SpoilerText text={step.details} idLookup={idLookup} />
+                    </p>
+
+                    {/* Combat & Route Instructions — ALWAYS VISIBLE */}
+                    {step.tactics && step.tactics.length > 0 && (
+                      <div className="callout-gold space-y-1.5 p-3">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          Route &amp; Combat Guidance
+                        </p>
+                        <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                          {step.tactics.map((tip, i) => (
+                            <li key={i}>
+                              • <SpoilerText text={tip} idLookup={idLookup} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* =============================================================
+                        TRUE POINT OF NO RETURN AUDIT (act2-07):
+                        ALWAYS exposes all 18 Pre-Timeskip quests & live progress
+                        even under any active scope filter or hideCompleted!
+                       ============================================================= */}
+                    {isPreTimeskipPonr && (
+                      <section
+                        aria-label="Pre-Timeskip 18-Quest Departure Audit"
+                        className="callout-ember space-y-3 p-4"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <ShieldAlert
+                              className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]"
+                              aria-hidden="true"
+                            />
+                            <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
+                              Departure Audit — All {preTimeskipQuests.length} Expiring Pre-Timeskip
+                              Quests
+                            </h4>
+                          </div>
+                          <span className="xvi-badge-ember rounded-[2px] px-2 py-0.5 text-xs font-bold tabular-nums">
+                            {preTimeskipDoneCount} / {preTimeskipQuests.length} complete
+                          </span>
+                        </div>
+
+                        <progress
+                          value={preTimeskipDoneCount}
+                          max={preTimeskipQuests.length}
+                          aria-label={`Pre-Timeskip departure audit: ${preTimeskipDoneCount} of ${preTimeskipQuests.length} quests complete`}
+                          className="xvi-progress xvi-progress-ember"
+                        />
+
+                        <p className="text-xs leading-relaxed text-[var(--text-primary)]">
+                          Every quest below vanishes permanently once you depart for Drake’s Head in{' '}
+                          <strong>#26 The Crystals’ Curse</strong>. All {preTimeskipQuests.length}{' '}
+                          stay visible here regardless of active filters (0 Renown, 0 Curiosities,
+                          and 0 Trophies lost if skipped; required for 100% Quest Log).
+                        </p>
+
+                        <details open className="xvi-disclosure">
+                          <summary className="flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                            <span className="inline-flex items-center gap-1.5">
+                              <ListChecks
+                                className="h-4 w-4 text-[var(--accent-ember-strong)]"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                Full {preTimeskipQuests.length}-Quest Pre-Timeskip Checklist (
+                                {preTimeskipQuests.length - preTimeskipDoneCount} remaining)
+                              </span>
+                            </span>
+                            <ChevronDown
+                              className="xvi-chevron h-4 w-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </summary>
+                          <div className="space-y-4 border-t border-[var(--border-subtle)] p-3">
+                            {preTimeskipGrouped.map(([realm, quests]) => {
+                              const realmDone = quests.reduce(
+                                (sum, q) => sum + (isChecked(q.id) ? 1 : 0),
+                                0,
+                              );
+                              return (
+                                <div key={realm} className="space-y-1.5">
+                                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-1">
+                                    <h5 className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                                      {realm}
+                                    </h5>
+                                    <span className="text-[11px] font-semibold tabular-nums text-[var(--text-muted)]">
+                                      {realmDone} / {quests.length}
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1.5">
+                                    {quests.map((quest) => {
+                                      const qDone = isChecked(quest.id);
+                                      return (
+                                        <li
+                                          key={quest.id}
+                                          className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1"
+                                        >
+                                          <div className="flex items-start gap-1">
+                                            <XviCheckbox
+                                              checked={qDone}
+                                              onChange={() => toggleChecked(quest.id)}
+                                              ariaLabel={`Mark Pre-Timeskip quest complete: ${quest.title}`}
+                                            />
+                                            <details className="xvi-disclosure my-0.5 min-w-0 flex-1 border-0 bg-transparent">
+                                              <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                                <span
+                                                  className={
+                                                    qDone
+                                                      ? 'text-[var(--text-muted)] line-through'
+                                                      : ''
+                                                  }
+                                                >
+                                                  {quest.title}{' '}
+                                                  <span className="font-normal text-[var(--text-muted)]">
+                                                    — {quest.giver}
+                                                  </span>
+                                                </span>
+                                                <ChevronDown
+                                                  className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                                  aria-hidden="true"
+                                                />
+                                              </summary>
+                                              <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
+                                                <SideQuestEntryBody quest={quest} idLookup={idLookup} />
+                                              </div>
+                                            </details>
+                                          </div>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </details>
+                      </section>
+                    )}
+
+                    {/* =============================================================
+                        INLINE COLLAPSIBLE DOSSIERS (ZERO REFERENCE REDIRECTS!)
+                       ============================================================= */}
+
+                    {/* 1. Boss & Enemy Combat Dossiers */}
+                    {enemyItems.length > 0 && (
+                      <div className="space-y-2">
+                        {enemyItems.map((enemy) => (
+                          <StoryEnemyDisclosure
+                            key={enemy.id}
+                            enemy={enemy}
+                            defaultOpen={step.kind === 'boss'}
+                            idLookup={idLookup}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* 2. Inline Side Quests (deduplicated) */}
+                    {visibleQuests.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          Side Quests in This Step ({visibleQuests.length})
+                        </p>
+                        <ul className="space-y-1.5">
+                          {visibleQuests.map((quest) => {
+                            const qDone = isChecked(quest.id);
+                            return (
+                              <li
+                                key={quest.id}
+                                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5"
+                              >
+                                <div className="flex items-start gap-1">
+                                  <XviCheckbox
+                                    checked={qDone}
+                                    onChange={() => toggleChecked(quest.id)}
+                                    ariaLabel={`Mark side quest complete: ${quest.title}`}
+                                  />
+                                  <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
+                                    <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                      <span className="flex flex-wrap items-center gap-1.5">
+                                        <span
+                                          className={
+                                            qDone ? 'text-[var(--text-muted)] line-through' : ''
+                                          }
+                                        >
+                                          {quest.title}
+                                        </span>
+                                        {quest.missable && (
+                                          <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                                            Expires at #26
+                                          </span>
+                                        )}
+                                        {quest.curiosityReward && (
+                                          <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 text-[10px] font-semibold">
+                                            Curiosity
+                                          </span>
+                                        )}
+                                      </span>
+                                      <ChevronDown
+                                        className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                        aria-hidden="true"
+                                      />
+                                    </summary>
+                                    <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
+                                      <SideQuestEntryBody quest={quest} idLookup={idLookup} />
+                                    </div>
+                                  </details>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* 3. Inline Notorious Marks (deduplicated) */}
+                    {visibleHunts.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          Notorious Marks ({visibleHunts.length})
+                        </p>
+                        <ul className="space-y-1.5">
+                          {visibleHunts.map((mark) => {
+                            const hDone = isChecked(mark.id);
+                            return (
+                              <li
+                                key={mark.id}
+                                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5"
+                              >
+                                <div className="flex items-start gap-1">
+                                  <XviCheckbox
+                                    checked={hDone}
+                                    onChange={() => toggleChecked(mark.id)}
+                                    ariaLabel={`Mark hunt complete: Rank ${mark.rank} ${mark.name}`}
+                                  />
+                                  <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
+                                    <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                      <span className="flex flex-wrap items-center gap-1.5">
+                                        <span
+                                          className={`rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase ${
+                                            mark.rank === 'S'
+                                              ? 'xvi-badge-ember'
+                                              : mark.rank === 'A'
+                                                ? 'xvi-badge-gold'
+                                                : 'xvi-badge-neutral'
+                                          }`}
+                                        >
+                                          Rank {mark.rank}
+                                        </span>
+                                        <span
+                                          className={
+                                            hDone ? 'text-[var(--text-muted)] line-through' : ''
+                                          }
+                                        >
+                                          #{mark.number} {mark.name}
+                                        </span>
+                                        {mark.craftingCritical && (
+                                          <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 text-[10px] font-semibold">
+                                            Crafting Mat
+                                          </span>
+                                        )}
+                                      </span>
+                                      <ChevronDown
+                                        className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                        aria-hidden="true"
+                                      />
+                                    </summary>
+                                    <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
+                                      <HuntEntryBody mark={mark} idLookup={idLookup} />
+                                    </div>
+                                  </details>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* 4. Inline Chronolith Trials (deduplicated) */}
+                    {visibleTrials.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                          Chronolith Trials ({visibleTrials.length})
+                        </p>
+                        <ul className="space-y-1.5">
+                          {visibleTrials.map((trial) => {
+                            const tDone = isChecked(trial.id);
+                            return (
+                              <li
+                                key={trial.id}
+                                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5"
+                              >
+                                <div className="flex items-start gap-1">
+                                  <XviCheckbox
+                                    checked={tDone}
+                                    onChange={() => toggleChecked(trial.id)}
+                                    ariaLabel={`Mark Chronolith trial complete: ${trial.chronolithName}`}
+                                  />
+                                  <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
+                                    <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                      <span
+                                        className={
+                                          tDone ? 'text-[var(--text-muted)] line-through' : ''
+                                        }
+                                      >
+                                        {trial.chronolithName} — {trial.trialName}
+                                      </span>
+                                      <ChevronDown
+                                        className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                        aria-hidden="true"
+                                      />
+                                    </summary>
+                                    <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
+                                      <TrialEntryBody trial={trial} idLookup={idLookup} />
+                                    </div>
+                                  </details>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* 5. Inline Wall of Memories Curiosities (deduplicated) */}
+                    {visibleCuriosities.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          Wall of Memories Curiosities ({visibleCuriosities.length})
+                        </p>
+                        <ul className="space-y-1.5">
+                          {visibleCuriosities.map((cur) => {
+                            const cDone = isChecked(cur.id);
+                            return (
+                              <li
+                                key={cur.id}
+                                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5"
+                              >
+                                <div className="flex items-start gap-1">
+                                  <XviCheckbox
+                                    checked={cDone}
+                                    onChange={() => toggleChecked(cur.id)}
+                                    ariaLabel={`Mark Curiosity collected: ${cur.name}`}
+                                  />
+                                  <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
+                                    <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                      <span
+                                        className={
+                                          cDone ? 'text-[var(--text-muted)] line-through' : ''
+                                        }
+                                      >
+                                        {cur.name}{' '}
+                                        <span className="font-normal text-[var(--text-muted)]">
+                                          ({cur.category})
+                                        </span>
+                                      </span>
+                                      <ChevronDown
+                                        className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                        aria-hidden="true"
+                                      />
+                                    </summary>
+                                    <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
+                                      <CuriosityEntryBody curiosity={cur} idLookup={idLookup} />
+                                    </div>
+                                  </details>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* 6. Inline Weapons, Armor & Accessories (sell traps expanded by default!) */}
+                    {visibleGear.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          Gear, Relics &amp; Crafting Guards ({visibleGear.length})
+                        </p>
+                        <div className="space-y-1.5">
+                          {visibleGear.map((gear) => (
+                            <details
+                              key={gear.id}
+                              open={Boolean(gear.craftTrapWarning)}
+                              className="xvi-disclosure"
+                            >
+                              <summary className="flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                <span className="flex flex-wrap items-center gap-1.5">
+                                  <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 text-[10px] font-bold uppercase">
+                                    {gear.slot}
+                                  </span>
+                                  <span>{gear.name}</span>
+                                  {gear.craftTrapWarning && (
+                                    <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                                      Do Not Sell
+                                    </span>
+                                  )}
+                                </span>
+                                <ChevronDown
+                                  className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                  aria-hidden="true"
+                                />
+                              </summary>
+                              <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                                <GearEntryBody gear={gear} idLookup={idLookup} />
+                              </div>
+                            </details>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* 7. Inline Trophies / Achievements (deduplicated) */}
+                    {visibleAchievements.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                          Trophies / Achievements Earned Here ({visibleAchievements.length})
+                        </p>
+                        <ul className="space-y-1.5">
+                          {visibleAchievements.map((ach) => {
+                            const aDone = isChecked(ach.id);
+                            return (
+                              <li
+                                key={ach.id}
+                                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5"
+                              >
+                                <div className="flex items-start gap-1">
+                                  <XviCheckbox
+                                    checked={aDone}
+                                    onChange={() => toggleChecked(ach.id)}
+                                    ariaLabel={`Mark trophy unlocked: ${ach.name}`}
+                                  />
+                                  <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
+                                    <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
+                                      <span className="flex flex-wrap items-center gap-1.5">
+                                        <span className="xvi-badge-aether rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase">
+                                          {ach.grade}
+                                        </span>
+                                        <span
+                                          className={
+                                            aDone ? 'text-[var(--text-muted)] line-through' : ''
+                                          }
+                                        >
+                                          {ach.name}
+                                        </span>
+                                      </span>
+                                      <ChevronDown
+                                        className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                                        aria-hidden="true"
+                                      />
+                                    </summary>
+                                    <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
+                                      <AchievementEntryBody achievement={ach} idLookup={idLookup} />
+                                    </div>
+                                  </details>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+
+                    {filteredOutOptionalCount > 0 && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                        <span>
+                          {filteredOutOptionalCount} optional{' '}
+                          {filteredOutOptionalCount === 1 ? 'entry' : 'entries'} outside active
+                          scope filter.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+                          className="xvi-btn-ghost xvi-touch-target px-3 py-2 text-xs font-semibold text-[var(--accent-gold-strong)]"
+                        >
+                          Show all scopes
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Act Marginal Notes & Chapter Navigation */}
+          <ScratchpadBox
+            noteKey={actNoteKey}
+            label={`${currentAct.shortLabel} Marginal Notes`}
+            placeholder={`Record reminders for ${currentAct.shortLabel} (missing chests, Eikon setups, crafting materials)…`}
+          />
+
+          <nav
+            aria-label="Act turner"
+            className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4"
+          >
+            {prevAct ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveAct(prevAct.act);
+                  window.scrollTo({ top: 0 });
+                }}
+                className="xvi-btn-ghost xvi-touch-target inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Previous: {prevAct.actCode}</span>
+              </button>
+            ) : (
+              <span />
+            )}
+            {nextAct && (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveAct(nextAct.act);
+                  window.scrollTo({ top: 0 });
+                }}
+                className="xvi-seal-cta xvi-touch-target inline-flex items-center gap-2 px-5 py-2.5 text-xs"
+              >
+                <span>Next: {nextAct.actCode}</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </nav>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default StoryWalkthroughView;
