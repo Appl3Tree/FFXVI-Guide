@@ -215,18 +215,41 @@ for (const q of quests) {
   }
 }
 
-// 5. Chronolith Trials (8), Kairos Gate, 18 Medals of Valor
+// 5. Chronolith Trials (8), Kairos Gate (20+1 Circles), 18 Medals of Valor
 const trials = guide.CHRONOLITH_TRIALS;
 check(trials.length === 8 && guide.CHRONOLITH_TOTAL_COUNT === 8, `Expected 8 Chronolith Trials, got ${trials.length}`);
 const trialIds = uniqueIds('Chronolith Trials', trials);
 equal(trials.map((t) => t.id), guide.ALL_CHRONOLITH_IDS, 'ALL_CHRONOLITH_IDS parity');
 check(trials.filter((t) => !t.isDlc).length === 7, 'Expected 7 Base Chronolith Trials');
 check(trials.find((t) => t.isDlc)?.chronolithName === 'The Hand of Tethys', 'DLC Chronolith must be The Hand of Tethys');
+check(
+  guide.CHRONOLITH_ADDITIONAL_BONUSES.length === 7,
+  `Expected 7 Chronolith Additional/Clear Bonuses, got ${guide.CHRONOLITH_ADDITIONAL_BONUSES.length}`,
+);
+for (const trial of trials) {
+  check(
+    trial.stageLoadouts?.length === 4,
+    `Trial ${trial.id}: expected 4 stageLoadouts, got ${trial.stageLoadouts?.length}`,
+  );
+  check(
+    trial.timeBonuses?.length === 10,
+    `Trial ${trial.id}: expected 10 timeBonuses, got ${trial.timeBonuses?.length}`,
+  );
+}
 
 const medals = guide.MEDALS_OF_VALOR;
 check(medals.length === 18, `Expected 18 Medals of Valor, got ${medals.length}`);
 const medalIds = uniqueIds('Medals of Valor', medals);
 equal(guide.KAIROS_GATE_GUIDE.bossCircles.map((b) => b.circle), [5, 10, 15, 20], 'Kairos Boss Circles');
+equal(
+  guide.KAIROS_GATE_GUIDE.circles.map((c) => c.circle),
+  Array.from({ length: 21 }, (_, idx) => idx + 1),
+  'Kairos Gate Circles 1–21 coverage',
+);
+check(
+  guide.KAIROS_GATE_GUIDE.fixedAttributes.length === 2,
+  'Expected Action + Final Fantasy Mode fixedAttributes',
+);
 
 // 6. Wall of Memories (25 = 22 Base + 3 DLC), Patron's Whisper (16 to 2,850), Orchestrion Rolls (77)
 const curiosities = guide.WALL_CURIOSITIES;

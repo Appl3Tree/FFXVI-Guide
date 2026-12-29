@@ -149,13 +149,14 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Storm Caer Norvent to defeat Benedikta Harman (Medal #2; unlocks Garuda & With Great Power!), then survive the towering Eikon clash against Garuda in The Eye of the Tempest (Medal #3; drops Wind Shard for Stormcry!).',
         tactics: [
-          'Equip Heatwave before Caer Norvent: reflecting Benedikta’s wind sickles cuts Heatwave’s cooldown by 66% and earns Packing Heat cleanly.',
+          'Equip Heatwave before Caer Norvent: reflecting Benedikta’s wind projectiles cuts Heatwave’s cooldown by 66% and earns Packing Heat cleanly. Wait for her white claw glint + audio chime before lunges; at ~50% HP she shifts into winged Garuda-aspect where Tornado locks the center arena.',
           'As soon as Garuda’s Deadly Embrace unlocks, ALWAYS yank partially staggered (50% Will Gauge) heavy enemies down for Deadly Takedown — it remains one of the best mechanics all game!',
         ],
         stagePickups: [
-          { item: '50 Gil, Steelsilk ×5', location: 'Caer Norvent — Wooden Chest in the left side room of the Royal Tognvaldr area', category: 'Stage Coffer' },
-          { item: 'The Favor of Fire (Scarlet Cyclone)', location: 'Caer Norvent — Wooden Chest in the left side room of the Royal Tognvaldr area', category: 'Accessory / Relic' },
+          { item: '50 Gil, Steelsilk ×5', location: 'Caer Norvent — Wooden Chest in the left side room of the Royal Tognvaldr area (before the iron gate)', category: 'Stage Coffer' },
+          { item: 'The Favor of Fire (Scarlet Cyclone)', location: 'Caer Norvent — Wooden Chest after defeating the Royal Tognvaldr and opening the iron gate', category: 'Accessory / Relic' },
           { item: 'Bloody Hide ×10', location: 'Caer Norvent — Wooden Chest inside the large wooden doors after defeating the courtyard Royal troops', category: 'Stage Coffer' },
+          { item: 'Clouded Eye ×2', location: 'Caer Norvent — Guaranteed drop from Chirada & Suparna mini-bosses', category: 'Boss Drop' },
           { item: 'Meteorite', location: 'Caer Norvent — Wooden Chest in the left-path bedroom up the stairs after defeating Chirada and Suparna', category: 'Rare Material' },
           { item: 'The Favor of Fire (Heatwave)', location: 'Caer Norvent — Wooden Chest inside the armory directly ahead of the bedroom', category: 'Accessory / Relic' },
         ],
@@ -202,7 +203,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Receive Invictus (165/165) in Eastpool and sweep Martha’s Rest & Greensheaves for False Friends (sq-06), Crystalline Lifeline (sq-07), and Beast Against Beast (sq-08). Descend into Phoenix Gate’s Apodytery to overcome Infernal Eikon and Infernal Shadow (Medal #5), unlocking Acceptance, Fire Shard (Flametongue), and Limit Break (L3+R3)!',
         tactics: [
-          'Use Heatwave to counter Scorched Earth and Fira orbs, and sidestep untelegraphed Flame Toss mortar volleys with Phoenix Shift.',
+          'Infernal Eikon & Infernal Shadow both have low Will Gauges: save Rising Flames + Wicked Wheel for stagger bursts, reflect Scorched Earth and Fira orbs with Heatwave, and sidestep untelegraphed Flame Toss mortar barrages with Phoenix Shift.',
           'Once Limit Break unlocks, invest in Will-o’-the-Wykes (1,700 AP) as soon as possible for 4-hit damage immunity.',
         ],
         stagePickups: [
@@ -211,6 +212,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: '50 Gil, Sharp Fang ×5', location: 'Phoenix Gate Ruins — Glowing White Chest after defeating the Fallen Bugs and Defense Node', category: 'Stage Coffer' },
           { item: 'The Favor of Wind (Gouge)', location: 'Phoenix Gate Ruins — Glowing White Chest after defeating the 1st Fallen Guardian', category: 'Accessory / Relic' },
           { item: 'The Will of Wind (Rook’s Gambit)', location: 'Phoenix Gate Ruins — Glowing White Chest after defeating the Fallen Bugs and Bombs', category: 'Accessory / Relic' },
+          { item: '1,200 Gil', location: 'Phoenix Gate Ruins — Glowing White Chest immediately after riding the elevator up past the Bombs hallway', category: 'Stage Coffer' },
           { item: 'The Favor of Wind (Wicked Wheel)', location: 'Phoenix Gate Ruins — Glowing White Chest at the bottom of the elevator after defeating the Iron Giant', category: 'Accessory / Relic' },
         ],
         checkIds: ['sq-06', 'sq-07', 'sq-08', 'roll-19', 'ach-16-04', 'ach-16-16'],
@@ -303,16 +305,18 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#26 The Crystals’ Curse',
         kind: 'boss',
         details:
-          'Infiltrate Oriflamme and Drake’s Head, loot the Coral Sword (185/185) chest along the way, and defeat Typhon and Typhon the Transgressor (Medal #6) to earn Lawless, inherit Ramuh’s Blind Justice, and trigger the pivotal five-year timeskip.',
+          'Infiltrate Oriflamme and Drake’s Head, win The Favor of the Inferno (Ignition) from the Imperial Cannonier mini-boss, kick down the wooden planks after the Akashic Champion for the Coral Sword (185/185) chest, and defeat Typhon and Typhon the Transgressor (Medal #6) to earn Lawless, inherit Ramuh’s Blind Justice, and trigger the pivotal five-year timeskip.',
         tactics: [
-          'Typhon’s swings arrive later than they look — hold your dodge a half-beat longer than normal.',
-          'In Phase 2, keep mid-distance during Demon Wall so Wildfire lines up cleanly through each safe cutout; chain 4-hit combos into Fireball Burst + Backdraft during staggers.',
+          'Phase 1 Typhon swings are deliberately delayed — hold your dodge half a beat longer than normal.',
+          'In Phase 2 (Ifrit), stay mid-range during Demon Wall so Wildfire threads the safe cutouts cleanly; chain 4-hit melee combos into Fireball Burst + Backdraft during every stagger.',
         ],
         stagePickups: [
+          { item: '800 Gil', location: 'Drake’s Head — Wooden Chest down the ladder to the left right after Cid opens the first mine door', category: 'Stage Coffer' },
+          { item: 'The Favor of the Inferno (Ignition)', location: 'Drake’s Head — Guaranteed drop from the Imperial Cannonier mini-boss', category: 'Boss Drop' },
           { item: 'Meteorite', location: 'Drake’s Head — Wooden Chest to the right of the central minecart near wooden boxes', category: 'Rare Material' },
           { item: '60 Gil, Sharp Fang ×7', location: 'Drake’s Head — Wooden Chest beside an upright minecart near crystal-shard boxes', category: 'Stage Coffer' },
           { item: 'Wyrrite ×10', location: 'Drake’s Head — Wooden Chest down the right-hand side path before pulling the gate lever', category: 'Stage Coffer' },
-          { item: 'Coral Sword', location: 'Drake’s Head — Wooden Chest at the far end of the right-hand side path before the gate lever', category: 'Weapon' },
+          { item: 'Coral Sword', location: 'Drake’s Head — Wooden Chest after pulling the gate lever, defeating the Akashic Champion, kicking down the wooden planks, and following the path to the end', category: 'Weapon' },
           { item: 'Steelsilk ×10, Bloody Hide ×10, Magicked Ash ×10', location: 'Drake’s Head — Steel Chest up the stairs right after kicking down the iron gate with Cid', category: 'Stage Coffer' },
         ],
         checkIds: ['ach-16-05'],
@@ -405,8 +409,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Start August’s Blacksmith’s Blues (sq-20) at #35 Here Be Monsters and slay Mark #4 Dozmare (hunt-04, Scarletite) to unlock Drakeslayer’s Gear drafts. Sail to the Iron Kingdom, loot Mythril Wristlets & The Grace of the Inferno (Will-o’-the-Wykes) inside Drake’s Breath, and defeat Liquid Flame (Medal #8) for Legacy. CRAFTING TRAP RULE: From here onward, NEVER sell unique boss or Notorious Mark drops!',
         tactics: [
-          'Keep Liquid Flame near the arena center — stepping on the outer lava ring deals tick damage and cancels its Medal of Valor.',
-          'Cancel your scripted starting Limit Break (L3+R3) against Liquid Flame so you save full gauges for its first 1.5x Stagger.',
+          'Cancel your scripted opening Limit Break (L3+R3) against Liquid Flame to preserve gauge for its first 1.5x Stagger, and stay off the outer lava ring (ticks damage and breaks Medal #8).',
+          'Re-lock immediately after each beast morph (Coeurl/Wyvern) so camera swings never blindside you, and dodge Eleventh Hour’s expanding shockwaves cleanly.',
         ],
         stagePickups: [
           { item: 'Black Blood', location: 'Rosaria — Hawk’s Cry Cliff', category: 'Valuable Coffer' },
@@ -420,6 +424,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'The Breath of Wind (Aerial Blast)', location: 'Drake’s Breath — Wooden Chest up the stairs after defeating the Akashic Minotaur and Worgens', category: 'Accessory / Relic' },
           { item: 'Steelsilk ×10, Bloody Hide ×10', location: 'Drake’s Breath — Wooden Chest after defeating the Salamander before passing under the gate', category: 'Stage Coffer' },
           { item: 'Mythril Wristlets', location: 'Drake’s Breath — Wooden Chest after defeating the Red Mousse', category: 'Armor' },
+          { item: '1,200 Gil', location: 'Drake’s Breath — Wooden Chest in the Oratory after defeating the Ironblood Commander & 3 Crusaders', category: 'Stage Coffer' },
           { item: 'The Grace of the Inferno (Will-o’-the-Wykes)', location: 'Drake’s Breath — Wooden Chest after defeating the 2nd Ironblood Fanatic and Ironblood troops', category: 'Accessory / Relic' },
         ],
         checkIds: ['hunt-04', 'sq-20', 'sq-52', 'roll-24', 'ach-16-06'],
@@ -481,15 +486,18 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#43 Into the Darkness',
         kind: 'boss',
         details:
-          'Descend into Drake’s Fang, looting The Favor of Lightning (Thunderstorm), The Favor of Lightning (Lightning Rod), and The Favor of Earth (Upheaval), then conquer the colossal multi-phase Eikon showdown against Titan and Titan Lost (Medal #10) to earn From Stone to Sand!',
+          'Descend into Drake’s Fang, looting The Favor of Lightning (Lightning Rod) and The Favor of Earth (Upheaval) coffers and winning The Favor of Lightning (Thunderstorm) from the Undertaker mini-boss at the Castle Dazbog entrance, then conquer the colossal multi-phase Eikon showdown against Titan and Titan Lost (Medal #10) to earn From Stone to Sand!',
         tactics: [
-          'Spam Fireball continuously through the Phase 2 boulder tunnel (no jumping needed) to shatter incoming rocks cleanly.',
-          'Watch Phase 3’s wide, slow floating swings closely and hit every Cinematic Evasion/Clash prompt cleanly.',
+          'Phase 1 Titan: punish heavy slams with Brimstone and 4-hit combos -> Backdraft. Phase 2 boulder tunnel: hold/spam Fireball continuously (no jumping required) to clear rocks.',
+          'Phase 3 floating arcs: delay your dodges on wide sweeps and nail every Cinematic Clash and Cinematic Evasion QTE cleanly.',
         ],
         stagePickups: [
           { item: 'Steelsilk ×10, Bloody Hide ×10, Magicked Ash ×10', location: 'Drake’s Fang — Wooden Chest in the left-side room after defeating the 3 Orcish Mesmerizers', category: 'Stage Coffer' },
           { item: 'The Favor of Lightning (Lightning Rod)', location: 'Drake’s Fang — Wooden Chest after pulling the lever beyond the large Orcish Fodders and Mesmerizers pack', category: 'Accessory / Relic' },
+          { item: 'Meteorite ×3', location: 'Drake’s Fang — Guaranteed drop from the Orcish Warlord mini-boss', category: 'Boss Drop' },
+          { item: 'The Favor of Lightning (Thunderstorm)', location: 'Drake’s Fang — Guaranteed boss drop from the Undertaker mini-boss at Castle Dazbog entrance (NOT a chest!)', category: 'Boss Drop' },
           { item: '100 Gil, Sharp Fang ×10', location: 'Drake’s Fang — Wooden Chest on the right side after entering Castle Dazbog', category: 'Stage Coffer' },
+          { item: '1,600 Gil', location: 'Drake’s Fang — Wooden Chest up the Castle Dazbog stairs in the left dead end', category: 'Stage Coffer' },
           { item: 'The Favor of Earth (Upheaval)', location: 'Drake’s Fang — Steel Chest behind the right-hand hallway door after defeating the Lich and Revenants', category: 'Accessory / Relic' },
         ],
         checkIds: ['ach-16-08'],
@@ -544,8 +552,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Grab the Sand and Stone Orchestrion Roll chest in the western alley of Boklad Markets (plus Ancient Sword in Steps of the Forgotten), then assault Twinside. Defeat the White Dragon, Necrophobe, and Bahamut (Medal #11) to claim Twin Flames, Light Shard (Brightburn), and Bahamut’s Wings of Light / Gigaflare!',
         tactics: [
-          'Loot The Breath of Lightning (Judgment Bolt) and The Favor of Earth (Raging Fists) chests inside the Crystalline Dominion.',
-          'Master Gigaflare (11,980 AP) as your top priority — its 60s cooldown and time-slow carry every stagger rotation into NG+.',
+          'White Dragon: its head takes +20% damage; it locks around ~30% HP until casting Dragon Dance (<50% HP), then collapses ~5 seconds afterward for a free stagger burst window.',
+          'Bahamut Phase 4 (orbital duel — the only phase checked for Medal #11): loop 3-hit combos -> Backdraft and watch sweeping Megaflare beam timings closely. Master Gigaflare (11,980 AP) right afterward — its 60s CD and time-slow carry every stagger rotation into NG+.',
         ],
         stagePickups: [
           { item: 'Goblin Coin, Magicked Ash ×15, Steelsilk ×15', location: 'Dhalmekia — Abandoned Fishing Village', category: 'Valuable Coffer' },
@@ -560,6 +568,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'The Favor of Earth (Raging Fists)', location: 'The Crystalline Dominion — Wooden Chest at the bottom of the stairs after defeating 2 Dragoon Knights', category: 'Accessory / Relic' },
           { item: 'The Breath of Lightning (Judgment Bolt), Magicked Ash ×15', location: 'The Crystalline Dominion — Wooden Chest after defeating the Lich and climbing to the next area', category: 'Accessory / Relic' },
           { item: 'Black Blood, Bloody Hide ×10', location: 'The Crystalline Dominion — Wooden Chest on the right side after defeating the Specters and Revenants and climbing the short wall', category: 'Valuable Coffer' },
+          { item: 'Whitewyrm Bone ×3', location: 'The Crystalline Dominion — Guaranteed drop from the White Dragon boss', category: 'Boss Drop' },
         ],
         checkIds: ['sq-60', 'sq-61', 'sq-62', 'sq-63', 'roll-13', 'roll-14', 'roll-23', 'ach-16-09', 'ach-16-26', 'ach-16-27'],
         linkedEnemyIds: ['enemy-05', 'enemy-31'],
@@ -766,8 +775,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Land on Waloed’s Shadow Coast, detour into The Angry Gap’s eastern chasm for the Masamune (310/310) chest AND Shiva’s Hand of Rhea Chronolith (trial-06), and slay S-Rank Mark #22 Pandemonium (hunt-22, Stained Loincloth) in Wolfdarr. Ascend Reverie to conquer Barnabas / Odin (Medal #14), earning A Vessel Complete, Dark Shard (Everdark), and Odin’s Arm of Darkness!',
         tactics: [
-          'Sprint directly behind Odin whenever he calls Blinding Steel, and save big ultimates past his scripted phase thresholds.',
-          'Once Odin unlocks, practice Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken to knock out Every Damn Sinew and easily break 50,000+ stagger damage (It’s Over 50,000)!',
+          'Barnabas / Odin HP Phase Locks: Scripted transitions (Gungnir, Lord of the Underworld) cut burst short — hold big ultimates until right after transitions! Sprint directly behind him on Blinding Steel, and dodge Gungnir’s impact then step back from the residual shockwaves.',
+          'Target Soultaker’s head (+20% damage) on the way up Reverie. Once Odin unlocks, practice Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken to knock out Every Damn Sinew and easily break 50,000+ stagger damage (It’s Over 50,000)!',
         ],
         stagePickups: [
           { item: 'Amber', location: 'Waloed — Wolfdarr', category: 'Valuable Coffer' },
@@ -779,6 +788,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Amber', location: 'Waloed — Eistla', category: 'Valuable Coffer' },
           { item: 'Adamantine Gauntlets', location: 'Waloed — Halfcombe', category: 'Armor' },
           { item: 'The Favor of Ice (Ice Age)', location: 'Reverie — Glowing White Chest in the room after defeating the Purple Bavarois', category: 'Accessory / Relic' },
+          { item: 'Meteorite ×5', location: 'Reverie — Guaranteed drop from the Soultaker mini-boss (head takes +20% damage)', category: 'Boss Drop' },
           { item: 'The Will of Ice (Mesmerize)', location: 'Reverie — Glowing White Chest at the edge of the platform after the elevator and 3 Fallen Hunters', category: 'Accessory / Relic' },
         ],
         checkIds: [
@@ -803,8 +813,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Forge Everdark (315/315), loot the Indomitable Orchestrion Roll chest in Eistla, and note the 5 Akashic Hyenas east of Ravenwit Walls (fastest AP farm in FFXVI!). Conquer Odin’s Hand of Enceladus (trial-07 -> completes all 7 Base Chronoliths for cur-22 The Circle of Malius!), slay Marks #23 Gobermouch (hunt-23 — ONLY Primitive Battlehorn!), #24 Agni (hunt-24), #25 Bygul (hunt-25), #26 Thanatos (hunt-26 — Darksteel #1/2!), and #27 Terminus (hunt-27). Assault Drake’s Spine to defeat Ultima (Medal #15) for Ashes to Ashes and The Pull of Darkness (Dancing Steel)!',
         tactics: [
+          'Behemoth Phase & 1 HP Lock: Head takes +20% damage, and its Will Gauge carries across Phase 1 -> Phase 2 (~60% HP) — pull it down at 50% in P1 then drop Judgment Bolt immediately in P2 to instant-stagger! Hard HP Lock: Behemoth stays at 1 HP and CANNOT die until it casts Meteor (~10–15% HP) and Extinction self-destructs.',
+          'Ultima: use Garuda’s Deadly Leap to clear Neutron Flare ground waves cleanly. Equip The Pull of Darkness (Dancing Steel) immediately and NEVER sell it (1/run; fuse +1 in NG+!).',
           'Grab the Treasure Map in Great Southern Gate (Waloed) to unlock the 100,000-Gil "One Man’s Treasure" valuable in Titan’s Wake (Dhalmekia) — funds Orchestrion Rolls and Eureka effortlessly!',
-          'Equip The Pull of Darkness immediately and NEVER sell it (fuse +1 in NG+!).',
         ],
         stagePickups: [
           { item: 'Amber', location: 'Waloed — Great Southern Gate', category: 'Valuable Coffer' },
@@ -818,8 +829,11 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Empty Shard, Wyrrite ×30, Sharp Fang ×30', location: 'Waloed — Badbach Conservatory', category: 'Valuable Coffer' },
           { item: 'The Will of Ice (Rime)', location: 'Drake’s Spine — Wooden Chest down the stairs after defeating the large Akashic Osfreyrs and Sigfreyrs wave', category: 'Accessory / Relic' },
           { item: 'Steelsilk ×15, Bloody Hide ×15, Sharp Fang ×15', location: 'Drake’s Spine — Wooden Chest in the dead end near a broken wagon after the smaller Akashic wave', category: 'Stage Coffer' },
+          { item: '2,400 Gil', location: 'Drake’s Spine — Wooden Chest down the stairs right after defeating the Akashic Coeurl & Revenants', category: 'Stage Coffer' },
           { item: 'The Will of Light (Satellite)', location: 'Drake’s Spine — Wooden Chest in the small room to the right at the castle fork', category: 'Accessory / Relic' },
           { item: '100 Gil, Wyrrite ×10, Magicked Ash ×10', location: 'Drake’s Spine — Wooden Chest up the stairs from the small right-hand room at the fork', category: 'Stage Coffer' },
+          { item: 'Behemoth Shackle ×2', location: 'Drake’s Spine — Guaranteed drop from the Behemoth boss', category: 'Boss Drop' },
+          { item: 'The Pull of Darkness (Dancing Steel)', location: 'Drake’s Spine — Guaranteed drop from Ultima (1/run — fuse +1 in NG+!)', category: 'Boss Drop' },
         ],
         checkIds: [
           'sq-79',
@@ -1027,12 +1041,14 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           'Loot Escapement Bit (gear-36, Bit 1/6) after the 3 Surveillance Units, then defeat Sigma (enemy-14) to claim Fallen Enforcer (390/390 — equip immediately & NEVER SELL!) + Living Tissue ×3. Take the lift up, grab Fallen Belt (gear-19) and Nourishment Bit (gear-37, Bit 2/6) after the Spire Wyvern room, then defeat Omicron (enemy-15) for Bombardment Bit (gear-38, Bit 3/6).',
         tactics: [
           'Dispel Domovoi Hearthflame bubbles safely from range with Charged Magic before diving into goblin packs.',
-          'Against Sigma, Permafrost his opening Ballistic Kick backwards and set up Lightning Rod + Dancing Steel so his Energy Blast feeds your rod.',
+          'Sigma HP Lock: Head takes +20% DMG; Permafrost his opening Ballistic Kick backwards and set up Lightning Rod + Dancing Steel so Energy Blast feeds your rod. Sigma CANNOT die before casting Fulmination (~60% HP) — hold killing burst until Fulmination ends.',
         ],
         stagePickups: [
           { item: 'Escapement Bit, Steelsilk ×100', location: 'The Sagespire — Glowing White Chest after defeating 3 Surveillance Unit MMCs', category: 'Fallen Bit' },
+          { item: 'Fallen Enforcer, Living Tissue ×3', location: 'The Sagespire — Guaranteed drop from Sigma (DO NOT SELL — 3× split 1/1/1 across Omega Weapon, Fallen Belt +1, and Fallen Bracelets +1: zero surplus!)', category: 'Boss Drop' },
           { item: 'Fallen Belt', location: 'The Sagespire — Glowing White Chest after taking the lift to the Lower Ring, before the Spire Wolfs room', category: 'Armor' },
           { item: 'Nourishment Bit, Wyrrite ×100', location: 'The Sagespire — Glowing White Chest after defeating the Domovikhas, Domovoi, Spire Raptors, and Spire Wyvern', category: 'Fallen Bit' },
+          { item: 'Bombardment Bit', location: 'The Sagespire — Guaranteed drop from the 1st Omicron boss (Bit 3/6)', category: 'Boss Drop' },
         ],
         linkedEnemyIds: ['enemy-14', 'enemy-15', 'enemy-29'],
         linkedGearIds: ['gear-10', 'gear-19', 'gear-36', 'gear-37', 'gear-38'],
@@ -1046,13 +1062,15 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Grab Fallen Bracelets (gear-20), clear Assault Unit OGR / Prototype Unit EVLs (enemy-16) to loot Disengagement Bit (gear-39, Bit 4/6), and defeat Angra Mainyu (enemy-17) for Aqueous Humours ×3 (DO NOT SELL!). On the Upper Ring, claim the game-changing Assailment Bit (gear-40, Bit 5/6 — 2.0x Stagger cap!) and equip it immediately before defeating Asterios (enemy-18) for Revivement Bit (gear-41, Bit 6/6 -> Bit Fit Trophy!). Squeeze past the final corridor for The Worm Mounts Orchestrion Roll chest.',
         tactics: [
-          'Use Rook’s Gambit on Angra Mainyu’s close-range Bite and rush in right after every Roulette finishes for a free Lightning Rod + Dancing Steel setup.',
+          'Angra Mainyu Double-Roulette HP Lock: Counter its close-range Bite with Rook’s Gambit and punish its post-Roulette slump (+5% DMG taken) with Lightning Rod + Dancing Steel. It MUST cast Roulette twice before it can die (the 2nd Roulette spawns 4 sweeping clones)!',
           'With Assailment Bit equipped, Diamond Dust spikes boss staggers straight toward 2.0x — Asterios melts in a single stagger!',
         ],
         stagePickups: [
           { item: 'Fallen Bracelets', location: 'The Sagespire — Glowing White Chest on the side path after defeating the Spire Dragonets', category: 'Armor' },
           { item: 'Disengagement Bit, Bloody Hide ×100', location: 'The Sagespire — Glowing White Chest after defeating the Surveillance Unit MMCs and Prototype Unit EVLs', category: 'Fallen Bit' },
+          { item: 'Aqueous Humours ×3', location: 'The Sagespire — Guaranteed drop from Angra Mainyu (DO NOT SELL — 3× split 1/1/1 across Omega Weapon, Fallen Belt +2, and Fallen Bracelets +2: zero surplus!)', category: 'Boss Drop' },
           { item: 'Assailment Bit', location: 'The Sagespire — Glowing White Chest up the stairs after defeating the Domovikhas and Domovoi (2.0x Stagger cap!)', category: 'Fallen Bit' },
+          { item: 'Revivement Bit', location: 'The Sagespire — Guaranteed drop from Asterios (Bit 6/6 -> Bit Fit Trophy!)', category: 'Boss Drop' },
           { item: 'The Worm Mounts Orchestrion Roll, Goblin Coin', location: 'The Sagespire — Glowing White Chest through the narrow wall opening after the Spire Scorpions, Spire Purobolos, Domovikhas, and Domovoi', category: 'Orchestrion Roll' },
         ],
         checkIds: ['roll-68', 'ach-16-55'],
@@ -1069,8 +1087,12 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Conquer the three-phase superboss Omega / Omega Aionios (enemy-19, Medal #17) to claim Omega Nodule and Repercussion. Report back to Charon for the Dusk Shard Curiosity (cur-23) and Eikonoklasm Roll (40k Gil), then forge Omega Weapon (410/410 -> My Reward Is with Me!) BEFORE spending remaining Living Tissue & Aqueous Humours to upgrade Fallen Belt/Bracelets to +2!',
         tactics: [
-          'Unload everything in Phase 1 (the Phase 2 cutscene resets cooldowns), Permafrost hit #5 of Maximum Overdrive, and rely heavily on Rift Slip time-slow to DPS cleanly through un-staggerable Phase 3 Dimensional Compression.',
-          'Never sell Fallen Enforcer, Omega Nodule, Living Tissue, or Aqueous Humours — upgrades leave exact counts for Omega Weapon.',
+          'Omega / Omega Aionios (Face +20% DMG): Phase 1 — dump ALL cooldowns (the P2 cutscene resets every CD). Phase 2 — Permafrost hit #5 (vertical slam) of opening Maximum Overdrive; at ~60–50% HP it casts Pantokrator -> Atomic Ray and RESETS ITS WILL GAUGE, so do NOT burn cooldowns right before 60% HP!',
+          'Phase 3 Dimensional Compression (NO Will Gauge / un-staggerable wipe timer): lean heavily on Rift Slip time-slow to weave Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken cleanly before the arena collapses.',
+          'Material Budget (Zero Surplus): Reserve Fallen Enforcer, Omega Nodule (1), Living Tissue (1 of 3), and Aqueous Humours (1 of 3) for Omega Weapon — the remaining Living Tissue ×2 reinforce Fallen Belt +1 & Fallen Bracelets +1, and Aqueous Humours ×2 reinforce Fallen Belt +2 & Fallen Bracelets +2.',
+        ],
+        stagePickups: [
+          { item: 'Omega Nodule', location: 'The Sagespire — Guaranteed drop from Omega / Omega Aionios (mandatory for Omega Weapon)', category: 'Boss Drop' },
         ],
         checkIds: ['cur-23', 'roll-69', 'ach-16-53', 'ach-16-56'],
         linkedEnemyIds: ['enemy-19'],
@@ -1163,14 +1185,18 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Storm The Aire of Hours: beat the first Master Tonberry for Fool’s Gold #2, loot Reflection of Wind (gear-43) and Bid Time Return Roll, then defeat Hreidmar (enemy-21 -> Reflection of Lightning gear-44 + Billious Scales) and Timekeeper (enemy-22 -> Flood + Reflection of Ice gear-47 + Timeless Gardbrace). Confront Leviathan (enemy-23, Medal #18) in The Surge to claim Explain That, Water Shard ×2, and Haven Signboard Curiosity (cur-24)!',
         tactics: [
-          'TROUBLED WATERS DPS CHECK (Leviathan Phase 3): Fire Spitflare immediately on cooldown (3 uses) + Brimstone (3 uses) and spam pure 4-hit combos -> Backdraft Finish (skip mid-combo Magic Bursts to reach Backdraft faster!).',
-          'Jump + Aerial Combo right before Maelstrom’s explosion to clear both blast and waves, and Wildfire 4–5 times toward the bottom-right on Waterspout.',
+          'Hreidmar (Head +20% DMG): casts Outbreak (~60% HP) -> Toxic Spin — move to the arena edge, dodge LEFT through the first spin, stand beside the first ooze pool until the spiral ends, then dodge left on the return pass.',
+          'Timekeeper Phase 2 Flash Freeze Counter Trap: repeated melee triggers a time-freeze counter that CANCELS Diamond Dust and wastes its cooldown — parry Lance Extender first or bait Flash Freeze BEFORE casting Diamond Dust! Phase 3: Frozen in Time -> Frozen Arsenal (sidestep center ice lances, Cold Snap back to center) -> Immortal Order (Cold Snap on unfreeze) -> Final Oath -> Oathkeeper (pop Limit Break to escape if launched by the 2nd running slash; boss slumps incapacitated right after Oathkeeper for the kill stagger).',
+          'TROUBLED WATERS DPS CHECK (Leviathan Phase 3): Fire Spitflare immediately on cooldown (3 uses) + Brimstone (3 uses) and spam pure 4-hit combos -> Backdraft Finish (skip mid-combo Magic Bursts to reach Backdraft faster!). Jump + Aerial Combo over Maelstrom’s explosion & waves, and Wildfire 4–5× bottom-right on Waterspout.',
         ],
         stagePickups: [
           { item: 'The Will of Water (Cross Swell)', location: 'The Aire of Hours — Wooden Chest up the stairs before fighting the Master Tonberry', category: 'Accessory / Relic' },
+          { item: 'Fool’s Gold (#2/2)', location: 'The Aire of Hours — Guaranteed 1st-kill drop from the 1st Master Tonberry (needed for Tonberry Knife)', category: 'Boss Drop' },
           { item: 'Reflection of Wind (Deadly Embrace)', location: 'The Aire of Hours — Wooden Chest after the Wolf Traps and Northern Wolfs, before the Temple Coeurl', category: 'Reflection' },
+          { item: 'Reflection of Lightning (Blind Justice), Billious Scales ×3', location: 'The Aire of Hours — Guaranteed drop from Hreidmar (3× split 1/1/1 across Minwu Waistcloth +1, Minwu Arm Ring +1, and Eludium Wristlets — zero surplus!)', category: 'Boss Drop' },
           { item: 'The Favor of Water (Abyssal Tear)', location: 'The Aire of Hours — Steel Chest straight ahead after climbing the stairs into the dimly lit hall', category: 'Accessory / Relic' },
           { item: 'Bid Time Return Orchestrion Roll, Silver Penning', location: 'The Aire of Hours — Steel Chest on the altar at the end of the hall after the Tonberry Creepers, Hexers, Grey Widows, and Frost Bombs', category: 'Orchestrion Roll' },
+          { item: 'Reflection of Ice (Cold Snap), Timeless Gardbrace ×3', location: 'The Aire of Hours — Guaranteed drop from Timekeeper (3× split 1/1/1 across Minwu Waistcloth +2, Minwu Arm Ring +2, and Eludium Belt — zero surplus!)', category: 'Boss Drop' },
         ],
         checkIds: ['cur-24', 'roll-72', 'ach-16-60', 'ach-16-61'],
         linkedEnemyIds: ['enemy-21', 'enemy-22', 'enemy-23', 'enemy-32'],
@@ -1265,7 +1291,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           'Enter Kairos Gate at the Arete Stone (ZERO mid-run saves across 20 Circles; fixed gear/stats, free Eikon swaps between Circles; Boss Circles 5, 10, 15, and 20). Clearing Circle 20 unlocks Occasio Calva + 4× Eludium (for Eludium Belt & Wristlets) + 8 Creator Accessories, and clearing Circle 20 on Final Fantasy Mode awards Opportunity -> combine Ultima Weapon + Tidestrike Reforged + Opportunity + Flawless Water Shard to craft Original Sin (750/750)! For prestige perfection, S-Rank all 20 FF Mode Circles to battle Circle 21 secret boss The Shadow Within (enemy-24) for Emblem of Proof.',
         tactics: [
           '0-BP Timely Boons NEVER block Occasio Calva or Opportunity — use them freely if you only want the trophy & Original Sin!',
-          'All-S-Rank FF Mode Secret: Do NOT buy Attack/Ability Potency early! Max Boon Potency (Rank 2) & Boon Duration (Rank 1) first, keep Score Bonus + Technical Combos + Aerial Attack Improvement active, and build 2.5x–3.0x Technical multipliers with Abyssal Tear (Lv. 4 Vent), Aerial Blast, Deluge, and Thunderstorm.',
+          'Circle 1 FF Mode S-Rank Bottleneck: You start with ONLY 5 BP while Score Bonus costs 6 BP — buy Technical Combos (4 BP) on Circle 1 and finish with ~2.5M–3.0M raw points under 3:10 (~4.0M+ after the 1.5× Lv. 3 Time Bonus)! From Circle 2+, keep Score Bonus (6 BP) + Technical Combos (4 BP) + Aerial Attack Improvement (4 BP) permanently active.',
+          'EP & Spare BP Order: Boon Potency Rank 2 (4,500 EP) -> Boon Duration Rank 1 (1,000 EP) -> Max HP & Defense -> Ability/Attack Potency LAST (early damage starves Technical score!). Spare BP: Stagger Score Bonus (4 BP, 200% stagger cap!) -> Eikonic Ability Score Bonus (5 BP) -> Technical Fenrir (4 BP) -> Magic Burst Cooldown (4 BP).',
+          'Watch FF Mode Boss Walls: C1 Kairos Chimera, C5 Infernal Ifrit, C10 Warden of Wind, C14 3× Flans + Ogre (Agni), C15 Warden of Stone, C16 Lype (Thanatos), C18 Acedia (Necrophobe), C19 Philargyria (Prince of Death) + 2× Giants + Kairos King Lv. 100 (Behemoth King), and C20 Warden of Darkness.',
         ],
         checkIds: ['ach-16-69'],
         linkedEnemyIds: ['enemy-24'],

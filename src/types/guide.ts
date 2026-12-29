@@ -125,6 +125,28 @@ export interface NotoriousMarkEntry {
   tags: ScopeTag[];
 }
 
+export interface ChronolithTimeBonusRow {
+  technique: string;
+  trigger: string;
+  seconds: number;
+  kind: 'Universal' | 'Feat' | 'Ability';
+  stages: string;
+  trapNote?: string;
+}
+
+export interface ChronolithStageLoadout {
+  stage: number;
+  label: string;
+  abilities: string[];
+  bossNote?: string;
+}
+
+export interface ChronolithAdditionalBonus {
+  bonus: string;
+  condition: string;
+  seconds: number;
+}
+
 export interface ChronolithTrialEntry {
   id: string;
   number: number;
@@ -138,7 +160,47 @@ export interface ChronolithTrialEntry {
   rewardEffect: string;
   isDlc?: boolean;
   tips: string;
+  trapWarning?: string;
+  stageLoadouts: ChronolithStageLoadout[];
+  timeBonuses: ChronolithTimeBonusRow[];
   tags: ScopeTag[];
+}
+
+export interface KairosFixedAttributes {
+  mode: 'Action Mode' | 'Final Fantasy Mode';
+  level: number;
+  hp: number;
+  atkStg: number;
+  def: number;
+  strVitWil: string;
+  lockedGear: string;
+}
+
+export interface KairosEnhancementPriority {
+  priority: number;
+  enhancement: string;
+  targetRank: string;
+  epCost: string;
+  reason: string;
+}
+
+export interface KairosBoonPriority {
+  tier: 'Core S-Rank (Keep Active)' | 'Spare BP S-Rank Order' | 'Standard Clear / Survival';
+  boon: string;
+  costBp: number;
+  duration: string;
+  effect: string;
+}
+
+export interface KairosCircleRow {
+  circle: number;
+  isBoss?: boolean;
+  isSecret?: boolean;
+  actionTime: string;
+  ffTime: string;
+  keyWalls: string;
+  firstTimeReward: string;
+  subsequentReward: string;
 }
 
 export interface CuriosityEntry {

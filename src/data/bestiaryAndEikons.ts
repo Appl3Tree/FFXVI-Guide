@@ -214,9 +214,9 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     questOrLocation: 'The Sagespire — Lower Ring (Echoes of the Fallen DLC)',
     keyDrops: 'Fallen Enforcer (390/390 | FF 650/650), Living Tissue ×3 (DO NOT SELL!)',
     telegraphs:
-      'Opens with Assault Mode -> Ballistic Kick (backflip dive followed immediately by Energy Blast), Colossal Blow ground lines, and Fulmination (expanding orb spirals + triple Colossal Blow + flying torpedo orb).',
+      'Opens with Assault Mode -> Ballistic Kick (backflip dive followed immediately by Energy Blast), Colossal Blow ground lines, and Fulmination (~60% HP: expanding orb spirals + triple Colossal Blow + flying torpedo orb). Hard HP lock: Sigma cannot die before casting Fulmination!',
     staggerAndCounterTips:
-      'Dodge backwards with Cold Snap Permafrost on Ballistic Kick and drop Lightning Rod + Dancing Steel so his follow-up Energy Blast hits your rod. Back away during Fulmination’s orb spirals and aim at his head (+20% damage) when staggered.',
+      'Dodge backwards with Cold Snap Permafrost on Ballistic Kick and drop Lightning Rod + Dancing Steel so his follow-up Energy Blast hits your rod. Do not blow finishing burst before Fulmination finishes; aim at his head (+20% damage) when staggered.',
     tags: ['dlc'],
   },
   {
@@ -253,9 +253,9 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     questOrLocation: 'The Sagespire — Landing Boss Chamber (Echoes of the Fallen DLC)',
     keyDrops: 'Aqueous Humours ×3 (DO NOT SELL — mandatory for Omega Weapon!)',
     telegraphs:
-      'Deadly Ahriman-class sovereign using All Eyes clone lasers, Aka Manah electrified drop lanes, and Roulette (massive spinning floor AoE that instant-kills inside the lit wedge; Phase 2 adds sweeping clone lasers + homing orbs).',
+      'Deadly Ahriman-class sovereign using All Eyes clone lasers, Aka Manah electrified drop lanes, and Roulette (massive spinning floor AoE that instant-kills inside the lit wedge; 2nd Roulette adds 4 sweeping clones + homing orbs). Hard HP lock: MUST cast Roulette twice before it can die!',
     staggerAndCounterTips:
-      'Rook’s Gambit excels here — counter its frequent close-range Bite for massive Will damage. After every Roulette finishes, Angra Mainyu slumps to the ground (+5% vulnerability) — Lunge in immediately for a free Lightning Rod + Dancing Steel setup.',
+      'Rook’s Gambit excels here — counter its frequent close-range Bite for massive Will damage. After every Roulette finishes, Angra Mainyu slumps to the ground (+5% damage taken) — Lunge in immediately for a free Lightning Rod + Dancing Steel setup, holding your kill finisher past the 2nd Roulette.',
     tags: ['dlc'],
   },
   {
@@ -281,9 +281,9 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     medalOfValor: true,
     keyDrops: 'Omega Nodule (mandatory for Omega Weapon; FF Mode kill awards OMG Trophy!)',
     telegraphs:
-      'Three-phase superboss: Delta Attack tracking triangles, Wave Cannon / ML Wave Cannon, Maximum Overdrive (8-hit aerial frenzy opening Phase 2), Ion Efflux falling orbs, Pantokrator -> Atomic Ray (3 expanding black-space shockwaves), High Maneuvers ceiling dive, and Phase 3 Dimensional Compression (shrinking arena instant-KO enrage, un-staggerable!).',
+      'Three-phase superboss (face takes +20% DMG): Delta Attack tracking triangles, Wave Cannon, Phase 2 opening Maximum Overdrive (8-hit aerial frenzy), Ion Efflux falling orbs, Pantokrator -> Atomic Ray (~60–50% HP — RESETS ITS WILL GAUGE!), High Maneuvers ceiling dive, and Phase 3 Dimensional Compression (shrinking arena wipe timer with NO Will Gauge — un-staggerable!).',
     staggerAndCounterTips:
-      'Burn cooldowns freely in Phase 1 (the transition cutscene resets them). Permafrost the 5th vertical slam of Maximum Overdrive for a massive freeze window; wear Assailment Bit (2.0x stagger) and lean heavily on Rift Slip time-slow during Phase 3 Dimensional Compression to finish safely before the floor closes.',
+      'Dump all cooldowns in Phase 1 (the Phase 2 cutscene resets them). Permafrost hit #5 (vertical slam) of Maximum Overdrive, and do NOT over-burn cooldowns right before 60% HP since Pantokrator resets its Will Gauge. In un-staggerable Phase 3, weave Rift Slip time-slow into Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken with Assailment Bit equipped.',
     tags: ['dlc', 'ng-plus'],
   },
   {
@@ -320,9 +320,9 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     questOrLocation: 'The Aire of Hours — Inner Sanctum (The Rising Tide DLC)',
     keyDrops: 'Reflection of Ice (Cold Snap), Timeless Gardbrace ×3 (Minwu / Eludium Belt)',
     telegraphs:
-      'Modular frost-weapon martial artist mixing Sword, Hammer, Lance, and Discus Starters/Extenders/Finishers, Flash Freeze time-stop counters, Frozen Arsenal (center-first lance rows + hammer rings) -> Immortal Order (surround ice shards), and Final Oath -> Oathkeeper.',
+      'Modular frost-weapon martial artist mixing Sword, Hammer, Lance, and Discus combos, Phase 2 Flash Freeze counter trap (repeated melee triggers a time-freeze counter that CANCELS Diamond Dust and wastes its cooldown!), Phase 3 Frozen in Time -> Frozen Arsenal (center-first lance rows + hammer rings) -> Immortal Order -> Final Oath -> Oathkeeper.',
     staggerAndCounterTips:
-      'Bring Cold Snap for mobility! Wait out Flash Freeze before dropping Diamond Dust so he does not counter it. On Frozen Arsenal’s lances, step wide first then snap back center after the middle lances fire; Cold Snap the instant time resumes on Immortal Order, and punish his incapacitated slump right after Oathkeeper.',
+      'Bring Cold Snap for mobility! In Phase 2, parry Lance Extender first or bait Flash Freeze BEFORE casting Diamond Dust so your cooldown is never canceled. On Frozen Arsenal, sidestep center ice lances then Cold Snap back center; Cold Snap on unfreeze during Immortal Order; activate Limit Break to break free if launched by Oathkeeper’s 2nd running slash, then burst his post-Oathkeeper incapacitated state.',
     tags: ['dlc'],
   },
   {
@@ -396,9 +396,9 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     questOrLocation: 'Waloed & Drake’s Spine (Kuza Beast, Behemoth King, Kairos Circle 19)',
     keyDrops: 'Behemoth Shackle',
     telegraphs:
-      'Horn charges, colossal paw slams, Maelstrom wind-bursts, and Apocalypse meteor showers blanketing the ground.',
+      'Horn charges, colossal paw slams, Maelstrom wind-bursts, and Meteor / Extinction / Apocalypse barrages. Drake’s Spine Behemoth has a HARD 1 HP LOCK: it cannot die until casting Meteor (~10–15% HP) followed by Extinction self-destruct!',
     staggerAndCounterTips:
-      'Their large multi-part hitboxes melt under Abyssal Tear (Lv. 4 Vent), Diamond Dust, and Lightning Rod + Dancing Steel. Sprint or Cold Snap cleanly out of Apocalypse meteor rings before re-engaging.',
+      'Head takes +20% damage. On Drake’s Spine Behemoth, Will Gauge carries across Phase 1 -> Phase 2 (~60% HP) — pull down at 50% in Phase 1 then fire Judgment Bolt immediately in Phase 2 to instant-stagger! Sprint or Cold Snap out of meteor rings before re-engaging.',
     tags: ['base'],
   },
   {

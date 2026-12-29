@@ -1,7 +1,7 @@
 // Lazy catalog lookup maps — strictly outside the landing bundle graph.
 // NEVER import this module from App.tsx, CodexHubView.tsx, or eager UI shells.
 import { COMBAT_ENEMIES } from '../../data/bestiaryAndEikons';
-import { CHRONOLITH_TRIALS } from '../../data/chronolithsAndKairos';
+import { CHRONOLITH_TRIALS, KAIROS_GATE_GUIDE, type KairosGateGuide } from '../../data/chronolithsAndKairos';
 import { FFXVI_ACHIEVEMENTS, FFXVI_GEAR } from '../../data/forgeAndTrophies';
 import { NOTORIOUS_MARKS } from '../../data/notoriousMarks';
 import { SIDE_QUESTS } from '../../data/sideQuests';
@@ -46,6 +46,10 @@ export function getGearMap(): ReadonlyMap<string, GearEntry> {
 
 export function getTrialMap(): ReadonlyMap<string, ChronolithTrialEntry> {
   return (trialMap ??= new Map(CHRONOLITH_TRIALS.map((t) => [t.id, t])));
+}
+
+export function getKairosGateGuide(): KairosGateGuide {
+  return KAIROS_GATE_GUIDE;
 }
 
 export function getCuriosityMap(): ReadonlyMap<string, CuriosityEntry> {

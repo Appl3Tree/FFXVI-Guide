@@ -43,6 +43,7 @@ import {
   getGearMap,
   getHuntMap,
   getIdToDisplayNameMap,
+  getKairosGateGuide,
   getPreTimeskipQuests,
   getQuestMap,
   getRollMap,
@@ -202,6 +203,7 @@ export function StoryWalkthroughView({
   const achievementMap = getAchievementMap();
   const idLookup = getIdToDisplayNameMap();
   const preTimeskipQuests = getPreTimeskipQuests();
+  const kairosGate = getKairosGateGuide();
 
   const currentAct = useMemo(
     () => STORY_WALKTHROUGH.find((a) => a.act === activeActNum) ?? STORY_WALKTHROUGH[0]!,
@@ -1091,7 +1093,7 @@ export function StoryWalkthroughView({
                       </div>
                     )}
 
-                    {/* Stage & Field Coffer Pickups — ALWAYS VISIBLE */}
+                    {/* Stage & Field Coffer Pickups + Mandatory Boss Drops — ALWAYS VISIBLE */}
                     {step.stagePickups && step.stagePickups.length > 0 && (
                       <details className="xvi-disclosure">
                         <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
@@ -1101,7 +1103,7 @@ export function StoryWalkthroughView({
                               aria-hidden="true"
                             />
                             <span>
-                              Stage &amp; Field Coffer Pickups ({step.stagePickups.length})
+                              Stage Coffers, Field Pickups &amp; Key Drops ({step.stagePickups.length})
                             </span>
                           </span>
                           <ChevronDown
@@ -1110,27 +1112,113 @@ export function StoryWalkthroughView({
                           />
                         </summary>
                         <ul className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs">
-                          {step.stagePickups.map((pickup, pIdx) => (
-                            <li
-                              key={`${step.id}-pickup-${pIdx}`}
-                              className="space-y-0.5 py-2"
-                            >
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                {pickup.category && (
-                                  <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
-                                    {pickup.category}
+                          {step.stagePickups.map((pickup, pIdx) => {
+                            const catBadgeClass =
+                              pickup.category === 'Boss Drop'
+                                ? 'xvi-badge-ember'
+                                : pickup.category === 'Fallen Bit' ||
+                                    pickup.category === 'Reflection' ||
+                                    pickup.category === 'Orchestrion Roll'
+                                  ? 'xvi-badge-aether'
+                                  : 'xvi-badge-gold';
+                            return (
+                              <li
+                                key={`${step.id}-pickup-${pIdx}`}
+                                className="space-y-0.5 py-2"
+                              >
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  {pickup.category && (
+                                    <span
+                                      className={`${catBadgeClass} rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider`}
+                                    >
+                                      {pickup.category}
+                                    </span>
+                                  )}
+                                  <span className="font-semibold text-[var(--text-primary)]">
+                                    <SpoilerText text={pickup.item} idLookup={idLookup} />
                                   </span>
-                                )}
-                                <span className="font-semibold text-[var(--text-primary)]">
-                                  <SpoilerText text={pickup.item} idLookup={idLookup} />
-                                </span>
-                              </div>
-                              <p className="text-[var(--text-secondary)]">
-                                <SpoilerText text={pickup.location} idLookup={idLookup} />
-                              </p>
-                            </li>
-                          ))}
+                                </div>
+                                <p className="text-[var(--text-secondary)]">
+                                  <SpoilerText text={pickup.location} idLookup={idLookup} />
+                                </p>
+                              </li>
+                            );
+                          })}
                         </ul>
+                      </details>
+                    )}
+
+                    {/* Inline Kairos Gate Circles 1–21 Ledger on act7-03 (Zero Redirect!) */}
+                    {step.id === 'act7-03' && (
+                      <details className="xvi-disclosure">
+                        <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
+                          <span className="inline-flex items-center gap-2">
+                            <Swords
+                              className="h-4 w-4 shrink-0 text-[var(--accent-aether-strong)]"
+                              aria-hidden="true"
+                            />
+                            <span className="font-crest uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                              Kairos Gate Circles 1–21 Target Times, Boss Walls &amp; Rewards Ledger
+                            </span>
+                          </span>
+                          <ChevronDown
+                            className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                            aria-hidden="true"
+                          />
+                        </summary>
+                        <div className="space-y-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs">
+                          <div className="callout-ember p-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                            <strong>{kairosGate.circle1Bottleneck.headline}: </strong>
+                            <SpoilerText
+                              text={`${kairosGate.circle1Bottleneck.summary} ${kairosGate.circle1Bottleneck.steps.join(' ')}`}
+                              idLookup={idLookup}
+                            />
+                          </div>
+                          <div className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)]">
+                            <table className="w-full border-collapse text-left text-xs">
+                              <thead>
+                                <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                                  <th scope="col" className="px-2.5 py-1.5">Circle</th>
+                                  <th scope="col" className="px-2.5 py-1.5">Lv. 3 Time (Act / FF)</th>
+                                  <th scope="col" className="px-2.5 py-1.5">Wave / Boss Walls</th>
+                                  <th scope="col" className="px-2.5 py-1.5">First-Time Reward</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[var(--border-subtle)]">
+                                {kairosGate.circles.map((row) => (
+                                  <tr
+                                    key={`wt-kg-${row.circle}`}
+                                    className={
+                                      row.isSecret
+                                        ? 'bg-[var(--accent-aether-soft)]'
+                                        : row.isBoss
+                                          ? 'bg-[var(--accent-ember-soft)]'
+                                          : ''
+                                    }
+                                  >
+                                    <th
+                                      scope="row"
+                                      className="whitespace-nowrap px-2.5 py-1.5 font-semibold text-[var(--text-primary)] xvi-num"
+                                    >
+                                      C{String(row.circle).padStart(2, '0')}
+                                    </th>
+                                    <td className="whitespace-nowrap px-2.5 py-1.5 xvi-num text-[var(--text-primary)]">
+                                      {row.isSecret
+                                        ? row.ffTime
+                                        : `${row.actionTime} / ${row.ffTime}`}
+                                    </td>
+                                    <td className="px-2.5 py-1.5 text-[var(--text-secondary)]">
+                                      <SpoilerText text={row.keyWalls} idLookup={idLookup} />
+                                    </td>
+                                    <td className="px-2.5 py-1.5 font-semibold text-[var(--accent-gold-strong)]">
+                                      <SpoilerText text={row.firstTimeReward} idLookup={idLookup} />
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
                       </details>
                     )}
 

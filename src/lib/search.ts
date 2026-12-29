@@ -80,8 +80,17 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   }
   for (const trial of CHRONOLITH_TRIALS) {
     const eikon = spoilerSafe && trial.isDlc ? 'Water Eikon' : trial.eikon;
-    add('trials', trial.id, trial.chronolithName, `${trial.trialName} · ${trial.location}`,
-      'Chronolith', trial.tags, `${eikon} ${trial.realm} ${trial.finalBoss} ${trial.rewardAccessory} ${trial.rewardEffect}`);
+    const techniqueNames = trial.timeBonuses.map((row) => row.technique).join(' ');
+    const stageAbilities = trial.stageLoadouts.flatMap((s) => s.abilities).join(' ');
+    add(
+      'trials',
+      trial.id,
+      trial.chronolithName,
+      `${trial.trialName} · ${trial.location}`,
+      'Chronolith',
+      trial.tags,
+      `${eikon} ${trial.realm} ${trial.finalBoss} ${trial.rewardAccessory} ${trial.rewardEffect} ${techniqueNames} ${stageAbilities}`,
+    );
   }
   for (const medal of MEDALS_OF_VALOR) {
     add('trials', medal.id, spoilerSafe ? medal.spoilerSafeName ?? medal.bossName : medal.bossName,
@@ -89,8 +98,8 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   }
   add('trials', 'kairos-gate', 'Kairos Gate', 'Arete Stone · 20-circle challenge',
     'Gauntlet', ['dlc', 'postgame'], spoilerSafe
-      ? 'EP BP enhancements boons timely evasion opportunity eludium'
-      : `${KAIROS_GATE_GUIDE.coreRules.join(' ')} ${KAIROS_GATE_GUIDE.circle21SecretBoss.bossName}`);
+      ? 'EP BP enhancements boons timely evasion opportunity eludium technical combos score bonus boon potency boon duration radiant creator accessories'
+      : `${KAIROS_GATE_GUIDE.coreRules.join(' ')} ${KAIROS_GATE_GUIDE.circle1Bottleneck.summary} ${KAIROS_GATE_GUIDE.circle21SecretBoss.bossName}`);
   add('trials', 'arcade-ultimaniac', 'Ultimaniac', 'Arete Stone · Arcade Mode',
     'Arcade', ['ng-plus', 'postgame'], ARCADE_ULTIMANIAC_NOTE.unlockCondition);
 

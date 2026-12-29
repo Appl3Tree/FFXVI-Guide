@@ -2,15 +2,19 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Award,
+  Clock,
   Eye,
   EyeOff,
   Flame,
   Search,
   ShieldAlert,
+  Sparkles,
   Swords,
 } from 'lucide-react';
 import {
   ARCADE_ULTIMANIAC_NOTE,
+  CHRONOLITH_ADDITIONAL_BONUSES,
+  CHRONOLITH_SHARED_RULES,
   CHRONOLITH_TRIALS,
   KAIROS_GATE_GUIDE,
   MEDALS_OF_VALOR,
@@ -121,8 +125,12 @@ export function ChronolithsKairosView({
       if (q) {
         const eikonName =
           spoilerSafe && trial.isDlc ? 'Lost Water Eikon (DLC)' : trial.eikon;
+        const stageText = trial.stageLoadouts.flatMap((s) => s.abilities).join(' ');
+        const bonusText = trial.timeBonuses
+          .map((b) => `${b.technique} ${b.trigger} ${b.trapNote ?? ''}`)
+          .join(' ');
         const hay = cleanDisplayText(
-          `${trial.chronolithName} ${trial.trialName} ${eikonName} ${trial.location} ${trial.realm} ${trial.finalBoss} ${trial.rewardAccessory} ${trial.tips}`,
+          `${trial.chronolithName} ${trial.trialName} ${eikonName} ${trial.location} ${trial.realm} ${trial.finalBoss} ${trial.rewardAccessory} ${trial.tips} ${trial.trapWarning ?? ''} ${stageText} ${bonusText}`,
           spoilerSafe,
         ).toLowerCase();
         if (!hay.includes(q)) return false;
@@ -223,7 +231,7 @@ export function ChronolithsKairosView({
           id="trials-panel-chronoliths"
           role="tabpanel"
           aria-labelledby="trials-tab-chronoliths"
-          className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)]"
+          className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[276px_minmax(0,1fr)]"
         >
           <aside aria-label="Chronolith filters" className="min-w-0">
             <div className="xvi-grimoire space-y-3.5 p-4 lg:sticky lg:top-[116px]">
@@ -293,20 +301,88 @@ export function ChronolithsKairosView({
           </aside>
 
           <div className="min-w-0 space-y-4">
-            <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-              <Flame
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-                aria-hidden="true"
-              />
-              <p>
-                <strong>Circle of Malius &amp; NG+ Fusion:</strong> Potions are disabled inside
-                Chronolith Trials — farm +8s / +12s / +15s Technique Bonuses aggressively and use
-                Limit Break regen when needed. Clearing all {baseTrials.length} Base Chronoliths
-                grants <strong>The Circle of Malius</strong> Curiosity for{' '}
-                <em>For the Hoard</em>, and collecting every Chronolith ring before NG+ enables +1
-                upgrades in Final Fantasy Mode.
-              </p>
-            </div>
+            {/* Shared Chronolith Rules & 6 Additional Milestone Time Bonuses */}
+            <section className="xvi-grimoire xvi-ember-rule space-y-3 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+                <div className="flex items-center gap-2">
+                  <Clock
+                    className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)] sm:text-sm">
+                    Chronolith Trial Rules &amp; Stage Milestone Bonuses
+                  </h3>
+                </div>
+                <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-[11px] font-bold">
+                  Start {CHRONOLITH_SHARED_RULES.startingTime} · Clear +20s
+                </span>
+              </div>
+
+              <div className="grid gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:grid-cols-2">
+                <p>
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    Locked Auto-Mastered Kits:{' '}
+                  </strong>
+                  {CHRONOLITH_SHARED_RULES.abilityRule}
+                </p>
+                <p>
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    Zero Consumables:{' '}
+                  </strong>
+                  {CHRONOLITH_SHARED_RULES.healingRule}
+                </p>
+              </div>
+
+              <div className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)]">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      <th scope="col" className="px-3 py-1.5">Additional Milestone Bonus</th>
+                      <th scope="col" className="px-3 py-1.5">How It Triggers (Stages 1–3)</th>
+                      <th scope="col" className="px-3 py-1.5 text-right">Time Gained</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                    {CHRONOLITH_ADDITIONAL_BONUSES.map((ab) => (
+                      <tr key={ab.bonus}>
+                        <th
+                          scope="row"
+                          className="whitespace-nowrap px-3 py-1.5 font-semibold text-[var(--text-primary)]"
+                        >
+                          {ab.bonus}
+                        </th>
+                        <td className="px-3 py-1.5 text-[var(--text-secondary)]">
+                          {ab.condition}
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-1.5 text-right">
+                          <span
+                            className={`${
+                              ab.seconds >= 20 ? 'xvi-badge-ember' : 'xvi-badge-gold'
+                            } xvi-num inline-block px-2 py-0.5 text-[11px] font-bold`}
+                          >
+                            +{ab.seconds}s
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="callout-gold flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                <Flame
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
+                  aria-hidden="true"
+                />
+                <p>
+                  <strong>Circle of Malius &amp; NG+ +1 Fusion:</strong> Clearing all{' '}
+                  {baseTrials.length} Base Chronoliths grants{' '}
+                  <strong>The Circle of Malius</strong> Curiosity for <em>For the Hoard</em>, and
+                  collecting all {CHRONOLITH_TRIALS.length} Chronolith accessories before NG+ lets
+                  you fuse +1 upgrades in Final Fantasy Mode.
+                </p>
+              </div>
+            </section>
 
             {filteredTrials.length === 0 ? (
               <div className="xvi-grimoire p-6 text-center text-sm text-[var(--text-secondary)]">
@@ -348,7 +424,7 @@ export function ChronolithsKairosView({
                               </span>
                             )}
                           </div>
-                          <TrialEntryBody trial={trial} />
+                          <TrialEntryBody trial={trial} defaultOpenBonuses />
                         </div>
                       </div>
                     </article>
@@ -371,16 +447,16 @@ export function ChronolithsKairosView({
           <section
             id="kairos-gate"
             tabIndex={-1}
-            className={`xvi-grimoire space-y-4 p-4 sm:p-6 ${
+            className={`xvi-grimoire xvi-ember-rule min-w-0 max-w-full overflow-x-hidden space-y-5 p-4 sm:p-6 ${
               highlightedAnchorId === 'kairos-gate' ? 'xvi-target-highlight' : ''
             }`}
           >
             <div className="border-b border-[var(--border-subtle)] pb-3">
               <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
-                Arete Stone · 20-Circle Endgame Gauntlet
+                Arete Stone · 20-Circle Endgame Gauntlet + Secret Circle 21
               </p>
               <h3 className="mt-0.5 font-grimoire text-2xl font-bold text-[var(--text-primary)]">
-                Kairos Gate Rules, Boss Circles &amp; S-Rank Strategy
+                Kairos Gate Rules, Circle 1 S-Rank Blueprint &amp; Circles 1–21 Ledger
               </h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 <SpoilerText text={KAIROS_GATE_GUIDE.unlockCondition} />
@@ -399,6 +475,33 @@ export function ChronolithsKairosView({
               </p>
             </div>
 
+            {/* Fixed Clive Attributes (Action vs Final Fantasy Mode) */}
+            <div className="grid gap-3.5 md:grid-cols-2">
+              {KAIROS_GATE_GUIDE.fixedAttributes.map((attr) => (
+                <div
+                  key={attr.mode}
+                  className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 space-y-1.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      Fixed Stats — {attr.mode}
+                    </h4>
+                    <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-[11px] font-bold">
+                      Lv. {attr.level}
+                    </span>
+                  </div>
+                  <p className="xvi-num text-xs font-semibold text-[var(--text-primary)]">
+                    {attr.hp.toLocaleString()} HP · {attr.atkStg} ATK / {attr.atkStg} STG ·{' '}
+                    {attr.def} DEF ({attr.strVitWil})
+                  </p>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {attr.lockedGear}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Core Rules + Boss Circles */}
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 space-y-2">
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
@@ -433,17 +536,136 @@ export function ChronolithsKairosView({
               </div>
             </div>
 
-            <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-2">
-              <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
-                EP &amp; BP Strategy (Standard Clear vs. All-S-Rank FF Mode)
-              </h4>
-              <ul className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {KAIROS_GATE_GUIDE.epAndBpStrategy.map((tip, idx) => (
+            {/* CRITICAL: Circle 1 S-Rank Bottleneck (5 BP vs 6 BP Score Bonus) */}
+            <div className="callout-ember space-y-2 p-4">
+              <div className="flex items-center gap-2">
+                <Flame
+                  className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
+                  aria-hidden="true"
+                />
+                <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
+                  {KAIROS_GATE_GUIDE.circle1Bottleneck.headline}
+                </h4>
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--text-primary)]">
+                {KAIROS_GATE_GUIDE.circle1Bottleneck.summary}
+              </p>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                {KAIROS_GATE_GUIDE.circle1Bottleneck.steps.map((st, idx) => (
                   <li key={idx}>
-                    • <SpoilerText text={tip} />
+                    • <SpoilerText text={st} />
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* EP Enhancement Priority Order & BP Boon Priorities */}
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-2.5">
+                <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  EP Enhancement Priority (FF Mode All-S-Rank)
+                </h4>
+                <ol className="space-y-2.5 text-xs leading-relaxed">
+                  {KAIROS_GATE_GUIDE.epPriorities.map((ep) => (
+                    <li
+                      key={ep.enhancement}
+                      className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          <span className="xvi-num mr-1 text-[var(--accent-gold-strong)]">
+                            #{ep.priority}
+                          </span>
+                          {ep.enhancement} — {ep.targetRank}
+                        </span>
+                        <span className="xvi-badge-gold xvi-num px-1.5 py-0.5 text-[10px] font-bold">
+                          <SpoilerText text={ep.epCost} />
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[var(--text-secondary)]">
+                        <SpoilerText text={ep.reason} />
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-2.5">
+                <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                  BP Boon Priority Ledger
+                </h4>
+                <div className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                        <th scope="col" className="px-2.5 py-2">Boon</th>
+                        <th scope="col" className="px-2.5 py-2">Cost / Dur.</th>
+                        <th scope="col" className="px-2.5 py-2">Role &amp; S-Rank Effect</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {KAIROS_GATE_GUIDE.boonPriorities.map((bp) => {
+                        const badgeClass =
+                          bp.tier === 'Core S-Rank (Keep Active)'
+                            ? 'xvi-badge-ember'
+                            : bp.tier === 'Spare BP S-Rank Order'
+                              ? 'xvi-badge-gold'
+                              : 'xvi-badge-neutral';
+                        return (
+                          <tr key={bp.boon}>
+                            <th
+                              scope="row"
+                              className="px-2.5 py-2 font-semibold text-[var(--text-primary)]"
+                            >
+                              <span
+                                className={`${badgeClass} mb-1 inline-block rounded-[1px] px-1.5 py-0.5 font-crest text-[9px] font-bold uppercase tracking-wider`}
+                              >
+                                {bp.tier}
+                              </span>
+                              <div className="mt-0.5">{bp.boon}</div>
+                            </th>
+                            <td className="whitespace-nowrap px-2.5 py-2 xvi-num text-[11px] text-[var(--accent-gold-strong)]">
+                              {bp.costBp} BP · {bp.duration}
+                            </td>
+                            <td className="px-2.5 py-2 leading-snug text-[var(--text-secondary)]">
+                              <SpoilerText text={bp.effect} />
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* Point-Farming Wave Rotation & Standard vs S-Rank Summary */}
+            <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 space-y-2.5">
+              <div className="flex items-center gap-2">
+                <Sparkles
+                  className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
+                  aria-hidden="true"
+                />
+                <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  Wave-by-Wave Technical Point-Farming Rotation (2.0×–3.0× Multiplier)
+                </h4>
+              </div>
+              <ol className="space-y-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {KAIROS_GATE_GUIDE.pointFarmingRotation.map((stepText, idx) => (
+                  <li key={idx}>
+                    <span className="xvi-num mr-1.5 font-bold text-[var(--accent-gold-strong)]">
+                      {idx + 1}.
+                    </span>
+                    <SpoilerText text={stepText} />
+                  </li>
+                ))}
+              </ol>
+              <div className="border-t border-[var(--border-subtle)] pt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  Standard Clear Shortcut (Occasio Calva / Opportunity Only):{' '}
+                </strong>
+                <SpoilerText text={KAIROS_GATE_GUIDE.epAndBpStrategy[0] ?? ''} />
+              </div>
             </div>
 
             <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
@@ -454,6 +676,77 @@ export function ChronolithsKairosView({
               <p>
                 <SpoilerText text={KAIROS_GATE_GUIDE.timelyBoonsNote} />
               </p>
+            </div>
+
+            {/* Complete Circles 1–21 Lv. 3 Time Bonus Targets, Boss Walls & First-Time Rewards */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)] sm:text-sm">
+                  All 20 Circles (+ Secret Circle 21) — Lv. 3 Time Targets, Enemy Walls &amp; Rewards
+                </h4>
+                <span className="text-xs text-[var(--text-muted)]">
+                  Lv. 3 Time Bonus = 1.5× Final Score + 3 BP
+                </span>
+              </div>
+
+              <div className="overflow-x-auto rounded-[2px] border border-[var(--folio-outer-rule)] bg-[var(--bg-surface)]">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      <th scope="col" className="px-3 py-2">Circle</th>
+                      <th scope="col" className="px-3 py-2">Lv. 3 Time (Action / FF)</th>
+                      <th scope="col" className="px-3 py-2">Notable Wave &amp; Boss Walls</th>
+                      <th scope="col" className="px-3 py-2">First-Time Reward (Repeat)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {KAIROS_GATE_GUIDE.circles.map((row) => (
+                      <tr
+                        key={row.circle}
+                        className={
+                          row.isSecret
+                            ? 'bg-[var(--accent-aether-soft)]'
+                            : row.isBoss
+                              ? 'bg-[var(--accent-ember-soft)]'
+                              : ''
+                        }
+                      >
+                        <th
+                          scope="row"
+                          className="whitespace-nowrap px-3 py-2 font-semibold text-[var(--text-primary)]"
+                        >
+                          <span className="xvi-num">C{String(row.circle).padStart(2, '0')}</span>
+                          {row.isSecret ? (
+                            <span className="xvi-badge-aether ml-1.5 inline-block px-1.5 py-0.5 font-crest text-[9px] font-bold uppercase">
+                              Secret
+                            </span>
+                          ) : row.isBoss ? (
+                            <span className="xvi-badge-ember ml-1.5 inline-block px-1.5 py-0.5 font-crest text-[9px] font-bold uppercase">
+                              Boss
+                            </span>
+                          ) : null}
+                        </th>
+                        <td className="whitespace-nowrap px-3 py-2 xvi-num text-[var(--text-primary)]">
+                          {row.isSecret ? row.ffTime : `${row.actionTime} / ${row.ffTime}`}
+                        </td>
+                        <td className="px-3 py-2 leading-snug text-[var(--text-secondary)]">
+                          <SpoilerText text={row.keyWalls} />
+                        </td>
+                        <td className="px-3 py-2 leading-snug">
+                          <span className="font-semibold text-[var(--accent-gold-strong)]">
+                            <SpoilerText text={row.firstTimeReward} />
+                          </span>
+                          {row.subsequentReward !== '—' && (
+                            <span className="ml-1.5 text-[11px] text-[var(--text-muted)]">
+                              ({row.subsequentReward})
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* Circle 21 Secret Boss */}
@@ -492,7 +785,7 @@ export function ChronolithsKairosView({
           id="trials-panel-medals"
           role="tabpanel"
           aria-labelledby="trials-tab-medals"
-          className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)]"
+          className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[276px_minmax(0,1fr)]"
         >
           <aside aria-label="Medals of Valor filters" className="min-w-0">
             <div className="xvi-grimoire space-y-3.5 p-4 lg:sticky lg:top-[116px]">
