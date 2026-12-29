@@ -8,6 +8,7 @@ import {
   KAIROS_GATE_GUIDE,
   MEDALS_OF_VALOR,
 } from '../../data/chronolithsAndKairos';
+import { isIdInPlaystyle } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import {
@@ -50,6 +51,7 @@ export function ChronolithsKairosView({
 }: ChronolithsKairosViewProps) {
   const {
     state,
+    playstyle,
     isChecked,
     toggleChecked,
     setHideCompleted,
@@ -60,6 +62,7 @@ export function ChronolithsKairosView({
   const [activeTab, setActiveTab] = useState<TrialsTab>('chronoliths');
   const [query, setQuery] = useState('');
   const [editionFilter, setEditionFilter] = useState<'all' | 'base' | 'dlc'>('all');
+  const [showOutOfPlaystyle, setShowOutOfPlaystyle] = useState(false);
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
 
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -117,6 +120,13 @@ export function ChronolithsKairosView({
     const q = query.trim().toLowerCase();
     return CHRONOLITH_TRIALS.filter((trial) => {
       if (trial.id === highlightedAnchorId) return true;
+      if (
+        playstyle === 'platinum' &&
+        !showOutOfPlaystyle &&
+        !isIdInPlaystyle(trial.id, playstyle)
+      ) {
+        return false;
+      }
       if (!matchesScope(trial.tags, activeScopes)) return false;
       if (hideCompleted && isChecked(trial.id)) return false;
       if (editionFilter === 'base' && trial.isDlc) return false;
@@ -136,7 +146,17 @@ export function ChronolithsKairosView({
       }
       return true;
     });
-  }, [query, editionFilter, activeScopes, hideCompleted, isChecked, highlightedAnchorId, spoilerSafe]);
+  }, [
+    query,
+    editionFilter,
+    playstyle,
+    showOutOfPlaystyle,
+    activeScopes,
+    hideCompleted,
+    isChecked,
+    highlightedAnchorId,
+    spoilerSafe,
+  ]);
 
   const filteredMedals = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -169,6 +189,25 @@ export function ChronolithsKairosView({
 
   return (
     <div className="space-y-5">
+      {playstyle !== '100%' && (
+        <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+          <span>
+            {playstyle === 'story'
+              ? 'Story / Casual Mode: Chronolith Trials & Kairos Gate are optional (shown below for reference).'
+              : 'Platinum Mode: filtering Chronoliths to the 7 Base Trials required for For the Hoard.'}
+          </span>
+          {playstyle === 'platinum' && (
+            <button
+              type="button"
+              aria-pressed={showOutOfPlaystyle}
+              onClick={() => setShowOutOfPlaystyle((prev) => !prev)}
+              className="xvi-btn-ghost xvi-touch-target px-3 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+            >
+              {showOutOfPlaystyle ? 'Base 7 Trials Only' : 'Show DLC Trial (#8)'}
+            </button>
+          )}
+        </div>
+      )}
       {/* Header & Separately Usable Reference Tablist */}
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">

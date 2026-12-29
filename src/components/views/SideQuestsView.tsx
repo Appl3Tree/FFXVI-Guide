@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Eye, EyeOff, Search } from 'lucide-react';
+import { isIdInPlaystyle } from '../../data/progressIds';
 import { SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
@@ -10,6 +11,7 @@ import {
   ValistheaKnotGlyph,
   WaxSealAlertIcon,
 } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XviCheckbox } from '../ui/XviCheckbox';
 import { cleanDisplayText } from '../ui/prose';
@@ -34,6 +36,7 @@ export function SideQuestsView({
 }: SideQuestsViewProps) {
   const {
     state,
+    playstyle,
     isChecked,
     toggleChecked,
     setHideCompleted,
@@ -44,6 +47,7 @@ export function SideQuestsView({
   const [query, setQuery] = useState('');
   const [phaseFilter, setPhaseFilter] = useState<string>('all');
   const [realmFilter, setRealmFilter] = useState<string>('all');
+  const [showOutOfPlaystyle, setShowOutOfPlaystyle] = useState(false);
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
 
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -109,8 +113,9 @@ export function SideQuestsView({
         matched.push(item);
         continue;
       }
-      // Never hide permanently expiring cutoff quests under scope filters
+      // Never hide permanently expiring cutoff quests under playstyle or scope filters
       const isCutoffQuest = Boolean(item.missable || item.cutoffNote);
+      if (!isCutoffQuest && !showOutOfPlaystyle && !isIdInPlaystyle(item.id, playstyle)) continue;
       if (!isCutoffQuest && !matchesScope(item.tags, activeScopes)) continue;
       if (hideCompleted && isChecked(item.id)) continue;
       if (phaseFilter !== 'all' && item.phase !== phaseFilter) continue;
@@ -124,6 +129,8 @@ export function SideQuestsView({
     query,
     phaseFilter,
     realmFilter,
+    playstyle,
+    showOutOfPlaystyle,
     activeScopes,
     hideCompleted,
     isChecked,
@@ -252,17 +259,36 @@ export function SideQuestsView({
 
       {/* RIGHT ILLUMINATED QUEST FOLIO */}
       <div className="min-w-0 space-y-5">
+        {playstyle !== '100%' && (
+          <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+            <span>
+              {playstyle === 'story'
+                ? 'Story / Casual Mode: showing the 18 permanently expiring Pre-Timeskip quests (optional Post-Timeskip & Mysidia quests filtered).'
+                : 'Platinum Mode: showing all 76 Base Game quests (11 Mysidia DLC quests filtered).'}
+            </span>
+            <button
+              type="button"
+              aria-pressed={showOutOfPlaystyle}
+              onClick={() => setShowOutOfPlaystyle((prev) => !prev)}
+              className="xvi-btn-ghost xvi-touch-target px-3 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+            >
+              {showOutOfPlaystyle ? 'Apply Playstyle Filter' : 'Show All 87 Quests'}
+            </button>
+          </div>
+        )}
+
         {/* ALWAYS-VISIBLE Pre-Timeskip Cutoff Warning */}
         <section
           aria-label="Pre-Timeskip Expiring Quests Cutoff Warning"
           className="callout-ember space-y-2.5 p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <WaxSealAlertIcon className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
               <h3 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
                 Pre-Timeskip Cutoff — {expiringQuests.length} Permanently Expiring Quests
               </h3>
+              <RecoveryBadge status="permanent" compact />
             </div>
             <span className="xvi-badge-ember xvi-num px-2 py-0.5 text-xs">
               {expiringDone} / {expiringQuests.length} cleared
@@ -329,9 +355,12 @@ export function SideQuestsView({
                               {quest.title}
                             </h4>
                             {quest.missable && (
-                              <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
-                                Expires at #26
-                              </span>
+                              <>
+                                <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                                  Expires at #26
+                                </span>
+                                <RecoveryBadge status="permanent" compact />
+                              </>
                             )}
                             {quest.phase === 'Mysidia (Rising Tide DLC)' ? (
                               <span className="xvi-badge-aether rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">

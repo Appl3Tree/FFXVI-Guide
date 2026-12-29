@@ -6,6 +6,7 @@ import {
   PATRON_RENOWN_MILESTONES,
   WALL_CURIOSITIES,
 } from '../../data/wallAndRolls';
+import { isIdInPlaystyle } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type {
@@ -19,6 +20,7 @@ import {
   ValistheaKnotGlyph,
   WallOfMemoriesCrestIcon,
 } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -87,6 +89,7 @@ export function WallAndRollsView({
 }: WallAndRollsViewProps) {
   const {
     state,
+    playstyle,
     isChecked,
     toggleChecked,
     setHideCompleted,
@@ -99,6 +102,7 @@ export function WallAndRollsView({
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [rollGroupFilter, setRollGroupFilter] = useState<'all' | OrchestrionReleaseGroup>('all');
   const [rollAcqFilter, setRollAcqFilter] = useState<'all' | OrchestrionAcquisitionType>('all');
+  const [showOutOfPlaystyle, setShowOutOfPlaystyle] = useState(false);
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
 
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -190,6 +194,13 @@ export function WallAndRollsView({
     const q = query.trim().toLowerCase();
     return WALL_CURIOSITIES.filter((cur) => {
       if (cur.id === highlightedAnchorId) return true;
+      if (
+        playstyle === 'platinum' &&
+        !showOutOfPlaystyle &&
+        !isIdInPlaystyle(cur.id, playstyle)
+      ) {
+        return false;
+      }
       if (!matchesScope(cur.tags, activeScopes)) return false;
       if (hideCompleted && isChecked(cur.id)) return false;
       if (categoryFilter !== 'all' && cur.category !== categoryFilter) return false;
@@ -202,7 +213,17 @@ export function WallAndRollsView({
       }
       return true;
     });
-  }, [query, categoryFilter, activeScopes, hideCompleted, isChecked, highlightedAnchorId, spoilerSafe]);
+  }, [
+    query,
+    categoryFilter,
+    playstyle,
+    showOutOfPlaystyle,
+    activeScopes,
+    hideCompleted,
+    isChecked,
+    highlightedAnchorId,
+    spoilerSafe,
+  ]);
 
   const filteredRenown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -272,6 +293,28 @@ export function WallAndRollsView({
 
   return (
     <div className="space-y-5">
+      {playstyle !== '100%' && (
+        <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span>
+              {playstyle === 'story'
+                ? 'Story / Casual Mode: Wall of Memories & Orchestrion Rolls are optional (shown below for reference).'
+                : 'Platinum Mode: showing the 22 Base Curiosities required for For the Hoard (Orchestrion Rolls are True 100% optional).'}
+            </span>
+            <RecoveryBadge status="recoverable-migration" compact />
+          </div>
+          {playstyle === 'platinum' && (
+            <button
+              type="button"
+              aria-pressed={showOutOfPlaystyle}
+              onClick={() => setShowOutOfPlaystyle((prev) => !prev)}
+              className="xvi-btn-ghost xvi-touch-target px-3 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+            >
+              {showOutOfPlaystyle ? 'Base 22 Only' : 'Show DLC Curiosities (+3)'}
+            </button>
+          )}
+        </div>
+      )}
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>

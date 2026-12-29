@@ -9,6 +9,7 @@ import {
 } from '../../data/forgeAndTrophies';
 import { FULL_BESTIARY, VALISTHEA_SHOPS } from '../../data/fullBestiaryAndShops';
 import { FULL_INVENTORY } from '../../data/fullInventory';
+import { isIdInPlaystyle } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type {
@@ -332,12 +333,14 @@ export function ForgeGearNgPlusView({
 }: ForgeGearNgPlusViewProps) {
   const {
     state,
+    playstyle,
     isChecked,
     toggleChecked,
     setHideCompleted,
     toggleScope,
     updatePreferences,
   } = useGuideProgress();
+  const [showDlcTrophiesInPlatinum, setShowDlcTrophiesInPlatinum] = useState(false);
 
   const [activeTab, setActiveTab] = useState<ForgeTab>('weapons');
   const [query, setQuery] = useState('');
@@ -592,6 +595,13 @@ export function ForgeGearNgPlusView({
     const q = query.trim().toLowerCase();
     return FFXVI_ACHIEVEMENTS.filter((a) => {
       if (a.id === highlightedAnchorId) return true;
+      if (
+        playstyle === 'platinum' &&
+        !showDlcTrophiesInPlatinum &&
+        !isIdInPlaystyle(a.id, playstyle)
+      ) {
+        return false;
+      }
       if (!a.missable && !matchesScope(a.tags, activeScopes)) return false;
       if (hideCompleted && isChecked(a.id)) return false;
       if (packFilter !== 'all' && a.pack !== packFilter) return false;
@@ -614,6 +624,8 @@ export function ForgeGearNgPlusView({
     packFilter,
     gradeFilter,
     ffModeOnly,
+    playstyle,
+    showDlcTrophiesInPlatinum,
     activeScopes,
     hideCompleted,
     isChecked,
@@ -632,6 +644,25 @@ export function ForgeGearNgPlusView({
 
   return (
     <div className="space-y-5">
+      {playstyle !== '100%' && (
+        <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+          <span>
+            {playstyle === 'story'
+              ? 'Story / Casual Mode: Forge, Shops & Trophies remain available as reference — unique crafting-trap warnings always stay visible.'
+              : 'Platinum Mode: Trophies tab focuses on the 50 Base Game Trophies required for The Chronicler Platinum.'}
+          </span>
+          {playstyle === 'platinum' && (
+            <button
+              type="button"
+              aria-pressed={showDlcTrophiesInPlatinum}
+              onClick={() => setShowDlcTrophiesInPlatinum((prev) => !prev)}
+              className="xvi-btn-ghost xvi-touch-target px-3 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+            >
+              {showDlcTrophiesInPlatinum ? 'Base 50 Trophies Only' : 'Show DLC Trophies (+19)'}
+            </button>
+          )}
+        </div>
+      )}
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>

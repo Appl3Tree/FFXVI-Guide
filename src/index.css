@@ -547,6 +547,21 @@ iframe[src*='/__/auth/iframe'] {
   border-radius: 2px;
 }
 
+.callout-emerald {
+  background-color: var(--accent-emerald-soft);
+  border: 1px solid var(--accent-emerald-strong);
+  border-left: 4px solid var(--accent-emerald-strong);
+  border-radius: 2px;
+}
+
+.xvi-boss-card {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--seal-border);
+  border-top: 3px solid var(--accent-ember);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--folio-inner-rule);
+}
+
 /* =========================================================================
    OPEN HERALDIC HORIZONTAL TOP MENU BAR (Authentic FFXVI In-Game Chrome)
    ========================================================================= */

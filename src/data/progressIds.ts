@@ -1,6 +1,7 @@
 // Pure ID arrays & progress summary calculator — ZERO imports for optimal bundle splitting.
 
 export type ProgressPlatform = 'ps5' | 'steam' | 'epic' | 'xbox';
+export type ProgressPlaystyle = 'story' | 'platinum' | '100%';
 
 function numberedIds(prefix: string, total: number, width: number): string[] {
   return Array.from({ length: total }, (_, i) => `${prefix}-${String(i + 1).padStart(width, '0')}`);
@@ -51,16 +52,37 @@ export const ALL_STORY_STEP_IDS: string[] = [
   'act7-04',
 ];
 
+export const BASE_STORY_STEP_IDS: string[] = ALL_STORY_STEP_IDS.filter(
+  (id) => !id.startsWith('act5-') && !id.startsWith('act6-') && !id.startsWith('act7-'),
+);
+// Platinum requires Base Acts I–IV plus NG+ Final Fantasy Mode & Base AP Masterclass (excludes DLC acts 5-6 & Kairos act7-03).
+export const PLATINUM_STORY_STEP_IDS: string[] = [
+  ...BASE_STORY_STEP_IDS,
+  'act7-01',
+  'act7-02',
+  'act7-04',
+];
+
 export const ALL_SIDE_QUEST_IDS: string[] = numberedIds('sq', 87, 2);
 export const ALL_PRE_TIMESKIP_QUEST_IDS: string[] = ALL_SIDE_QUEST_IDS.slice(0, 18);
+export const MYSIDIA_SIDE_QUEST_IDS: string[] = ALL_SIDE_QUEST_IDS.slice(38, 49);
+export const BASE_SIDE_QUEST_IDS: string[] = ALL_SIDE_QUEST_IDS.filter(
+  (id) => !MYSIDIA_SIDE_QUEST_IDS.includes(id),
+);
+
 export const ALL_HUNT_IDS: string[] = numberedIds('hunt', 32, 2);
 export const ALL_CHRONOLITH_IDS: string[] = numberedIds('trial', 8, 2);
+export const BASE_CHRONOLITH_IDS: string[] = ALL_CHRONOLITH_IDS.slice(0, 7);
 export const ALL_CURIOSITY_IDS: string[] = numberedIds('cur', 25, 2);
 export const BASE_CURIOSITY_IDS: string[] = ALL_CURIOSITY_IDS.slice(0, 22);
 export const ALL_ORCHESTRION_ROLL_IDS: string[] = numberedIds('roll', 77, 2);
 
 export const CHRONICLER_ID = 'ach-16-01';
 export const ALL_ACHIEVEMENT_IDS: string[] = numberedIds('ach-16', 69, 2);
+export const BASE_ACHIEVEMENT_IDS: string[] = ALL_ACHIEVEMENT_IDS.slice(0, 50);
+export const BASE_CORE_ACHIEVEMENT_IDS: string[] = BASE_ACHIEVEMENT_IDS.filter(
+  (id) => id !== CHRONICLER_ID,
+);
 export const CORE_ACHIEVEMENT_IDS: string[] = ALL_ACHIEVEMENT_IDS.filter(
   (id) => id !== CHRONICLER_ID,
 );
@@ -75,8 +97,46 @@ export const ALL_TRACKABLE_IDS: string[] = [
   ...ALL_ACHIEVEMENT_IDS,
 ];
 
+const STORY_MODE_ID_SET: Record<string, true> = Object.create(null);
+for (const id of [...BASE_STORY_STEP_IDS, ...ALL_PRE_TIMESKIP_QUEST_IDS]) {
+  STORY_MODE_ID_SET[id] = true;
+}
+
+const PLATINUM_MODE_ID_SET: Record<string, true> = Object.create(null);
+for (const id of [
+  ...PLATINUM_STORY_STEP_IDS,
+  ...BASE_SIDE_QUEST_IDS,
+  ...ALL_HUNT_IDS,
+  ...BASE_CHRONOLITH_IDS,
+  ...BASE_CURIOSITY_IDS,
+  ...BASE_ACHIEVEMENT_IDS,
+]) {
+  PLATINUM_MODE_ID_SET[id] = true;
+}
+
+export function isIdInPlaystyle(id: string, playstyle: ProgressPlaystyle): boolean {
+  if (playstyle === '100%') return true;
+  if (playstyle === 'story') {
+    return Object.prototype.hasOwnProperty.call(STORY_MODE_ID_SET, id);
+  }
+  return Object.prototype.hasOwnProperty.call(PLATINUM_MODE_ID_SET, id);
+}
+
+export function isActInPlaystyle(act: number, playstyle: ProgressPlaystyle): boolean {
+  if (playstyle === '100%') return true;
+  if (playstyle === 'story') return act >= 1 && act <= 4;
+  return (act >= 1 && act <= 4) || act === 7;
+}
+
+export function getPlaystyleStepIds(playstyle: ProgressPlaystyle): string[] {
+  if (playstyle === 'story') return BASE_STORY_STEP_IDS;
+  if (playstyle === 'platinum') return PLATINUM_STORY_STEP_IDS;
+  return ALL_STORY_STEP_IDS;
+}
+
 export interface ProgressSummary {
   platform: ProgressPlatform;
+  playstyle: ProgressPlaystyle;
   storyDone: number;
   storyTotal: number;
   storyPercent: number;
@@ -127,21 +187,57 @@ function toPercent(done: number, total: number): number {
 export function getProgressSummary(
   checked: Record<string, true>,
   platform: ProgressPlatform = 'ps5',
+  playstyle: ProgressPlaystyle = '100%',
 ): ProgressSummary {
-  const storyDone = countChecked(ALL_STORY_STEP_IDS, checked);
-  const preTimeskipDone = countChecked(ALL_PRE_TIMESKIP_QUEST_IDS, checked);
-  const questsDone = countChecked(ALL_SIDE_QUEST_IDS, checked);
-  const huntsDone = countChecked(ALL_HUNT_IDS, checked);
-  const chronolithsDone = countChecked(ALL_CHRONOLITH_IDS, checked);
-  const curiositiesDone = countChecked(ALL_CURIOSITY_IDS, checked);
-  const baseCuriositiesDone = countChecked(BASE_CURIOSITY_IDS, checked);
-  const rollsDone = countChecked(ALL_ORCHESTRION_ROLL_IDS, checked);
-  const achievementsDone = countChecked(CORE_ACHIEVEMENT_IDS, checked);
-  const chroniclerDone = Object.prototype.hasOwnProperty.call(checked, CHRONICLER_ID);
-  const allAchievementsDone = achievementsDone + (chroniclerDone ? 1 : 0);
+  const storyIds = getPlaystyleStepIds(playstyle);
+  const questIds =
+    playstyle === 'story'
+      ? ALL_PRE_TIMESKIP_QUEST_IDS
+      : playstyle === 'platinum'
+        ? BASE_SIDE_QUEST_IDS
+        : ALL_SIDE_QUEST_IDS;
+  const huntIds = playstyle === 'story' ? [] : ALL_HUNT_IDS;
+  const chronolithIds =
+    playstyle === 'story'
+      ? []
+      : playstyle === 'platinum'
+        ? BASE_CHRONOLITH_IDS
+        : ALL_CHRONOLITH_IDS;
+  const curiosityIds =
+    playstyle === 'story'
+      ? []
+      : playstyle === 'platinum'
+        ? BASE_CURIOSITY_IDS
+        : ALL_CURIOSITY_IDS;
+  const rollIds = playstyle === '100%' ? ALL_ORCHESTRION_ROLL_IDS : [];
+  const coreAchievementIds =
+    playstyle === 'story'
+      ? []
+      : playstyle === 'platinum'
+        ? BASE_CORE_ACHIEVEMENT_IDS
+        : CORE_ACHIEVEMENT_IDS;
+  const allAchievementIds =
+    playstyle === 'story'
+      ? []
+      : playstyle === 'platinum'
+        ? BASE_ACHIEVEMENT_IDS
+        : ALL_ACHIEVEMENT_IDS;
 
-  // Core 100% denominator excludes ach-16-01 (The Chronicler Platinum meta-trophy)
-  // so completing all 68 concrete achievements + all guide items reaches an exact 100%.
+  const storyDone = countChecked(storyIds, checked);
+  const preTimeskipDone = countChecked(ALL_PRE_TIMESKIP_QUEST_IDS, checked);
+  const questsDone = countChecked(questIds, checked);
+  const huntsDone = countChecked(huntIds, checked);
+  const chronolithsDone = countChecked(chronolithIds, checked);
+  const curiositiesDone = countChecked(curiosityIds, checked);
+  const baseCuriositiesDone = countChecked(BASE_CURIOSITY_IDS, checked);
+  const rollsDone = countChecked(rollIds, checked);
+  const achievementsDone = countChecked(coreAchievementIds, checked);
+  const chroniclerDone = Object.prototype.hasOwnProperty.call(checked, CHRONICLER_ID);
+  const allAchievementsDone =
+    playstyle === 'story' ? 0 : achievementsDone + (chroniclerDone ? 1 : 0);
+
+  // Core denominator excludes ach-16-01 (The Chronicler Platinum meta-trophy)
+  // so completing all concrete achievements + guide items in the active playstyle reaches 100%.
   const overallDone =
     storyDone +
     questsDone +
@@ -152,45 +248,46 @@ export function getProgressSummary(
     achievementsDone;
 
   const overallTotal =
-    ALL_STORY_STEP_IDS.length +
-    ALL_SIDE_QUEST_IDS.length +
-    ALL_HUNT_IDS.length +
-    ALL_CHRONOLITH_IDS.length +
-    ALL_CURIOSITY_IDS.length +
-    ALL_ORCHESTRION_ROLL_IDS.length +
-    CORE_ACHIEVEMENT_IDS.length;
+    storyIds.length +
+    questIds.length +
+    huntIds.length +
+    chronolithIds.length +
+    curiosityIds.length +
+    rollIds.length +
+    coreAchievementIds.length;
 
   return {
     platform,
+    playstyle,
     storyDone,
-    storyTotal: ALL_STORY_STEP_IDS.length,
-    storyPercent: toPercent(storyDone, ALL_STORY_STEP_IDS.length),
+    storyTotal: storyIds.length,
+    storyPercent: toPercent(storyDone, storyIds.length),
     preTimeskipDone,
     preTimeskipTotal: ALL_PRE_TIMESKIP_QUEST_IDS.length,
     preTimeskipPercent: toPercent(preTimeskipDone, ALL_PRE_TIMESKIP_QUEST_IDS.length),
     questsDone,
-    questsTotal: ALL_SIDE_QUEST_IDS.length,
-    questsPercent: toPercent(questsDone, ALL_SIDE_QUEST_IDS.length),
+    questsTotal: questIds.length,
+    questsPercent: toPercent(questsDone, questIds.length),
     huntsDone,
-    huntsTotal: ALL_HUNT_IDS.length,
-    huntsPercent: toPercent(huntsDone, ALL_HUNT_IDS.length),
+    huntsTotal: huntIds.length,
+    huntsPercent: toPercent(huntsDone, huntIds.length),
     chronolithsDone,
-    chronolithsTotal: ALL_CHRONOLITH_IDS.length,
-    chronolithsPercent: toPercent(chronolithsDone, ALL_CHRONOLITH_IDS.length),
+    chronolithsTotal: chronolithIds.length,
+    chronolithsPercent: toPercent(chronolithsDone, chronolithIds.length),
     curiositiesDone,
-    curiositiesTotal: ALL_CURIOSITY_IDS.length,
-    curiositiesPercent: toPercent(curiositiesDone, ALL_CURIOSITY_IDS.length),
+    curiositiesTotal: curiosityIds.length,
+    curiositiesPercent: toPercent(curiositiesDone, curiosityIds.length),
     baseCuriositiesDone,
     baseCuriositiesTotal: BASE_CURIOSITY_IDS.length,
     rollsDone,
-    rollsTotal: ALL_ORCHESTRION_ROLL_IDS.length,
-    rollsPercent: toPercent(rollsDone, ALL_ORCHESTRION_ROLL_IDS.length),
+    rollsTotal: rollIds.length,
+    rollsPercent: toPercent(rollsDone, rollIds.length),
     achievementsDone,
-    achievementsTotal: CORE_ACHIEVEMENT_IDS.length,
-    achievementsPercent: toPercent(achievementsDone, CORE_ACHIEVEMENT_IDS.length),
+    achievementsTotal: coreAchievementIds.length,
+    achievementsPercent: toPercent(achievementsDone, coreAchievementIds.length),
     chroniclerDone,
     allAchievementsDone,
-    allAchievementsTotal: ALL_ACHIEVEMENT_IDS.length,
+    allAchievementsTotal: allAchievementIds.length,
     overallDone,
     overallTotal,
     overallPercent: toPercent(overallDone, overallTotal),

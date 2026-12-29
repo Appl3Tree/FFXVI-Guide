@@ -1,4 +1,4 @@
-import type { StoryActMeta } from '../types/guide';
+import type { RecoveryStatus, StoryActMeta } from '../types/guide';
 import type { ValidCutoffId } from '../lib/storage';
 
 // Lightweight summary counts — ZERO imports of heavy datasets for fast Hub/Shell chunking.
@@ -91,6 +91,8 @@ export interface CutoffWatchItem {
   title: string;
   cutoffPoint: string;
   summary: string;
+  recoveryStatus: RecoveryStatus;
+  recoveryNote: string;
 }
 
 // Synced 1:1 (exact IDs and order) with src/lib/storage.ts VALID_CUTOFF_IDS
@@ -102,6 +104,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'All 18 Pre-Timeskip Expiring Quests',
     cutoffPoint: 'Before departing for Drake’s Head (#26 The Crystals’ Curse)',
     summary: 'All 18 early quests (6 Old Hideaway + 5 Rosaria + 7 Sanbreque) vanish permanently after #26 (0 Renown/Trophies lost, required for 87/87 Quest Log).',
+    recoveryStatus: 'permanent',
+    recoveryNote: 'Permanent — Gone Forever on this playthrough once #26 completes.',
   },
   {
     id: 'cutoff-ragnarok-darksteel',
@@ -110,6 +114,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Never Sell Ragnarok, Darksteel (2) or Primitive Battlehorn (1)',
     cutoffPoint: 'Throughout Act III (#62–#67 Gotterdammerung Forge)',
     summary: 'Ragnarok (Blacksmith’s Blues IV), Darksteel (Thanatos & Prince of Death), and Primitive Battlehorn (Gobermouch) have zero spares per run.',
+    recoveryStatus: 'permanent-crafting-run',
+    recoveryNote: 'Permanent per run if sold — requires a new playthrough / NG+ to re-earn.',
   },
   {
     id: 'cutoff-orichalcum-priority',
@@ -118,6 +124,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Orichalcum Crafting Order (6 Base / 8 w/ Rising Tide)',
     cutoffPoint: 'Before crafting Ouroboros Armor or Tonberry Knife',
     summary: 'Forge Gotterdammerung (3× Orichalcum) FIRST before spending Orichalcum on Ouroboros/Sons (2×) or Tonberry Knife (2×).',
+    recoveryStatus: 'permanent-crafting-run',
+    recoveryNote: 'Permanent per run if misspent — craft Gotterdammerung first or wait for NG+.',
   },
   {
     id: 'cutoff-ng-plus-accessories',
@@ -126,6 +134,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Grab All Unique 1/Run Accessories Before Starting NG+',
     cutoffPoint: 'Before creating Clear Save -> New Game+ Final Fantasy Mode',
     summary: 'Collect Genji Gloves, Pull of Darkness, Shiva’s Kiss, Bahamut’s Mercy, all Chronolith rings, and Wages of Warcraft so you can fuse +1 in NG+.',
+    recoveryStatus: 'permanent-crafting-run',
+    recoveryNote: 'Permanent per run for +1 fusion — missing a first-run copy requires a third run.',
   },
   {
     id: 'cutoff-sagespire-mats',
@@ -134,6 +144,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Keep Fallen Enforcer & Sagespire Boss Materials',
     cutoffPoint: 'Echoes of the Fallen (Before reinforcing Fallen Armor)',
     summary: 'Reserve Fallen Enforcer, Omega Nodule (1), Living Tissue (1), and Aqueous Humours (1) for Omega Weapon before spending extras on Fallen +2 armor.',
+    recoveryStatus: 'permanent-crafting-run',
+    recoveryNote: 'Permanent per run if sold — zero surplus across Omega Weapon + Fallen +2 armor.',
   },
   {
     id: 'cutoff-dlc-prereqs',
@@ -142,6 +154,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Mandatory DLC Unlock Gate (#67 + 2 Companion Chains)',
     cutoffPoint: 'At #67 Back to Their Origin (Base & again in NG+ FF Mode!)',
     summary: 'Complete Where There’s a Will (req. Phoenix, Heal Thyself) and Priceless (req. Cut from the Cloth + ‘Concern for Jill’) to unlock BOTH DLCs.',
+    recoveryStatus: 'recoverable-postgame',
+    recoveryNote: 'Recoverable — clearable anytime on your Clear Save before or after Origin.',
   },
   {
     id: 'cutoff-eikon-chain-ngp',
@@ -150,6 +164,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Sequential 7-Sword Eikon Reforged Chain & Tidestrike Reforged',
     cutoffPoint: 'Throughout NG+ Final Fantasy Mode (Ultima Weapon & Original Sin)',
     summary: 'Never sell or skip any Reforged Eikon sword (Stormcry -> ... -> Everdark Reforged) or Tidestrike Reforged needed for Ultima Weapon and Original Sin.',
+    recoveryStatus: 'permanent-crafting-run',
+    recoveryNote: 'Permanent per run if sold — requires another FF Mode playthrough to re-forge.',
   },
   {
     id: 'cutoff-kairos-no-save',
@@ -158,6 +174,8 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Kairos Gate Zero Mid-Run Saves & All-S-Rank Circle 21 Rule',
     cutoffPoint: 'Entering Kairos Gate at the Hideaway Arete Stone',
     summary: 'All 20 Circles must be cleared in one sitting (no mid-run saves); FF Mode Circle 21 requires S-Rank on all 20 Circles without over-buying early ATK EP.',
+    recoveryStatus: 'recoverable-postgame',
+    recoveryNote: 'Recoverable — unlimited retries at the Arete Stone anytime on your Clear Save.',
   },
 ];
 

@@ -15,6 +15,12 @@ import type {
 } from '../lib/firebase';
 import { firebaseEnabled, GUIDE_SLUG } from '../lib/firebaseConfig';
 import {
+  COMPANION_MIRROR_KEY,
+  readCompanionSettings,
+  sanitizeCompanionSettings,
+  writeCompanionMirror,
+} from '../lib/companionMirror';
+import {
   AUTH_HINT_KEY,
   createDefaultState,
   getLocalStorageKey,
@@ -49,6 +55,7 @@ import type {
   GuidePersistedState,
   GuidePlatform,
   GuidePreferences,
+  PlaystyleMode,
   ScopeTag,
   SyncConflict,
   SyncStatus,
@@ -65,6 +72,10 @@ class UserFacingAuthError extends Error {
 
 export interface GuideProgressContextValue {
   state: GuidePersistedState;
+  playstyle: PlaystyleMode;
+  focusMode: boolean;
+  focusStepId: string | null;
+  setFocusStepId: (id: string | null) => void;
   user: User | null;
   firebaseEnabled: boolean;
   syncStatus: SyncStatus;
@@ -76,6 +87,8 @@ export interface GuideProgressContextValue {
   setSpoilerSafe: (value: boolean) => void;
   setTheme: (theme: 'dark' | 'light') => void;
   setPlatform: (platform: GuidePlatform) => void;
+  setPlaystyle: (playstyle: PlaystyleMode) => void;
+  setFocusMode: (value: boolean) => void;
   toggleReviewedCutoff: (cutoffId: string) => void;
   setActiveAct: (act: number) => void;
   setRouteBookmark: (bookmark: string) => void;
@@ -267,6 +280,8 @@ async function loadFirebaseServices(): Promise<FirebaseServices | null> {
 
 export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<GuidePersistedState>(() => readScopedLocalState(null));
+  const [companion, setCompanion] = useState(readCompanionSettings);
+  const [focusStepId, setFocusStepId] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local-only');
   const [syncError, setSyncError] = useState<string | null>(null);
@@ -429,6 +444,19 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
         }
         return;
       }
+      if (e.key === COMPANION_MIRROR_KEY && e.newValue) {
+        try {
+          const parsed = sanitizeCompanionSettings(JSON.parse(e.newValue));
+          setCompanion((prev) =>
+            prev.playstyle === parsed.playstyle && prev.focusMode === parsed.focusMode
+              ? prev
+              : parsed,
+          );
+        } catch {
+          // Ignore corrupted cross-tab companion value
+        }
+        return;
+      }
       const activeUid = engineRef.current?.getActiveUid() ?? null;
       if (activeUid && e.key === getSyncMetaStorageKey(activeUid) && e.newValue) {
         const meta = readScopedSyncMeta(activeUid);
@@ -467,6 +495,11 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors
     }
   }, [state.preferences.theme]);
+
+  const { checked, preferences: { routeBookmark } } = state;
+  useEffect(() => {
+    writeCompanionMirror(checked, routeBookmark, companion, focusStepId);
+  }, [checked, routeBookmark, companion, focusStepId]);
 
   const triggerBestEffortFlush = useCallback((): void => {
     if (debounceTimerRef.current !== null) {
@@ -643,6 +676,19 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     },
     [applyUserMutation],
   );
+
+  const setPlaystyle = useCallback((nextPlaystyle: PlaystyleMode) => {
+    setFocusStepId(null);
+    setCompanion((prev) =>
+      prev.playstyle === nextPlaystyle ? prev : { ...prev, playstyle: nextPlaystyle },
+    );
+  }, []);
+
+  const setFocusMode = useCallback((value: boolean) => {
+    setCompanion((prev) =>
+      prev.focusMode === value ? prev : { ...prev, focusMode: value },
+    );
+  }, []);
 
   const toggleReviewedCutoff = useCallback(
     (cutoffId: string) => {
@@ -907,6 +953,10 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const value = useMemo<GuideProgressContextValue>(
     () => ({
       state,
+      playstyle: companion.playstyle,
+      focusMode: companion.focusMode,
+      focusStepId,
+      setFocusStepId,
       user,
       firebaseEnabled,
       syncStatus,
@@ -918,6 +968,8 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       setSpoilerSafe,
       setTheme,
       setPlatform,
+      setPlaystyle,
+      setFocusMode,
       toggleReviewedCutoff,
       setActiveAct,
       setRouteBookmark,
@@ -941,6 +993,9 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     }),
     [
       state,
+      companion.playstyle,
+      companion.focusMode,
+      focusStepId,
       user,
       syncStatus,
       syncError,
@@ -951,6 +1006,8 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       setSpoilerSafe,
       setTheme,
       setPlatform,
+      setPlaystyle,
+      setFocusMode,
       toggleReviewedCutoff,
       setActiveAct,
       setRouteBookmark,

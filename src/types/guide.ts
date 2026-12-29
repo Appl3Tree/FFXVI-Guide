@@ -8,6 +8,15 @@ export type ScopeTag =
 
 export type GuidePlatform = 'ps5' | 'steam' | 'epic' | 'xbox';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus =
+  | 'permanent'
+  | 'permanent-crafting-run'
+  | 'recoverable-replay'
+  | 'recoverable-postgame'
+  | 'recoverable-migration';
+
 export type ActiveView =
   | 'hub'
   | 'story'
@@ -36,6 +45,38 @@ export interface StagePickupEntry {
   item: string;
   location: string;
   category?: string;
+  recoveryStatus?: RecoveryStatus;
+}
+
+export interface BossQuickCard {
+  bossId: string;
+  name: string;
+  spoilerSafeName?: string;
+  weakness: string;
+  immuneResist: string;
+  keyDropOrSteal: string;
+  staggerBreak: string;
+  killMoveWarning: string;
+}
+
+export interface StepShopUnlock {
+  trigger: string;
+  recommendation?: string;
+  merchants: {
+    shopId: string;
+    vendor: string;
+    items: (ShopStockRow & {
+      recommended: boolean;
+      migrates: boolean;
+      availabilityNote?: string;
+    })[];
+  }[];
+}
+
+export interface StepForgeUnlock {
+  crafter: string;
+  trigger: string;
+  recommendation: string;
 }
 
 export interface StoryStep {
@@ -47,7 +88,13 @@ export interface StoryStep {
   kind: StoryStepKind;
   details: string;
   tactics?: string[];
+  bossQuickCards?: BossQuickCard[];
+  shopUnlocks?: StepShopUnlock[];
+  forgeUnlocks?: StepForgeUnlock[];
   stagePickups?: StagePickupEntry[];
+  areaEncounters?: string[];
+  recoveryStatus?: RecoveryStatus;
+  recoveryNote?: string;
   checkIds?: string[];
   missable?: boolean;
   linkedEnemyIds?: string[];

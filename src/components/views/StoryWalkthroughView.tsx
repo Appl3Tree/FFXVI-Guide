@@ -1,16 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Eye,
   EyeOff,
+  Focus,
   ListChecks,
   Package,
+  Smartphone,
+  Swords,
 } from 'lucide-react';
+import {
+  getProgressSummary,
+  isActInPlaystyle,
+  isIdInPlaystyle,
+} from '../../data/progressIds';
+import { getProgressLabel } from '../../data/progressLabels';
 import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import { getCompanionStepId, getNextMissableCutoffInfo, isCompanionStepPending } from '../../lib/companionMirror';
+import { computePreCutoffGate } from '../../lib/cutoffGates';
 import { scrollAndFocusElement } from '../../lib/spoiler';
 import { ALL_SCOPES, type ValidNoteKey } from '../../lib/storage';
 import type {
@@ -38,6 +51,10 @@ import {
   WallOfMemoriesCrestIcon,
   WaxSealAlertIcon,
 } from '../ui/GameIcons';
+import { BossQuickCard } from '../ui/BossQuickCard';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { PreCutoffGate } from '../ui/PreCutoffGate';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -67,6 +84,7 @@ import {
   SideQuestEntryBody,
   TrialEntryBody,
 } from './entryBodies';
+import { StoryShopStock } from './StoryShopStock';
 
 interface StoryWalkthroughViewProps {
   navigationRequest: NavigationRequest | null;
@@ -79,11 +97,15 @@ const STEP_KIND_META: Record<
 > = {
   main: { label: 'Main Story', badgeClass: 'xvi-badge-neutral' },
   boss: { label: 'Boss & Eikon', badgeClass: 'xvi-badge-ember' },
-  cutoff: { label: 'Point of No Return', badgeClass: 'xvi-badge-ember' },
+  cutoff: { label: 'Route Watchpoint', badgeClass: 'xvi-badge-ember' },
   side: { label: 'Side Wave & Hunts', badgeClass: 'xvi-badge-gold' },
   dlc: { label: 'DLC Chronicle', badgeClass: 'xvi-badge-aether' },
   'ng-plus': { label: 'NG+ FF Mode', badgeClass: 'xvi-badge-aether' },
 };
+
+const ALL_STORY_POSITIONS = STORY_WALKTHROUGH.flatMap((act) =>
+  act.steps.map((step) => ({ act, step })),
+);
 
 function dedupeIds(...lists: (readonly string[] | undefined)[]): string[] {
   const seen = new Set<string>();
@@ -180,8 +202,14 @@ export function StoryWalkthroughView({
 }: StoryWalkthroughViewProps) {
   const {
     state,
+    playstyle,
+    focusMode,
+    focusStepId,
+    setFocusStepId,
     isChecked,
     toggleChecked,
+    setPlaystyle,
+    setFocusMode,
     setActiveAct,
     setRouteBookmark,
     setHideCompleted,
@@ -189,15 +217,33 @@ export function StoryWalkthroughView({
     updatePreferences,
   } = useGuideProgress();
 
+  const [wakeLockEnabled, setWakeLockEnabled] = useState(false);
+  const wakeLock = useWakeLock(wakeLockEnabled);
+
   const [highlightedAnchorId, setHighlightedAnchorId] = useState<string | null>(null);
   const [stepIndexOpen, setStepIndexOpen] = useState(false);
   const [revealedScopedSteps, setRevealedScopedSteps] = useState<Record<string, boolean>>({});
+  const [showOptionalActs, setShowOptionalActs] = useState(false);
 
   const activeActNum = state.preferences.activeAct;
   const spoilerSafe = state.preferences.spoilerSafe;
   const hideCompleted = state.preferences.hideCompleted;
   const activeScopes = state.preferences.activeScopes;
   const routeBookmark = state.preferences.routeBookmark;
+
+  const summary = useMemo(
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
+  );
+
+  const nextCutoff = useMemo(() => getNextMissableCutoffInfo(state.checked), [state.checked]);
+
+  const playstyleLabel =
+    playstyle === 'story'
+      ? 'Story / Casual'
+      : playstyle === 'platinum'
+        ? 'Platinum'
+        : 'True 100%';
 
   const enemyMap = getEnemyMap();
   const questMap = getQuestMap();
@@ -211,10 +257,28 @@ export function StoryWalkthroughView({
   const preTimeskipQuests = getPreTimeskipQuests();
   const kairosGate = getKairosGateGuide();
 
-  const currentAct = useMemo(
-    () => STORY_WALKTHROUGH.find((a) => a.act === activeActNum) ?? STORY_WALKTHROUGH[0]!,
-    [activeActNum],
+  const routePositions = useMemo(
+    () => ALL_STORY_POSITIONS.filter(({ step }) => isIdInPlaystyle(step.id, playstyle)),
+    [playstyle],
   );
+  const currentFocusId = focusMode
+    ? focusStepId ?? getCompanionStepId(state.checked, routeBookmark, playstyle)
+    : null;
+  const focusPosition = focusMode
+    ? ALL_STORY_POSITIONS.find(({ step }) => step.id === currentFocusId) ?? routePositions.at(-1)!
+    : null;
+  const currentAct = focusPosition?.act ?? STORY_WALKTHROUGH[activeActNum - 1]!;
+  const routeActs = useMemo(
+    () => STORY_WALKTHROUGH.filter((act) => showOptionalActs || isActInPlaystyle(act.act, playstyle)),
+    [showOptionalActs, playstyle],
+  );
+  const availableActs = routeActs.includes(currentAct) ? routeActs : STORY_WALKTHROUGH.filter(
+    (act) => routeActs.includes(act) || act === currentAct,
+  );
+  const actSteps = useMemo(() => currentAct.steps.filter((step) =>
+    showOptionalActs || !isActInPlaystyle(currentAct.act, playstyle) ||
+    isIdInPlaystyle(step.id, playstyle) || step.kind === 'cutoff' || step.id === highlightedAnchorId,
+  ), [currentAct, highlightedAnchorId, playstyle, showOptionalActs]);
 
   // Consume navigation requests from Global Search or Hub jumps
   useEffect(() => {
@@ -227,6 +291,12 @@ export function StoryWalkthroughView({
     const anchorId = navigationRequest.anchorId;
     if (anchorId) {
       setHighlightedAnchorId(anchorId);
+      if (focusMode) {
+        const selected = ALL_STORY_POSITIONS.find(({ step }) => step.id === anchorId);
+        const entry = selected ?? routePositions.find(({ act }) => act.act === activeActNum) ??
+          ALL_STORY_POSITIONS.find(({ act }) => act.act === activeActNum);
+        if (entry) setFocusStepId(entry.step.id);
+      }
       return scheduleAnchorFocus(anchorId, () =>
         onNavigationConsumed(navigationRequest.nonce),
       );
@@ -234,7 +304,7 @@ export function StoryWalkthroughView({
 
     onNavigationConsumed(navigationRequest.nonce);
     return undefined;
-  }, [navigationRequest, activeActNum, setActiveAct, onNavigationConsumed]);
+  }, [navigationRequest, activeActNum, focusMode, routePositions, setActiveAct, setFocusStepId, onNavigationConsumed]);
 
   const preTimeskipGrouped = useMemo(() => {
     const groups = new Map<string, SideQuestEntry[]>();
@@ -281,49 +351,73 @@ export function StoryWalkthroughView({
   }, [currentAct, preTimeskipQuests, isChecked, questMap, achievementMap]);
 
   const visibleSteps = useMemo(() => {
-    return currentAct.steps.filter((step) => {
-      if (step.kind === 'cutoff') return true;
-      if (step.id === highlightedAnchorId) return true;
-      const checked = isChecked(step.id);
-      if (hideCompleted && checked) {
+    return actSteps.filter((step) => {
+      if (step.kind === 'cutoff' || step.recoveryStatus === 'permanent-crafting-run' || step.id === highlightedAnchorId) return true;
+      if (hideCompleted && isChecked(step.id)) {
         const unfinishedMissables = stepUnfinishedMissables.get(step.id) ?? [];
-        const hasUncheckedStepTasks = step.checkIds?.some((id) => !isChecked(id)) ?? false;
-        // Critical safety invariant: NEVER hide a checked step while ANY of its checkIds or missables remains unchecked!
-        return unfinishedMissables.length > 0 || hasUncheckedStepTasks;
+        const hasOpenTasks = step.checkIds?.some((id) => isIdInPlaystyle(id, playstyle) && !isChecked(id));
+        return unfinishedMissables.length > 0 || hasOpenTasks;
       }
       return true;
     });
-  }, [currentAct.steps, highlightedAnchorId, hideCompleted, isChecked, stepUnfinishedMissables]);
+  }, [actSteps, highlightedAnchorId, hideCompleted, isChecked, playstyle, stepUnfinishedMissables]);
 
-  const hiddenCompletedStepCount = currentAct.steps.length - visibleSteps.length;
+  const hiddenCompletedStepCount = actSteps.length - visibleSteps.length;
 
   const handleToggleBookmark = (actNum: number, stepId: string) => {
     const target = `act-${actNum}:${stepId}`;
     setRouteBookmark(routeBookmark === target ? '' : target);
   };
 
-  const handleJumpToStep = (stepId: string) => {
+  const focusNavTrack = focusPosition && !routePositions.includes(focusPosition) ? ALL_STORY_POSITIONS : routePositions;
+  const focusTrackIndex = focusPosition ? focusNavTrack.indexOf(focusPosition) : -1;
+  const prevFocusEntry = focusNavTrack[focusTrackIndex - 1];
+  const nextFocusIndex = focusPosition
+    ? focusNavTrack.findIndex(({ step }, index) => index > focusTrackIndex && isCompanionStepPending(step.id, state.checked))
+    : -1;
+  const nextFocusEntry = focusPosition && (nextFocusIndex >= 0 ? focusNavTrack[nextFocusIndex] :
+    focusNavTrack.find(({ step }) => step !== focusPosition.step && isCompanionStepPending(step.id, state.checked)));
+  const departureBlocked = focusPosition?.step.id === 'act2-07' && !nextCutoff.passed && nextCutoff.remaining > 0;
+
+  const openStep = (act: number, stepId: string) => {
+    if (focusMode) setFocusStepId(stepId);
     setHighlightedAnchorId(stepId);
+    setActiveAct(act);
     setStepIndexOpen(false);
-    window.requestAnimationFrame(() => {
-      scrollAndFocusElement(stepId);
-    });
+    window.requestAnimationFrame(() => scrollAndFocusElement(stepId));
   };
 
-  const actDoneCount = currentAct.steps.reduce(
-    (sum, s) => sum + (isChecked(s.id) ? 1 : 0),
-    0,
-  );
+  const handleToggleFocusMode = () => {
+    if (focusMode) {
+      setActiveAct(currentAct.act);
+      setFocusStepId(null);
+      setFocusMode(false);
+      return;
+    }
+    const stepId = getCompanionStepId(state.checked, routeBookmark, playstyle);
+    setFocusStepId(null);
+    setFocusMode(true);
+    if (stepId) window.requestAnimationFrame(() => scrollAndFocusElement(stepId));
+  };
 
-  const prevAct = STORY_WALKTHROUGH.find((a) => a.act === currentAct.act - 1);
-  const nextAct = STORY_WALKTHROUGH.find((a) => a.act === currentAct.act + 1);
+  const handleCompleteAndAdvance = () => {
+    if (!focusPosition || departureBlocked) return;
+    if (!isChecked(focusPosition.step.id)) toggleChecked(focusPosition.step.id);
+    if (nextFocusEntry) openStep(nextFocusEntry.act.act, nextFocusEntry.step.id);
+  };
+
+  const stepsToRender = focusPosition ? [focusPosition.step] : visibleSteps;
+  const actDoneCount = actSteps.reduce((sum, step) => sum + (isChecked(step.id) ? 1 : 0), 0);
+  const actIndex = availableActs.indexOf(currentAct);
+  const prevAct = availableActs[actIndex - 1];
+  const nextAct = availableActs[actIndex + 1];
 
   return (
     <div className="space-y-4">
       {/* =================================================================
           MOBILE & TABLET (<lg): NATIVE ACT SELECTOR + STEP DISCLOSURE
          ================================================================= */}
-      <div className="space-y-2.5 lg:hidden">
+      <div className={focusMode ? 'hidden' : 'space-y-2.5 lg:hidden'}>
         <div className="xvi-grimoire p-3.5">
           <label
             htmlFor="xvi-mobile-act-select"
@@ -338,7 +432,7 @@ export function StoryWalkthroughView({
             onChange={(e) => setActiveAct(Number(e.target.value))}
             className="xvi-control w-full px-3 py-2 text-sm font-medium"
           >
-            {STORY_WALKTHROUGH.map((act) => {
+            {availableActs.map((act) => {
               const done = act.steps.reduce((s, st) => s + (isChecked(st.id) ? 1 : 0), 0);
               const label = cleanDisplayText(
                 spoilerSafe ? act.safeTitle : act.realTitle,
@@ -361,12 +455,12 @@ export function StoryWalkthroughView({
         >
           <summary className="flex items-center justify-between gap-2 px-3.5 py-2.5 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
             <span>
-              Step Index · {currentAct.shortLabel} ({actDoneCount}/{currentAct.steps.length})
+              Step Index · {currentAct.shortLabel} ({actDoneCount}/{actSteps.length})
             </span>
             <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>
           <ol className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] px-3 py-1.5">
-            {currentAct.steps.map((step, idx) => {
+            {actSteps.map((step, idx) => {
               const done = isChecked(step.id);
               const missablesLeft = (stepUnfinishedMissables.get(step.id) ?? []).length;
               const isBookmarked = routeBookmark === `act-${currentAct.act}:${step.id}`;
@@ -374,7 +468,7 @@ export function StoryWalkthroughView({
                 <li key={step.id} className="py-1">
                   <button
                     type="button"
-                    onClick={() => handleJumpToStep(step.id)}
+                    onClick={() => openStep(currentAct.act, step.id)}
                     className="xvi-touch-target flex w-full items-center justify-between gap-2 rounded-[2px] px-2 py-1.5 text-left text-xs hover:bg-[var(--bg-inset)]"
                   >
                     <span className="min-w-0 flex-1 truncate">
@@ -424,11 +518,11 @@ export function StoryWalkthroughView({
           Left Sticky Spine: Persistent In-View Act & Step Index
           Right Illuminated Folio: Active Act Spread & Inline Dossiers
          ================================================================= */}
-      <div className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
+      <div className={focusMode ? 'mx-auto max-w-3xl' : 'grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]'}>
         {/* PERSISTENT IN-VIEW ACT & STEP INDEX (lg+) */}
         <aside
           aria-label="Act and Step Index"
-          className="hidden lg:block"
+          className={focusMode ? 'hidden' : 'hidden lg:block'}
         >
           <div className="xvi-grimoire sticky top-[118px] flex max-h-[calc(100vh-136px)] flex-col overflow-hidden">
             <div className="xvi-rubric-divider bg-[var(--bg-elevated)] px-3.5 py-2.5">
@@ -442,7 +536,7 @@ export function StoryWalkthroughView({
               {/* All 7 Acts */}
               <nav aria-label="Story Acts">
                 <ul className="space-y-1">
-                  {STORY_WALKTHROUGH.map((act) => {
+                  {availableActs.map((act) => {
                     const selected = act.act === currentAct.act;
                     const done = act.steps.reduce(
                       (sum, st) => sum + (isChecked(st.id) ? 1 : 0),
@@ -470,6 +564,11 @@ export function StoryWalkthroughView({
                                 PONR
                               </span>
                             )}
+                            {!isActInPlaystyle(act.act, playstyle) && (
+                              <span className="ml-1 font-crest text-[9px] font-semibold uppercase text-[var(--text-muted)]">
+                                · Opt
+                              </span>
+                            )}
                           </span>
                           <span className="shrink-0 tabular-nums text-[11px] text-[var(--text-muted)]">
                             {done}/{act.steps.length}
@@ -487,7 +586,7 @@ export function StoryWalkthroughView({
                   {currentAct.shortLabel} Steps
                 </p>
                 <ol className="space-y-1">
-                  {currentAct.steps.map((step, idx) => {
+                  {actSteps.map((step, idx) => {
                     const done = isChecked(step.id);
                     const missablesLeft = (stepUnfinishedMissables.get(step.id) ?? []).length;
                     const isBookmarked = routeBookmark === `act-${currentAct.act}:${step.id}`;
@@ -496,7 +595,7 @@ export function StoryWalkthroughView({
                       <li key={step.id}>
                         <button
                           type="button"
-                          onClick={() => handleJumpToStep(step.id)}
+                          onClick={() => openStep(currentAct.act, step.id)}
                           className={`xvi-touch-target flex w-full items-start gap-2 rounded-[2px] border px-2 py-2 text-left text-xs leading-snug transition-colors ${
                             isCutoff
                               ? 'border-[var(--accent-ember-strong)] bg-[var(--accent-ember-soft)] text-[var(--text-primary)]'
@@ -559,7 +658,7 @@ export function StoryWalkthroughView({
                 </span>
               </div>
               <span className="xvi-num text-xs text-[var(--accent-gold-strong)]">
-                {actDoneCount} / {currentAct.steps.length} Steps
+                {actDoneCount} / {actSteps.length} Steps
               </span>
             </div>
 
@@ -584,8 +683,8 @@ export function StoryWalkthroughView({
 
             <IlluminatedProgressRule
               value={actDoneCount}
-              max={currentAct.steps.length}
-              ariaLabel={`${currentAct.actCode} step completion: ${actDoneCount} of ${currentAct.steps.length}`}
+              max={actSteps.length}
+              ariaLabel={`${currentAct.actCode} step completion: ${actDoneCount} of ${actSteps.length}`}
             />
 
             {/* ALWAYS-VISIBLE Act Cutoff / Crafting Guard Warning (never hidden by filters!) */}
@@ -601,30 +700,100 @@ export function StoryWalkthroughView({
               </div>
             )}
 
-            {/* Walkthrough Controls: Hide Completed + Scope Filter Bar */}
+            {/* Playstyle Mode & Couch / Phone Side-by-Side Companion Toolbar */}
             <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  aria-pressed={hideCompleted}
-                  onClick={() => setHideCompleted(!hideCompleted)}
-                  className={`xvi-touch-target inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 text-xs font-semibold transition-colors ${
-                    hideCompleted
-                      ? 'xvi-btn-active'
-                      : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
-                  }`}
-                >
-                  {hideCompleted ? (
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                  <span>
-                    {hideCompleted ? 'Showing Unfinished Only' : 'Hide Completed Steps'}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                    Playstyle Mode
                   </span>
-                </button>
+                  <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-[11px] font-bold">
+                    {playstyleLabel}: {summary.overallPercent}% ({summary.overallDone}/
+                    {summary.overallTotal})
+                  </span>
+                </div>
+                <PlaystyleSelector
+                  value={playstyle}
+                  onChange={setPlaystyle}
+                />
+              </div>
 
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={focusMode}
+                    onClick={handleToggleFocusMode}
+                    className={`xvi-touch-target inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 text-xs font-semibold transition-colors ${
+                      focusMode
+                        ? 'xvi-menu-beam-active'
+                        : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                    }`}
+                  >
+                    <Focus className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{focusMode ? 'Focus Mode: Active Step' : 'Focus / Current Step'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={wakeLockEnabled}
+                    disabled={!wakeLock.supported}
+                    title={
+                      wakeLock.supported
+                        ? 'Keep phone or tablet screen awake while following along'
+                        : 'Screen Wake Lock is not supported in this browser'
+                    }
+                    onClick={() => setWakeLockEnabled((prev) => !prev)}
+                    className={`xvi-touch-target inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+                      wakeLock.active
+                        ? 'xvi-badge-emerald'
+                        : wakeLockEnabled
+                          ? 'xvi-badge-gold'
+                          : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                    }`}
+                  >
+                    <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {!wakeLock.supported
+                        ? 'Wake Lock Unavailable'
+                        : wakeLock.active
+                          ? 'Screen Awake: On'
+                          : wakeLockEnabled
+                            ? 'Wake Lock Standby'
+                            : 'Keep Screen Awake'}
+                    </span>
+                  </button>
+
+                  {!focusMode && (
+                    <button
+                      type="button"
+                      aria-pressed={hideCompleted}
+                      onClick={() => setHideCompleted(!hideCompleted)}
+                      className={`xvi-touch-target inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 text-xs font-semibold transition-colors ${
+                        hideCompleted
+                          ? 'xvi-btn-active'
+                          : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                      }`}
+                    >
+                      {hideCompleted ? (
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>
+                        {hideCompleted ? 'Showing Unfinished Only' : 'Hide Completed Steps'}
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                {!focusMode && <div className="flex flex-wrap items-center gap-2">
+                  {playstyle !== '100%' && (
+                    <button type="button" aria-pressed={showOptionalActs} onClick={() => setShowOptionalActs((show) => !show)}
+                      className="xvi-btn-ghost xvi-touch-target px-3 py-1.5 text-xs font-semibold">
+                      {showOptionalActs ? 'Hide Optional Acts & Steps' : 'Show Optional Acts & Steps'}
+                    </button>
+                  )}
                   {prevAct && (
                     <button
                       type="button"
@@ -645,20 +814,81 @@ export function StoryWalkthroughView({
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   )}
-                </div>
+                </div>}
               </div>
 
-              <ScopeFilterBar
-                activeScopes={activeScopes}
-                onToggleScope={toggleScope}
-                onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
-                compact
-                caption="Walkthrough directions, cutoff/crafting warnings, combat dossiers, and unfinished missables always remain visible."
-              />
+              {wakeLock.error && (
+                <p role="status" className="text-xs text-[var(--accent-gold-strong)]">
+                  Screen wake lock was declined by the browser (e.g., power-saver mode).
+                </p>
+              )}
+
+              {/* Live Next Missable Cutoff Callout (always visible in Focus Mode or while permanent missables are open) */}
+              {(focusMode || !nextCutoff.passed || nextCutoff.remaining > 0) && (
+                <div
+                  className={`${nextCutoff.remaining > 0 ? 'callout-ember' : 'callout-emerald'} flex flex-wrap items-center justify-between gap-2 p-3 text-xs`}
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {nextCutoff.remaining === 0 ? (
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0 text-[var(--accent-emerald-strong)]"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <WaxSealAlertIcon className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+                    )}
+                    <p role="status" className="text-[var(--text-primary)]">
+                      <strong className="font-crest uppercase tracking-wider">
+                        Next Missable Cutoff:{' '}
+                      </strong>
+                      <SpoilerText text={nextCutoff.label} idLookup={idLookup} />
+                    </p>
+                  </div>
+                  {(!nextCutoff.passed || nextCutoff.remaining > 0) && (
+                    <button
+                      type="button"
+                      onClick={() => openStep(2, 'act2-07')}
+                      className="xvi-btn-ghost xvi-touch-target shrink-0 px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      Open Cutoff →
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {!focusMode && (
+                <ScopeFilterBar
+                  activeScopes={activeScopes}
+                  onToggleScope={toggleScope}
+                  onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+                  compact
+                  caption="Walkthrough directions, Boss Quick-Cards, cutoff/crafting warnings, shop unlocks, and permanent missables always remain visible."
+                />
+              )}
             </div>
           </header>
 
-          {hiddenCompletedStepCount > 0 && (
+          {focusMode && (
+            <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-[var(--text-primary)]">
+                <span className="xvi-badge-gold xvi-num px-2 py-0.5 font-bold">
+                  Companion Focus · Step {focusTrackIndex + 1} / {focusNavTrack.length}
+                </span>
+                <span className="text-[var(--text-secondary)]">
+                  Isolating strictly your current step for couch / phone side-by-side play.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleToggleFocusMode}
+                className="xvi-btn-ghost xvi-touch-target px-3 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+              >
+                Show Full Act
+              </button>
+            </div>
+          )}
+
+          {!focusMode && hiddenCompletedStepCount > 0 && (
             <div className="xvi-marginalia flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text-secondary)]">
               <span>
                 {hiddenCompletedStepCount} completed{' '}
@@ -678,7 +908,7 @@ export function StoryWalkthroughView({
 
           {/* CHRONOLOGICAL STORY STEPS */}
           <div className="space-y-4">
-            {visibleSteps.map((step) => {
+            {stepsToRender.map((step) => {
               const stepIdx = currentAct.steps.indexOf(step) + 1;
               const checked = isChecked(step.id);
               const isBookmarked = routeBookmark === `act-${currentAct.act}:${step.id}`;
@@ -742,16 +972,22 @@ export function StoryWalkthroughView({
                 .filter((a): a is AchievementEntry => Boolean(a));
 
               const unfinishedCheckCount =
-                step.checkIds?.reduce((sum, id) => sum + (isChecked(id) ? 0 : 1), 0) ?? 0;
+                step.checkIds?.reduce(
+                  (sum, id) =>
+                    sum + (isIdInPlaystyle(id, playstyle) && !isChecked(id) ? 1 : 0),
+                  0,
+                ) ?? 0;
               const stepScopeExpanded = Boolean(revealedScopedSteps[step.id]);
 
-              // Filter safety: NEVER hide unchecked items, missables, crafting traps, combat dossiers, or stage pickups!
-              // Only checked out-of-scope optional entries fold behind an inline one-click step reveal toggle.
+              // Filter safety: NEVER hide permanent missables, Points of No Return, crafting traps,
+              // Boss Quick-Cards, shop unlocks, or stage pickups! Optional items outside active
+              // playstyle or scope filters fold behind a one-click inline step reveal button.
               let filteredOutOptionalCount = 0;
 
               const visibleQuests = allQuests.filter((q) => {
-                if (q.missable || !isChecked(q.id)) return true;
-                const keep = matchesScope(q.tags, activeScopes);
+                if (q.missable) return true;
+                const inMode = isIdInPlaystyle(q.id, playstyle);
+                const keep = inMode && (!isChecked(q.id) || matchesScope(q.tags, activeScopes));
                 if (!keep) {
                   filteredOutOptionalCount += 1;
                   return stepScopeExpanded;
@@ -760,8 +996,9 @@ export function StoryWalkthroughView({
               });
 
               const visibleHunts = allHunts.filter((h) => {
-                if (h.craftingCritical || !isChecked(h.id)) return true;
-                const keep = matchesScope(h.tags, activeScopes);
+                if (h.craftingCritical && playstyle !== 'story') return true;
+                const inMode = isIdInPlaystyle(h.id, playstyle);
+                const keep = inMode && (!isChecked(h.id) || matchesScope(h.tags, activeScopes));
                 if (!keep) {
                   filteredOutOptionalCount += 1;
                   return stepScopeExpanded;
@@ -770,8 +1007,8 @@ export function StoryWalkthroughView({
               });
 
               const visibleTrials = allTrials.filter((t) => {
-                if (!isChecked(t.id)) return true;
-                const keep = matchesScope(t.tags, activeScopes);
+                const inMode = isIdInPlaystyle(t.id, playstyle);
+                const keep = inMode && (!isChecked(t.id) || matchesScope(t.tags, activeScopes));
                 if (!keep) {
                   filteredOutOptionalCount += 1;
                   return stepScopeExpanded;
@@ -780,8 +1017,8 @@ export function StoryWalkthroughView({
               });
 
               const visibleCuriosities = allCuriosities.filter((c) => {
-                if (!isChecked(c.id)) return true;
-                const keep = matchesScope(c.tags, activeScopes);
+                const inMode = isIdInPlaystyle(c.id, playstyle);
+                const keep = inMode && (!isChecked(c.id) || matchesScope(c.tags, activeScopes));
                 if (!keep) {
                   filteredOutOptionalCount += 1;
                   return stepScopeExpanded;
@@ -790,8 +1027,8 @@ export function StoryWalkthroughView({
               });
 
               const visibleRolls = allRolls.filter((r) => {
-                if (!isChecked(r.id)) return true;
-                const keep = matchesScope(r.tags, activeScopes);
+                const inMode = isIdInPlaystyle(r.id, playstyle);
+                const keep = inMode && (!isChecked(r.id) || matchesScope(r.tags, activeScopes));
                 if (!keep) {
                   filteredOutOptionalCount += 1;
                   return stepScopeExpanded;
@@ -810,14 +1047,24 @@ export function StoryWalkthroughView({
               });
 
               const visibleAchievements = allAchievements.filter((a) => {
-                if (a.missable || !isChecked(a.id)) return true;
-                const keep = matchesScope(a.tags, activeScopes);
+                if (a.missable) return true;
+                const inMode = isIdInPlaystyle(a.id, playstyle);
+                const keep = inMode && (!isChecked(a.id) || matchesScope(a.tags, activeScopes));
                 if (!keep) {
                   filteredOutOptionalCount += 1;
                   return stepScopeExpanded;
                 }
                 return true;
               });
+
+              const cutoffGate = computePreCutoffGate(
+                currentAct,
+                step.id,
+                state.checked,
+                playstyle,
+                (id) => cleanDisplayText(getProgressLabel(id, spoilerSafe), spoilerSafe, idLookup),
+                rollMap,
+              );
 
               const safeStepTitle = cleanDisplayText(
                 step.safeTitle ?? step.title,
@@ -850,12 +1097,15 @@ export function StoryWalkthroughView({
                           <span
                             className={`rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider ${kindMeta.badgeClass}`}
                           >
-                            {kindMeta.label}
+                            {isPreTimeskipPonr ? 'Point of No Return' : kindMeta.label}
                           </span>
                           {step.missable && (
                             <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
                               Expiring Window
                             </span>
+                          )}
+                          {step.recoveryStatus && (
+                            <RecoveryBadge status={step.recoveryStatus} compact />
                           )}
                           <span className="text-xs text-[var(--text-muted)]">
                             {step.realm} · {step.questRange}
@@ -936,9 +1186,46 @@ export function StoryWalkthroughView({
 
                   {/* Walkthrough Directions — ALWAYS VISIBLE (never hidden in spoiler-safe or scope filters) */}
                   <div className="mt-3 space-y-3 pl-0 sm:pl-[52px]">
+                    {/* Compact Mid-Combat Boss Quick-Cards — Scannable at the top of major boss steps */}
+                    {step.bossQuickCards && step.bossQuickCards.length > 0 && (
+                      <div className="space-y-2.5">
+                        {step.bossQuickCards.map((card, cardIdx) => (
+                          <BossQuickCard
+                            key={`${step.id}-bqc-${card.bossId}-${cardIdx}`}
+                            card={card}
+                            idLookup={idLookup}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Live "Before You Leave / Safe to Advance?" Pre-Cutoff Gate */}
+                    {cutoffGate && (
+                      <PreCutoffGate
+                        gate={cutoffGate}
+                        onToggleItem={toggleChecked}
+                        idLookup={idLookup}
+                      />
+                    )}
+
                     <p className="text-base leading-relaxed text-[var(--text-secondary)]">
                       <SpoilerText text={step.details} idLookup={idLookup} />
                     </p>
+
+                    {step.recoveryNote && (
+                      <p className="text-xs text-[var(--text-muted)]">
+                        <strong className="font-semibold text-[var(--text-primary)]">
+                          Recovery Check:{' '}
+                        </strong>
+                        <SpoilerText text={step.recoveryNote} idLookup={idLookup} />
+                      </p>
+                    )}
+
+                    {/* Inline "New Shop Stock & Recommended Buys" + Blackthorne's Forge Disclosure */}
+                    <StoryShopStock
+                      shopUnlocks={step.shopUnlocks}
+                      forgeUnlocks={step.forgeUnlocks}
+                    />
 
                     {/* Combat & Route Instructions — ALWAYS VISIBLE */}
                     {step.tactics && step.tactics.length > 0 && (
@@ -957,60 +1244,36 @@ export function StoryWalkthroughView({
                     )}
 
                     {/* =============================================================
-                        TRUE POINT OF NO RETURN AUDIT (act2-07):
-                        ALWAYS exposes all 18 Pre-Timeskip quests & live progress
-                        even under any active scope filter or hideCompleted!
+                        FULL 18-QUEST PRE-TIMESKIP REALM LEDGER (act2-07):
+                        Companion to the live Pre-Cutoff Gate above — exposes full
+                        quest details & completed items grouped by Realm!
                        ============================================================= */}
                     {isPreTimeskipPonr && (
-                      <section
-                        aria-label="Pre-Timeskip 18-Quest Departure Audit"
-                        className="callout-ember space-y-3 p-4"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <WaxSealAlertIcon className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
-                            <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
-                              Departure Audit — All {preTimeskipQuests.length} Expiring Pre-Timeskip
-                              Quests
-                            </h4>
-                          </div>
-                          <span className="xvi-badge-ember xvi-num px-2 py-0.5 text-xs">
-                            {preTimeskipDoneCount} / {preTimeskipQuests.length} complete
-                          </span>
-                        </div>
-
-                        <IlluminatedProgressRule
-                          value={preTimeskipDoneCount}
-                          max={preTimeskipQuests.length}
-                          variant="ember"
-                          ariaLabel={`Pre-Timeskip departure audit: ${preTimeskipDoneCount} of ${preTimeskipQuests.length} quests complete`}
-                        />
-
-                        <p className="text-sm leading-relaxed text-[var(--text-primary)]">
-                          Every quest below vanishes permanently once you depart for Drake’s Head in{' '}
-                          <strong>#26 The Crystals’ Curse</strong>. All {preTimeskipQuests.length}{' '}
-                          stay visible here regardless of active filters (0 Renown, 0 Curiosities,
-                          and 0 Trophies lost if skipped; required for 100% Quest Log).
-                        </p>
-
-                        <details open className="xvi-disclosure">
-                          <summary className="flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-[var(--text-primary)]">
-                            <span className="inline-flex items-center gap-1.5">
-                              <ListChecks
-                                className="h-4 w-4 text-[var(--accent-ember-strong)]"
-                                aria-hidden="true"
-                              />
-                              <span>
-                                Full {preTimeskipQuests.length}-Quest Pre-Timeskip Checklist (
-                                {preTimeskipQuests.length - preTimeskipDoneCount} remaining)
-                              </span>
-                            </span>
-                            <ChevronDown
-                              className="xvi-chevron h-4 w-4 shrink-0"
+                      <details className="xvi-disclosure">
+                        <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
+                          <span className="inline-flex flex-wrap items-center gap-2">
+                            <ListChecks
+                              className="h-4 w-4 text-[var(--accent-ember-strong)]"
                               aria-hidden="true"
                             />
-                          </summary>
-                          <div className="space-y-4 border-t border-[var(--border-subtle)] p-3">
+                            <span className="font-crest uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                              Full {preTimeskipQuests.length}-Quest Pre-Timeskip Realm Ledger (
+                              {preTimeskipDoneCount}/{preTimeskipQuests.length} complete)
+                            </span>
+                          </span>
+                          <ChevronDown
+                            className="xvi-chevron h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </summary>
+                        <div className="space-y-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                          <IlluminatedProgressRule
+                            value={preTimeskipDoneCount}
+                            max={preTimeskipQuests.length}
+                            variant="ember"
+                            ariaLabel={`Pre-Timeskip departure audit: ${preTimeskipDoneCount} of ${preTimeskipQuests.length} quests complete`}
+                          />
+                          <div className="space-y-4">
                             {preTimeskipGrouped.map(([realm, quests]) => {
                               const realmDone = quests.reduce(
                                 (sum, q) => sum + (isChecked(q.id) ? 1 : 0),
@@ -1072,8 +1335,8 @@ export function StoryWalkthroughView({
                               );
                             })}
                           </div>
-                        </details>
-                      </section>
+                        </div>
+                      </details>
                     )}
 
                     {/* =============================================================
@@ -1094,17 +1357,19 @@ export function StoryWalkthroughView({
                       </div>
                     )}
 
-                    {/* Stage & Field Coffer Pickups + Mandatory Boss Drops — ALWAYS VISIBLE */}
-                    {step.stagePickups && step.stagePickups.length > 0 && (
+                    {/* Stage & Field Coffer Pickups, Area Encounters & Boss Drops — ALWAYS VISIBLE */}
+                    {((step.stagePickups && step.stagePickups.length > 0) ||
+                      (step.areaEncounters && step.areaEncounters.length > 0)) && (
                       <details className="xvi-disclosure">
                         <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
-                          <span className="inline-flex items-center gap-2">
+                          <span className="inline-flex flex-wrap items-center gap-2">
                             <Package
                               className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
                               aria-hidden="true"
                             />
                             <span>
-                              Stage Coffers, Field Pickups &amp; Key Drops ({step.stagePickups.length})
+                              Stage Coffers, Field Pickups &amp; Key Drops (
+                              {step.stagePickups?.length ?? 0})
                             </span>
                           </span>
                           <ChevronDown
@@ -1112,40 +1377,65 @@ export function StoryWalkthroughView({
                             aria-hidden="true"
                           />
                         </summary>
-                        <ul className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs">
-                          {step.stagePickups.map((pickup, pIdx) => {
-                            const catBadgeClass =
-                              pickup.category === 'Boss Drop'
-                                ? 'xvi-badge-ember'
-                                : pickup.category === 'Fallen Bit' ||
-                                    pickup.category === 'Reflection' ||
-                                    pickup.category === 'Orchestrion Roll'
-                                  ? 'xvi-badge-aether'
-                                  : 'xvi-badge-gold';
-                            return (
-                              <li
-                                key={`${step.id}-pickup-${pIdx}`}
-                                className="space-y-0.5 py-2"
-                              >
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  {pickup.category && (
-                                    <span
-                                      className={`${catBadgeClass} rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider`}
-                                    >
-                                      {pickup.category}
-                                    </span>
-                                  )}
-                                  <span className="font-semibold text-[var(--text-primary)]">
-                                    <SpoilerText text={pickup.item} idLookup={idLookup} />
+                        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs">
+                          {step.areaEncounters && step.areaEncounters.length > 0 && (
+                            <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3.5 py-2.5">
+                              <p className="mb-1.5 inline-flex items-center gap-1.5 font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                                <Swords className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Area Encounter Roster</span>
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {step.areaEncounters.map((enc, eIdx) => (
+                                  <span
+                                    key={`${step.id}-enc-${eIdx}`}
+                                    className="xvi-badge-neutral rounded-[1px] px-2 py-0.5 text-[11px] font-medium"
+                                  >
+                                    <SpoilerText text={enc} idLookup={idLookup} />
                                   </span>
-                                </div>
-                                <p className="text-[var(--text-secondary)]">
-                                  <SpoilerText text={pickup.location} idLookup={idLookup} />
-                                </p>
-                              </li>
-                            );
-                          })}
-                        </ul>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          {step.stagePickups && step.stagePickups.length > 0 && (
+                            <ul className="divide-y divide-[var(--border-subtle)] px-3.5 py-1.5">
+                              {step.stagePickups.map((pickup, pIdx) => {
+                                const catBadgeClass =
+                                  pickup.category === 'Boss Drop'
+                                    ? 'xvi-badge-ember'
+                                    : pickup.category === 'Fallen Bit' ||
+                                        pickup.category === 'Reflection' ||
+                                        pickup.category === 'Orchestrion Roll'
+                                      ? 'xvi-badge-aether'
+                                      : pickup.category === 'Field Pickup'
+                                        ? 'xvi-badge-neutral'
+                                        : 'xvi-badge-gold';
+                                return (
+                                  <li
+                                    key={`${step.id}-pickup-${pIdx}`}
+                                    className="space-y-0.5 py-2"
+                                  >
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      {pickup.category && (
+                                        <span
+                                          className={`${catBadgeClass} rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider`}
+                                        >
+                                          {pickup.category}
+                                        </span>
+                                      )}
+                                      <span className="font-semibold text-[var(--text-primary)]">
+                                        <SpoilerText text={pickup.item} idLookup={idLookup} />
+                                      </span>
+                                      {pickup.recoveryStatus && <RecoveryBadge status={pickup.recoveryStatus} compact />}
+                                    </div>
+                                    <p className="text-[var(--text-secondary)]">
+                                      <SpoilerText text={pickup.location} idLookup={idLookup} />
+                                    </p>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </div>
                       </details>
                     )}
 
@@ -1610,12 +1900,14 @@ export function StoryWalkthroughView({
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--text-muted)]">
                         <span>
                           {stepScopeExpanded
-                            ? `Showing ${filteredOutOptionalCount} scope-filtered step ${
+                            ? `Showing ${filteredOutOptionalCount} optional / filtered step ${
                                 filteredOutOptionalCount === 1 ? 'item' : 'items'
                               }.`
-                            : `${filteredOutOptionalCount} scope-filtered step ${
+                            : `${filteredOutOptionalCount} optional ${
+                                playstyle !== '100%' ? `(${playstyleLabel}) ` : ''
+                              }${
                                 filteredOutOptionalCount === 1 ? 'item' : 'items'
-                              } folded (unchecked tasks, combat dossiers & coffer pickups always stay visible).`}
+                              } folded (permanent missables, Boss Quick-Cards, shop unlocks & coffer pickups stay visible).`}
                         </span>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <button
@@ -1630,20 +1922,31 @@ export function StoryWalkthroughView({
                             className="xvi-btn-active xvi-touch-target px-3 py-1.5 text-xs font-semibold"
                           >
                             {stepScopeExpanded
-                              ? `Hide ${filteredOutOptionalCount} scope-filtered step ${
+                              ? `Hide ${filteredOutOptionalCount} optional ${
                                   filteredOutOptionalCount === 1 ? 'item' : 'items'
                                 }`
-                              : `Show ${filteredOutOptionalCount} scope-filtered step ${
+                              : `Show ${filteredOutOptionalCount} optional ${
                                   filteredOutOptionalCount === 1 ? 'item' : 'items'
                                 }`}
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
-                            className="xvi-btn-ghost xvi-touch-target px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
-                          >
-                            Show all scopes
-                          </button>
+                          {playstyle !== '100%' && (
+                            <button
+                              type="button"
+                              onClick={() => setPlaystyle('100%')}
+                              className="xvi-btn-ghost xvi-touch-target px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+                            >
+                              Switch to True 100%
+                            </button>
+                          )}
+                          {activeScopes.length < ALL_SCOPES.length && (
+                            <button
+                              type="button"
+                              onClick={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
+                              className="xvi-btn-ghost xvi-touch-target px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-gold-strong)]"
+                            >
+                              Show all scopes
+                            </button>
+                          )}
                         </div>
                       </div>
                     )}
@@ -1653,17 +1956,58 @@ export function StoryWalkthroughView({
             })}
           </div>
 
-          {/* Act Marginal Notes & Chapter Navigation */}
-          <ScratchpadBox
-            noteKey={actNoteKey}
-            label={`${currentAct.shortLabel} Marginal Notes`}
-            placeholder={`Record reminders for ${currentAct.shortLabel} (missing chests, Eikon setups, crafting materials)…`}
-          />
+          {/* Thumb-Friendly Companion Focus Navigation Bar */}
+          {focusPosition && (
+            <nav
+              aria-label="Focus mode step controls"
+              className="xvi-grimoire sticky bottom-3 z-20 flex flex-wrap items-center justify-between gap-2.5 p-3 sm:p-4"
+            >
+              <button
+                type="button"
+                disabled={!prevFocusEntry}
+                onClick={() =>
+                  prevFocusEntry &&
+                  openStep(prevFocusEntry.act.act, prevFocusEntry.step.id)
+                }
+                className="xvi-btn-ghost xvi-touch-target inline-flex min-h-[48px] items-center gap-2 px-4 py-2.5 font-crest text-xs font-bold uppercase tracking-wider disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>← Prev</span>
+              </button>
 
-          <nav
-            aria-label="Act turner"
-            className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4"
-          >
+              <button
+                type="button"
+                onClick={handleCompleteAndAdvance}
+                disabled={departureBlocked || (!nextFocusEntry && isChecked(focusPosition.step.id))}
+                className="xvi-menu-beam-active xvi-touch-target inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[2px] border px-5 py-2.5 font-crest text-xs font-bold uppercase tracking-[0.08em] transition-all hover:brightness-110 disabled:opacity-60 sm:flex-initial"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {departureBlocked
+                    ? 'Finish Expiring Quests First'
+                    : nextFocusEntry
+                      ? 'Complete Step & Advance →'
+                      : isChecked(focusPosition.step.id)
+                        ? 'Route Complete ✓'
+                        : 'Complete Final Step ✓'}
+                </span>
+              </button>
+            </nav>
+          )}
+
+          {/* Act Marginal Notes & Chapter Navigation */}
+          {!focusMode && (
+            <>
+              <ScratchpadBox
+                noteKey={actNoteKey}
+                label={`${currentAct.shortLabel} Marginal Notes`}
+                placeholder={`Record reminders for ${currentAct.shortLabel} (missing chests, Eikon setups, crafting materials)…`}
+              />
+
+              <nav
+                aria-label="Act turner"
+                className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4"
+              >
             {prevAct ? (
               <button
                 type="button"
@@ -1679,20 +2023,22 @@ export function StoryWalkthroughView({
             ) : (
               <span />
             )}
-            {nextAct && (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveAct(nextAct.act);
-                  window.scrollTo({ top: 0 });
-                }}
-                className="xvi-seal-cta xvi-touch-target inline-flex items-center gap-2 px-5 py-2.5 text-xs"
-              >
-                <span>Next: {nextAct.actCode}</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </nav>
+                {nextAct && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveAct(nextAct.act);
+                      window.scrollTo({ top: 0 });
+                    }}
+                    className="xvi-seal-cta xvi-touch-target inline-flex items-center gap-2 px-5 py-2.5 text-xs"
+                  >
+                    <span>Next: {nextAct.actCode}</span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+              </nav>
+            </>
+          )}
         </div>
       </div>
     </div>

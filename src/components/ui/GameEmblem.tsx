@@ -12,7 +12,7 @@ interface GameEmblemProps {
  * Ifrit (jagged volcanic obsidian-crimson horns, roaring mane & barbed tail)
  * clashing around a central faceted Mothercrystal and Valisthean astrolabe rings.
  *
- * Uses theme-aware CSS variables with zero inline style= attributes.
+ * Uses theme-aware CSS variables.
  */
 export const GameEmblem = memo(function GameEmblem({
   variant = 'crest',

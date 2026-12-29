@@ -15,6 +15,7 @@ import {
   WallOfMemoriesCrestIcon,
   WaxSealAlertIcon,
 } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 
 export const EnemyEntryBody = memo(function EnemyEntryBody({
@@ -117,8 +118,14 @@ export const SideQuestEntryBody = memo(function SideQuestEntryBody({
       )}
 
       {quest.cutoffNote && (
-        <div className="callout-ember flex items-start gap-2 p-2.5 text-xs text-[var(--text-primary)]">
-          <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+        <div className="callout-ember space-y-1.5 p-2.5 text-xs text-[var(--text-primary)]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <WaxSealAlertIcon className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+            <RecoveryBadge
+              status={quest.missable ? 'permanent' : 'recoverable-replay'}
+              compact
+            />
+          </div>
           <p>
             <SpoilerText text={quest.cutoffNote} idLookup={idLookup} />
           </p>
@@ -409,8 +416,11 @@ export const GearEntryBody = memo(function GearEntryBody({
         <SpoilerText text={gear.source} idLookup={idLookup} />
       </p>
       {gear.craftTrapWarning && (
-        <div className="callout-ember flex items-start gap-2 p-2.5 text-xs font-medium text-[var(--text-primary)]">
-          <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+        <div className="callout-ember space-y-1.5 p-2.5 text-xs font-medium text-[var(--text-primary)]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <WaxSealAlertIcon className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+            <RecoveryBadge status="permanent-crafting-run" compact />
+          </div>
           <p>
             <SpoilerText text={gear.craftTrapWarning} idLookup={idLookup} />
           </p>

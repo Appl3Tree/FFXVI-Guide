@@ -34,6 +34,7 @@ import {
   type GameIconProps,
 } from './components/ui/GameIcons';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
+import { PlaystyleSelector } from './components/ui/PlaystyleSelector';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
 import type { NavigationRequest } from './components/ui/tabListNav';
 import { CodexHubView } from './components/views/CodexHubView';
@@ -156,12 +157,14 @@ function ViewLoadingFallback({ sectionName }: { sectionName: string }) {
 export default function App() {
   const {
     state,
+    playstyle,
     user,
     syncStatus,
     conflict,
     isChecked,
     setSpoilerSafe,
     setTheme,
+    setPlaystyle,
     setActiveAct,
     updatePreferences,
     signOut,
@@ -182,9 +185,12 @@ export default function App() {
   const isDark = state.preferences.theme !== 'light';
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
+
+  const playstyleShortLabel =
+    playstyle === 'story' ? 'Story' : playstyle === 'platinum' ? 'Platinum' : 'True 100%';
 
   // Strict single active overlay: sync conflict preempts all user overlays
   const effectiveOverlay: UserOverlay | 'conflict' = conflict ? 'conflict' : userOverlay;
@@ -265,7 +271,8 @@ export default function App() {
 
     const releaseScrollLock = lockBodyScroll();
     const panel = drawerPanelRef.current;
-    const selector = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+    const selector =
+      'button:not([disabled]), input[type="radio"]:checked, a[href], [tabindex]:not([tabindex="-1"])';
     if (panel) {
       const initial = panel.querySelector<HTMLElement>(selector);
       (initial ?? panel).focus();
@@ -325,17 +332,13 @@ export default function App() {
       setActiveAct(act);
       setActiveView('story');
       setUserOverlay(null);
-      if (stepId) {
-        navNonceRef.current += 1;
-        setNavigationRequest({
-          view: 'story',
-          act,
-          anchorId: stepId,
-          nonce: navNonceRef.current,
-        });
-      } else {
-        window.scrollTo({ top: 0 });
-      }
+      navNonceRef.current += 1;
+      setNavigationRequest({
+        view: 'story',
+        act,
+        anchorId: stepId ?? `act-${act}`,
+        nonce: navNonceRef.current,
+      });
     },
     [setActiveAct],
   );
@@ -461,6 +464,14 @@ export default function App() {
 
           {/* Compact Reachable Masthead Controls (all >= 44px touch targets) */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="hidden xl:block">
+              <PlaystyleSelector
+                value={playstyle}
+                onChange={setPlaystyle}
+                compact
+              />
+            </div>
+
             <button
               type="button"
               onClick={() => openOverlay('search')}
@@ -615,6 +626,7 @@ export default function App() {
               </a>
               <span className="truncate font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                 <span className="hidden sm:inline">{activeTabMeta.label} · </span>
+                <span>{playstyleShortLabel} </span>
                 <span className="xvi-num">{summary.overallPercent}%</span>
               </span>
             </div>
@@ -801,18 +813,30 @@ export default function App() {
               })}
             </nav>
 
-            <div className="space-y-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs">
-              <div className="flex justify-between font-semibold text-[var(--text-primary)]">
-                <span>Overall Progress</span>
-                <span className="xvi-num text-[var(--accent-gold-strong)]">
-                  {summary.overallPercent}%
-                </span>
+            <div className="space-y-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs">
+              <div className="space-y-1.5">
+                <p className="font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  Playstyle Mode
+                </p>
+                <PlaystyleSelector
+                  value={playstyle}
+                  onChange={setPlaystyle}
+                  compact
+                />
               </div>
-              <IlluminatedProgressRule
-                value={summary.overallDone}
-                max={summary.overallTotal}
-                ariaLabel={`Overall completion: ${summary.overallPercent} percent`}
-              />
+              <div className="space-y-1.5">
+                <div className="flex justify-between font-semibold text-[var(--text-primary)]">
+                  <span>{playstyleShortLabel} Progress</span>
+                  <span className="xvi-num text-[var(--accent-gold-strong)]">
+                    {summary.overallPercent}%
+                  </span>
+                </div>
+                <IlluminatedProgressRule
+                  value={summary.overallDone}
+                  max={summary.overallTotal}
+                  ariaLabel={`${playstyleShortLabel} completion: ${summary.overallPercent} percent`}
+                />
+              </div>
             </div>
           </div>
         </div>

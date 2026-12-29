@@ -5,13 +5,19 @@ import {
   STORY_ACT_META,
   VALISTHEA_PRIMER_GUIDE,
 } from '../../data/actMeta';
-import { getProgressSummary } from '../../data/progressIds';
+import {
+  getPlaystyleStepIds,
+  getProgressSummary,
+  isActInPlaystyle,
+} from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
 import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
 import { TimeskipAndDlcFlowSvg } from '../svg/TimeskipAndDlcFlowSvg';
 import { ValistheaTitleLockup } from '../ui/GameEmblem';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import {
   ActiveTimeLoreTomeIcon,
   BestiaryEikonCrestIcon,
@@ -45,12 +51,13 @@ const PLATFORM_OPTIONS: readonly { id: GuidePlatform; label: string; badge: stri
 const ACT_SHORT_LABELS = new Map(STORY_ACT_META.map((meta) => [meta.act, meta.shortLabel]));
 
 export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps) {
-  const { state, setPlatform, toggleReviewedCutoff } = useGuideProgress();
+  const { state, playstyle, setPlatform, setPlaystyle, toggleReviewedCutoff } =
+    useGuideProgress();
   const [activePrimer, setActivePrimer] = useState<PrimerKey>('combat');
 
   const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+    () => getProgressSummary(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
 
   const resumeTarget = useMemo(() => {
@@ -69,12 +76,14 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
       }
     }
 
+    const activeStepIds = getPlaystyleStepIds(playstyle);
     if (summary.storyDone > 0) {
-      for (const meta of STORY_ACT_META) {
-        const nextStepId = meta.stepIds.find(
-          (id) => !Object.prototype.hasOwnProperty.call(state.checked, id),
-        );
-        if (nextStepId) {
+      const nextStepId = activeStepIds.find(
+        (id) => !Object.prototype.hasOwnProperty.call(state.checked, id),
+      );
+      if (nextStepId) {
+        const meta = STORY_ACT_META.find((a) => a.stepIds.includes(nextStepId));
+        if (meta) {
           return {
             mode: 'continue' as const,
             act: meta.act,
@@ -84,13 +93,16 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
           };
         }
       }
-      const last = STORY_ACT_META[STORY_ACT_META.length - 1]!;
+      const lastId = activeStepIds[activeStepIds.length - 1] ?? 'act4-09';
+      const lastMeta =
+        STORY_ACT_META.find((a) => a.stepIds.includes(lastId)) ??
+        STORY_ACT_META[STORY_ACT_META.length - 1]!;
       return {
         mode: 'continue' as const,
-        act: last.act,
-        stepId: last.stepIds[last.stepIds.length - 1]!,
-        stepIndex: last.stepIds.length,
-        meta: last,
+        act: lastMeta.act,
+        stepId: lastId,
+        stepIndex: lastMeta.stepIds.indexOf(lastId) + 1,
+        meta: lastMeta,
       };
     }
 
@@ -102,12 +114,18 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
       stepIndex: 1,
       meta: first,
     };
-  }, [state.preferences.routeBookmark, state.checked, summary.storyDone]);
+  }, [state.preferences.routeBookmark, state.checked, summary.storyDone, playstyle]);
 
   const primer = VALISTHEA_PRIMER_GUIDE[activePrimer];
   const spoilerSafe = state.preferences.spoilerSafe;
   const reviewedCount = state.preferences.reviewedCutoffs.length;
   const preTimeskipRemaining = summary.preTimeskipTotal - summary.preTimeskipDone;
+  const playstyleLabel =
+    playstyle === 'story'
+      ? 'Story / Casual'
+      : playstyle === 'platinum'
+        ? 'Platinum'
+        : 'True 100%';
 
   const ledgerRows: readonly {
     label: string;
@@ -116,7 +134,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
     view: ActiveView;
   }[] = [
     {
-      label: 'Overall Completion',
+      label: `Overall (${playstyleLabel})`,
       value: `${summary.overallPercent}%`,
       note: `${summary.overallDone} / ${summary.overallTotal}`,
       view: 'story',
@@ -124,47 +142,83 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
     {
       label: 'Walkthrough Steps',
       value: `${summary.storyDone} / ${summary.storyTotal}`,
+      note:
+        playstyle === 'story'
+          ? 'Prologue – Act III'
+          : playstyle === 'platinum'
+            ? 'Base + NG+ FF'
+            : 'All 7 Tomes',
       view: 'story',
     },
     {
       label: 'Pre-Timeskip Quests',
       value: `${summary.preTimeskipDone} / ${summary.preTimeskipTotal}`,
-      note: preTimeskipRemaining > 0 ? 'Before #26' : 'Complete',
+      note: preTimeskipRemaining > 0 ? 'Permanent — Before #26' : 'All 18 cleared',
       view: 'quests',
     },
     {
       label: 'Tracked Side Quests',
       value: `${summary.questsDone} / ${summary.questsTotal}`,
+      note:
+        playstyle === 'story'
+          ? 'Expiring only'
+          : playstyle === 'platinum'
+            ? 'Base 76'
+            : 'Base + Mysidia',
       view: 'quests',
     },
     {
       label: 'Notorious Marks',
-      value: `${summary.huntsDone} / ${summary.huntsTotal}`,
+      value:
+        summary.huntsTotal > 0 ? `${summary.huntsDone} / ${summary.huntsTotal}` : 'Optional',
+      note: summary.huntsTotal === 0 ? 'Included in Platinum / 100%' : undefined,
       view: 'hunts',
     },
     {
       label: 'Chronolith Trials',
-      value: `${summary.chronolithsDone} / ${summary.chronolithsTotal}`,
+      value:
+        summary.chronolithsTotal > 0
+          ? `${summary.chronolithsDone} / ${summary.chronolithsTotal}`
+          : 'Optional',
+      note:
+        playstyle === 'platinum'
+          ? '7 Base trials'
+          : summary.chronolithsTotal === 0
+            ? 'Included in Platinum / 100%'
+            : '7 Base + Tethys',
       view: 'trials',
     },
     {
       label: 'Wall of Memories',
-      value: `${summary.curiositiesDone} / ${summary.curiositiesTotal}`,
-      note: `${summary.baseCuriositiesDone}/${summary.baseCuriositiesTotal} Base`,
+      value:
+        summary.curiositiesTotal > 0
+          ? `${summary.curiositiesDone} / ${summary.curiositiesTotal}`
+          : 'Optional',
+      note:
+        summary.curiositiesTotal > 0
+          ? `${summary.baseCuriositiesDone}/${summary.baseCuriositiesTotal} Base`
+          : 'Included in Platinum / 100%',
       view: 'collectibles',
     },
     {
       label: 'Orchestrion Rolls',
-      value: `${summary.rollsDone} / ${summary.rollsTotal}`,
-      note: 'Zero missable',
+      value:
+        summary.rollsTotal > 0 ? `${summary.rollsDone} / ${summary.rollsTotal}` : 'Optional',
+      note: summary.rollsTotal > 0 ? 'Zero missable' : 'True 100% only',
       view: 'collectibles',
     },
     {
       label: 'Trophies / Achievements',
-      value: `${summary.allAchievementsDone} / ${summary.allAchievementsTotal}`,
-      note: summary.chroniclerDone
-        ? 'Chronicler unlocked'
-        : `${summary.achievementsDone}/${summary.achievementsTotal} core`,
+      value:
+        summary.allAchievementsTotal > 0
+          ? `${summary.allAchievementsDone} / ${summary.allAchievementsTotal}`
+          : 'Optional',
+      note:
+        summary.allAchievementsTotal === 0
+          ? 'Included in Platinum / 100%'
+          : summary.chroniclerDone
+            ? 'Chronicler unlocked'
+            : `${summary.achievementsDone}/${summary.achievementsTotal} core`,
       view: 'forge-trophies',
     },
   ];
@@ -275,6 +329,28 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
 
         <div aria-hidden="true" className="xvi-open-horizon-rule" />
 
+        {/* Playstyle Mode Bar — Native Valisthean 3-Way Playstyle Selector */}
+        <section
+          aria-label="Playstyle Mode Selection"
+          className="xvi-grimoire p-4 sm:px-5"
+        >
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <p className="inline-flex items-center gap-2 font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]">
+              <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
+              <span>Playstyle Mode · Active Completion Target</span>
+            </p>
+            <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-xs font-bold">
+              {playstyleLabel}: {summary.overallPercent}% ({summary.overallDone}/
+              {summary.overallTotal})
+            </span>
+          </div>
+          <PlaystyleSelector
+            value={playstyle}
+            onChange={setPlaystyle}
+            showDescription
+          />
+        </section>
+
         {/* Pre-Drake's-Head Point of No Return Alert — Positioned strictly AHEAD of stats */}
         <aside
           aria-label="Pre-Drake's-Head Point of No Return Warning"
@@ -283,9 +359,12 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
           <div className="flex items-start gap-3">
             <WaxSealAlertIcon className="mt-0.5 h-6 w-6 shrink-0 text-[var(--accent-ember-strong)]" />
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)]">
-                Only Point of No Return — Before Drake’s Head (#26)
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)]">
+                  Only Point of No Return — Before Drake’s Head (#26)
+                </p>
+                <RecoveryBadge status="permanent" compact />
+              </div>
               <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                 Departing for Drake’s Head in{' '}
                 <strong>#26 The Crystals’ Curse</strong> triggers a five-year timeskip that
@@ -364,6 +443,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                   0,
                 );
                 const isCurrent = state.preferences.activeAct === meta.act;
+                const inPlaystyle = isActInPlaystyle(meta.act, playstyle);
                 return (
                   <li key={meta.act} className="py-3 first:pt-1 last:pb-1">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -378,6 +458,11 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                           {meta.hasCutoff && (
                             <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
                               {meta.act === 2 ? 'Point of No Return' : 'Trap Guard'}
+                            </span>
+                          )}
+                          {!inPlaystyle && (
+                            <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                              Optional in {playstyleLabel}
                             </span>
                           )}
                           {isCurrent && (
@@ -639,8 +724,12 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                         <p className="mt-0.5 text-[11px] font-medium text-[var(--accent-gold-strong)]">
                           <SpoilerText text={item.cutoffPoint} />
                         </p>
+                        <div className="mt-1.5">
+                          <RecoveryBadge status={item.recoveryStatus} compact />
+                        </div>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                           <SpoilerText text={item.summary} />
+                          {' '}<SpoilerText text={item.recoveryNote} />
                         </p>
                         <button
                           type="button"

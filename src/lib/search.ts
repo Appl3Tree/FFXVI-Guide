@@ -63,9 +63,42 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     for (const step of act.steps) {
       const tags: ScopeTag[] = [scope];
       if (step.missable || step.kind === 'cutoff') tags.push('missable');
+      const shopKeywords = (step.shopUnlocks ?? [])
+        .map((s) => {
+          const merchantText = s.merchants
+            .map((m) =>
+              spoilerSafe
+                ? `${m.vendor} ${m.items.map((row) => row.item).join(' ')}`
+                : `${m.vendor} ${m.items.map((row) => `${row.item} ${row.cost}`).join(' ')}`,
+            )
+            .join(' ');
+          return spoilerSafe
+            ? merchantText
+            : `${s.trigger} ${s.recommendation ?? ''} ${merchantText}`;
+        })
+        .join(' ');
+      const forgeKeywords = spoilerSafe
+        ? (step.forgeUnlocks ?? []).map((f) => f.crafter).join(' ')
+        : (step.forgeUnlocks ?? [])
+            .map((f) => `${f.crafter} ${f.trigger} ${f.recommendation}`)
+            .join(' ');
+      const bossCardKeywords = (step.bossQuickCards ?? [])
+        .map((c) =>
+          spoilerSafe
+            ? `${c.spoilerSafeName ?? c.name} ${c.keyDropOrSteal}`
+            : `${c.name} ${c.keyDropOrSteal} ${c.staggerBreak} ${c.killMoveWarning}`,
+        )
+        .join(' ');
+      const fieldKeywords = (step.stagePickups ?? [])
+        .map((p) => (spoilerSafe ? p.item : `${p.item} ${p.location}`))
+        .join(' ');
+      const encounterKeywords = spoilerSafe ? '' : (step.areaEncounters ?? []).join(' ');
+      const baseKeywords = spoilerSafe
+        ? `${shopKeywords} ${forgeKeywords} ${bossCardKeywords} ${fieldKeywords}`
+        : `${step.details} ${step.tactics?.join(' ') ?? ''} ${shopKeywords} ${forgeKeywords} ${bossCardKeywords} ${fieldKeywords} ${encounterKeywords}`;
       add('story', step.id, spoilerSafe ? step.safeTitle ?? step.title : step.title,
         `${step.realm} · ${step.questRange}`, step.kind === 'cutoff' ? 'Route Warning' : 'Story Step',
-        tags, spoilerSafe ? '' : `${step.details} ${step.tactics?.join(' ') ?? ''}`, act.act);
+        tags, baseKeywords, act.act);
     }
   }
   for (const quest of SIDE_QUESTS) {
