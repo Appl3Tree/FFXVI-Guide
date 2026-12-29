@@ -538,7 +538,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'STOP BEFORE DEPARTING FOR DRAKE’S HEAD! Completing #26 The Crystals’ Curse advances Valisthea by five years and permanently erases ALL 18 Pre-Timeskip Side Quests (sq-01 through sq-18). Double-check that every single one of those 18 quests is checked off if you want a 100% Quest Log. Reminder: 0 Renown, 0 Curiosities, and 0 Trophies are lost if you skipped any, and town Orchestrion Rolls migrate safely to Charon’s Toll.',
         tactics: [
-          'Verify 6 Old Hideaway (sq-01..sq-04, sq-09, sq-10) + 5 Rosaria (sq-05..sq-08, sq-13) + 7 Sanbreque (sq-11, sq-12, sq-14..sq-18) = 18/18 complete.',
+          'Verify 6 Old Hideaway (sq-01..sq-04, sq-09, sq-10) + 5 Rosaria (sq-05..sq-08, sq-13) + 7 Sanbreque (sq-11, sq-12, sq-14..sq-18) = 18/18 complete, AND confirm you looted the Badge of Mettle chest beside Kenneth in the Old Hideaway Ale Hall.',
           'Stock up on Potions, High Potions, and Strength Tonics at Charon’s Toll before marching on Oriflamme.',
         ],
         recoveryStatus: 'permanent',

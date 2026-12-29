@@ -5,12 +5,67 @@ import { isPlainRecord, parseRouteBookmark } from './storage';
 
 export const COMPANION_MIRROR_KEY = 'ff-guides:companion:ff16';
 
+export const PICKUPS_STORAGE_PREFIX = 'ff16Guide.pickups.v1';
+
 export interface CompanionLocalSettings {
   playstyle: PlaystyleMode;
   focusMode: boolean;
 }
 
 type Checked = Readonly<Record<string, true>>;
+
+const PICKUP_KEY_PATTERN = /^pickup:act[1-7]-[0-9]{2}:[0-9a-f]{1,8}$/;
+
+export function getPickupsStorageKey(uid: string | null): string {
+  return uid === null ? PICKUPS_STORAGE_PREFIX : `${PICKUPS_STORAGE_PREFIX}:uid:${uid}`;
+}
+
+export function sanitizeCheckedPickups(raw: unknown): Record<string, true> {
+  const out: Record<string, true> = {};
+  if (!isPlainRecord(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (count >= 300) break;
+    if (v === true && PICKUP_KEY_PATTERN.test(k)) {
+      out[k] = true;
+      count += 1;
+    }
+  }
+  return out;
+}
+
+export function readScopedPickups(uid: string | null): Record<string, true> {
+  if (typeof window === 'undefined') return {};
+  try {
+    return sanitizeCheckedPickups(
+      JSON.parse(window.localStorage.getItem(getPickupsStorageKey(uid)) ?? 'null'),
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function writeScopedPickups(uid: string | null, pickups: Record<string, true>): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    window.localStorage.setItem(
+      getPickupsStorageKey(uid),
+      JSON.stringify(sanitizeCheckedPickups(pickups)),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearScopedPickups(uid: string | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(getPickupsStorageKey(uid));
+  } catch {
+    // Ignore storage removal errors
+  }
+}
 
 export function sanitizeCompanionSettings(raw: unknown): CompanionLocalSettings {
   const value = isPlainRecord(raw) ? raw : null;

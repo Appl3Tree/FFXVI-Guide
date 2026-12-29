@@ -1,9 +1,17 @@
 import { ALL_PRE_TIMESKIP_QUEST_IDS, isIdInPlaystyle } from '../data/progressIds';
-import type { OrchestrionRollEntry, PlaystyleMode, RecoveryStatus, StoryActEntry } from '../types/guide';
+import type {
+  OrchestrionRollEntry,
+  PlaystyleMode,
+  RecoveryStatus,
+  StagePickupEntry,
+  StoryActEntry,
+} from '../types/guide';
 
 interface DepartureCheckpoint {
   title: string;
   note: string;
+  safeLabel?: string;
+  untrackedWarning?: string;
   recovery: RecoveryStatus;
   includesCurrentStep?: boolean;
 }
@@ -16,7 +24,10 @@ const CHECKPOINTS: Readonly<Record<string, DepartureCheckpoint>> = {
   },
   'act2-07': {
     title: 'Before You Leave Act I — Drake’s Head (#26)',
-    note: 'The 18 early side quests expire at #26 The Crystals’ Curse. Stage coffers can be replayed, and rolls from closed merchants migrate to Charon’s Toll.',
+    note: 'The 18 early side quests and Old Hideaway itself expire permanently at #26 The Crystals’ Curse. Dungeon stage coffers can be replayed at the Arete Stone, and rolls from closed town merchants migrate to Charon’s Toll.',
+    safeLabel: 'Safe to Advance — All 18 Expiring Quests Recorded',
+    untrackedWarning:
+      'Untracked Coffer Check: Confirm you opened the wooden chest beside Kenneth in the Old Hideaway Ale Hall (spawned by Food for Thought) for Badge of Mettle — completing the quest unlocks the chest without looting it, and Old Hideaway vanishes after #26.',
     recovery: 'permanent',
   },
   'act3-09': {
@@ -73,11 +84,30 @@ interface OpenGateItem {
 export interface PreCutoffGateStatus {
   title: string;
   note: string;
+  safeLabel: string;
+  untrackedWarning?: string;
   recovery: RecoveryStatus;
   totalAudited: number;
   remainingItems: OpenGateItem[];
   safeToAdvance: boolean;
   cutoffPassed: boolean;
+}
+
+export function getStagePickupId(
+  stepId: string,
+  pickup: Pick<StagePickupEntry, 'item' | 'location'>,
+): string {
+  const text = `${pickup.item}|${pickup.location}`;
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `pickup:${stepId}:${(hash >>> 0).toString(16)}`;
+}
+
+export function isStagePickupId(id: string): boolean {
+  return id.startsWith('pickup:');
 }
 
 export function hasPreCutoffGate(stepId: string): boolean {
@@ -91,14 +121,20 @@ export function computePreCutoffGate(
   playstyle: PlaystyleMode,
   labelLookup: (id: string) => string,
   rolls: ReadonlyMap<string, OrchestrionRollEntry>,
+  checkedPickups: Readonly<Record<string, true>> = {},
 ): PreCutoffGateStatus | null {
   if (!hasPreCutoffGate(stepId)) return null;
   const checkpoint = CHECKPOINTS[stepId]!;
   const remainingItems: OpenGateItem[] = [];
   let totalAudited = 0;
-  const add = (id: string, category: OpenGateItem['category'], label?: string) => {
+  const add = (
+    id: string,
+    category: OpenGateItem['category'],
+    label?: string,
+    source: Readonly<Record<string, true>> = checked,
+  ) => {
     totalAudited += 1;
-    if (checked[id] !== true) remainingItems.push({ id, label: label ?? labelLookup(id), category });
+    if (source[id] !== true) remainingItems.push({ id, label: label ?? labelLookup(id), category });
   };
 
   const permanent = stepId === 'act2-07';
@@ -115,12 +151,32 @@ export function computePreCutoffGate(
         else if (Object.hasOwn(CRAFTING_DROPS, id)) add(id, 'Key Pickup', CRAFTING_DROPS[id]);
         else if (id === 'ach-16-55') add(id, 'Key Pickup', 'Collect all six Fallen Bits (Bit Fit)');
       }
+      if (playstyle === '100%' && step.stagePickups?.length) {
+        for (let i = 0; i < step.stagePickups.length; i += 1) {
+          const pickup = step.stagePickups[i]!;
+          if (pickup.category === 'Orchestrion Roll') continue;
+          const cat: OpenGateItem['category'] =
+            pickup.category === 'Boss Drop' ||
+            pickup.category === 'Fallen Bit' ||
+            pickup.category === 'Reflection'
+              ? 'Key Pickup'
+              : 'Coffer';
+          add(
+            getStagePickupId(step.id, pickup),
+            cat,
+            `${pickup.item} — ${pickup.location}`,
+            checkedPickups,
+          );
+        }
+      }
       if (step.id === stepId) break;
     }
   }
   return {
     title: checkpoint.title,
     note: checkpoint.note,
+    safeLabel: checkpoint.safeLabel ?? 'Safe to Advance — 0 open tracked items',
+    untrackedWarning: checkpoint.untrackedWarning,
     recovery: checkpoint.recovery,
     totalAudited,
     remainingItems,

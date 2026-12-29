@@ -30,7 +30,7 @@ export function PreCutoffGate({ gate, onToggleItem, idLookup }: PreCutoffGatePro
       <div className="flex flex-wrap items-center gap-2">
         <p role="status" className={`xvi-num text-xs font-bold ${ink}`}>
           {safeToAdvance
-            ? 'Safe to Advance — 0 open items'
+            ? gate.safeLabel
             : cutoffPassed
               ? `Cutoff passed — ${count} quest${count === 1 ? '' : 's'} not recorded`
               : `${count} open · ${totalAudited - count}/${totalAudited} done`}
@@ -40,6 +40,14 @@ export function PreCutoffGate({ gate, onToggleItem, idLookup }: PreCutoffGatePro
       <p className="text-xs leading-relaxed text-[var(--text-primary)]">
         <SpoilerText text={gate.note} idLookup={idLookup} />
       </p>
+      {gate.untrackedWarning && !cutoffPassed && (
+        <div className="callout-gold flex items-start gap-2 p-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+          <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
+          <p>
+            <SpoilerText text={gate.untrackedWarning} idLookup={idLookup} />
+          </p>
+        </div>
+      )}
       {cutoffPassed && count > 0 && (
         <p className="text-xs text-[var(--text-primary)]">Only check these off if you actually completed them before leaving. They cannot be recovered by replaying Drake’s Head.</p>
       )}

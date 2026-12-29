@@ -34,7 +34,7 @@ import {
   sanitizeCompanionSettings,
   writeCompanionMirror,
 } from '../src/lib/companionMirror';
-import { computePreCutoffGate, hasPreCutoffGate } from '../src/lib/cutoffGates';
+import { computePreCutoffGate, getStagePickupId, hasPreCutoffGate } from '../src/lib/cutoffGates';
 import {
   createDefaultState,
   hashPersistedState,
@@ -176,7 +176,7 @@ describe('Phase 5 Playstyle Modes, Pre-Cutoff Safe-to-Advance Gates & Companion 
     expect(passedGate!.cutoffPassed).toBe(true);
     expect(passedGate!.safeToAdvance).toBe(false);
 
-    // Checking all 18 flips the gate to green Safe to Advance!
+    // Checking all 18 flips the gate to green Safe to Advance, scoped to quests while preserving the Badge of Mettle coffer warning!
     const allEighteenChecked = toChecked(ALL_PRE_TIMESKIP_QUEST_IDS);
     const clearGate = computePreCutoffGate(
       act2,
@@ -188,6 +188,8 @@ describe('Phase 5 Playstyle Modes, Pre-Cutoff Safe-to-Advance Gates & Companion 
     );
     expect(clearGate!.safeToAdvance).toBe(true);
     expect(clearGate!.remainingItems).toEqual([]);
+    expect(clearGate!.safeLabel).toContain('18 Expiring Quests');
+    expect(clearGate!.untrackedWarning).toContain('Badge of Mettle');
   });
 
   it('scopes Act III & Sagespire gates strictly to open quests, coffers, and key pickups (no future post-boss unlocks)', () => {
@@ -239,6 +241,75 @@ describe('Phase 5 Playstyle Modes, Pre-Cutoff Safe-to-Advance Gates & Companion 
     expect(echoesIds).toContain('roll-68');
     expect(echoesIds).toContain('ach-16-55');
     expect(echoesIds).not.toContain('roll-69');
+  });
+
+  it('keeps Act II departure gate OPEN in True 100% when a single Drake’s Breath wooden chest is skipped', () => {
+    const act3 = STORY_WALKTHROUGH.find((a) => a.act === 3)!;
+    const fullInitial = computePreCutoffGate(
+      act3,
+      'act3-09',
+      {},
+      '100%',
+      (id) => getProgressLabel(id, true),
+      ROLL_MAP,
+      {},
+    );
+    expect(fullInitial).not.toBeNull();
+    expect(fullInitial!.safeToAdvance).toBe(false);
+
+    const drakesBreathStep = act3.steps.find((s) => s.id === 'act3-03')!;
+    const drakesBreathWooden = drakesBreathStep.stagePickups!.find(
+      (p) => p.category === 'Stage Coffer' && p.location.includes('Drake’s Breath') && p.location.includes('Wooden Chest'),
+    );
+    expect(drakesBreathWooden).toBeDefined();
+    const skippedChestId = getStagePickupId('act3-03', drakesBreathWooden!);
+
+    const allTrackedCheckIds = fullInitial!.remainingItems
+      .map((i) => i.id)
+      .filter((id) => !id.startsWith('pickup:'));
+    const allPickupIds = fullInitial!.remainingItems
+      .map((i) => i.id)
+      .filter((id) => id.startsWith('pickup:'));
+    expect(allPickupIds).toContain(skippedChestId);
+
+    // Check every Act II tracked checkId AND every stage pickup EXCEPT the one Drake's Breath wooden chest
+    const pickupsMinusOne = toChecked(allPickupIds.filter((id) => id !== skippedChestId));
+    const oneChestSkipped = computePreCutoffGate(
+      act3,
+      'act3-09',
+      toChecked(allTrackedCheckIds),
+      '100%',
+      (id) => getProgressLabel(id, true),
+      ROLL_MAP,
+      pickupsMinusOne,
+    );
+    expect(oneChestSkipped!.safeToAdvance).toBe(false);
+    expect(oneChestSkipped!.remainingItems.map((i) => i.id)).toEqual([skippedChestId]);
+
+    // Checking that final wooden chest clears the True 100% departure gate
+    const allCleared = computePreCutoffGate(
+      act3,
+      'act3-09',
+      toChecked(allTrackedCheckIds),
+      '100%',
+      (id) => getProgressLabel(id, true),
+      ROLL_MAP,
+      { ...pickupsMinusOne, [skippedChestId]: true },
+    );
+    expect(allCleared!.safeToAdvance).toBe(true);
+    expect(allCleared!.remainingItems).toEqual([]);
+
+    // Platinum mode does NOT block on minor wooden chests
+    const platGate = computePreCutoffGate(
+      act3,
+      'act3-09',
+      toChecked(allTrackedCheckIds),
+      'platinum',
+      (id) => getProgressLabel(id, true),
+      ROLL_MAP,
+      {},
+    );
+    expect(platGate!.safeToAdvance).toBe(true);
   });
 
   it('prevents Focus / Companion step routing from bypassing act2-07 while expiring pre-timeskip quests remain open', () => {

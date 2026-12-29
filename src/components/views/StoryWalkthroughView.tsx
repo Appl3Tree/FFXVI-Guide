@@ -23,7 +23,7 @@ import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { useWakeLock } from '../../hooks/useWakeLock';
 import { getCompanionStepId, getNextMissableCutoffInfo, isCompanionStepPending } from '../../lib/companionMirror';
-import { computePreCutoffGate } from '../../lib/cutoffGates';
+import { computePreCutoffGate, getStagePickupId, isStagePickupId } from '../../lib/cutoffGates';
 import { scrollAndFocusElement } from '../../lib/spoiler';
 import { ALL_SCOPES, type ValidNoteKey } from '../../lib/storage';
 import type {
@@ -204,6 +204,9 @@ export function StoryWalkthroughView({
     state,
     playstyle,
     focusMode,
+    checkedPickups,
+    isPickupChecked,
+    togglePickupChecked,
     focusStepId,
     setFocusStepId,
     isChecked,
@@ -1064,6 +1067,7 @@ export function StoryWalkthroughView({
                 playstyle,
                 (id) => cleanDisplayText(getProgressLabel(id, spoilerSafe), spoilerSafe, idLookup),
                 rollMap,
+                checkedPickups,
               );
 
               const safeStepTitle = cleanDisplayText(
@@ -1203,7 +1207,9 @@ export function StoryWalkthroughView({
                     {cutoffGate && (
                       <PreCutoffGate
                         gate={cutoffGate}
-                        onToggleItem={toggleChecked}
+                        onToggleItem={(id) =>
+                          isStagePickupId(id) ? togglePickupChecked(id) : toggleChecked(id)
+                        }
                         idLookup={idLookup}
                       />
                     )}
@@ -1369,7 +1375,10 @@ export function StoryWalkthroughView({
                             />
                             <span>
                               Stage Coffers, Field Pickups &amp; Key Drops (
-                              {step.stagePickups?.length ?? 0})
+                              {step.stagePickups
+                                ? `${step.stagePickups.reduce((acc, p) => acc + (isPickupChecked(getStagePickupId(step.id, p)) ? 1 : 0), 0)}/${step.stagePickups.length}`
+                                : 0}
+                              )
                             </span>
                           </span>
                           <ChevronDown
@@ -1398,7 +1407,9 @@ export function StoryWalkthroughView({
                           )}
                           {step.stagePickups && step.stagePickups.length > 0 && (
                             <ul className="divide-y divide-[var(--border-subtle)] px-3.5 py-1.5">
-                              {step.stagePickups.map((pickup, pIdx) => {
+                              {step.stagePickups.map((pickup) => {
+                                const pickupId = getStagePickupId(step.id, pickup);
+                                const pickupDone = isPickupChecked(pickupId);
                                 const catBadgeClass =
                                   pickup.category === 'Boss Drop'
                                     ? 'xvi-badge-ember'
@@ -1411,25 +1422,40 @@ export function StoryWalkthroughView({
                                         : 'xvi-badge-gold';
                                 return (
                                   <li
-                                    key={`${step.id}-pickup-${pIdx}`}
-                                    className="space-y-0.5 py-2"
+                                    key={pickupId}
+                                    className="flex items-start gap-1.5 py-2"
                                   >
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                      {pickup.category && (
+                                    <XviCheckbox
+                                      checked={pickupDone}
+                                      onChange={() => togglePickupChecked(pickupId)}
+                                      ariaLabel={`Mark pickup looted: ${pickup.item}`}
+                                    />
+                                    <div className="min-w-0 flex-1 space-y-0.5 pt-1">
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        {pickup.category && (
+                                          <span
+                                            className={`${catBadgeClass} rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider`}
+                                          >
+                                            {pickup.category}
+                                          </span>
+                                        )}
                                         <span
-                                          className={`${catBadgeClass} rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider`}
+                                          className={`font-semibold ${
+                                            pickupDone
+                                              ? 'text-[var(--text-muted)] line-through'
+                                              : 'text-[var(--text-primary)]'
+                                          }`}
                                         >
-                                          {pickup.category}
+                                          <SpoilerText text={pickup.item} idLookup={idLookup} />
                                         </span>
-                                      )}
-                                      <span className="font-semibold text-[var(--text-primary)]">
-                                        <SpoilerText text={pickup.item} idLookup={idLookup} />
-                                      </span>
-                                      {pickup.recoveryStatus && <RecoveryBadge status={pickup.recoveryStatus} compact />}
+                                        {pickup.recoveryStatus && (
+                                          <RecoveryBadge status={pickup.recoveryStatus} compact />
+                                        )}
+                                      </div>
+                                      <p className="text-[var(--text-secondary)]">
+                                        <SpoilerText text={pickup.location} idLookup={idLookup} />
+                                      </p>
                                     </div>
-                                    <p className="text-[var(--text-secondary)]">
-                                      <SpoilerText text={pickup.location} idLookup={idLookup} />
-                                    </p>
                                   </li>
                                 );
                               })}

@@ -16,9 +16,14 @@ import type {
 import { firebaseEnabled, GUIDE_SLUG } from '../lib/firebaseConfig';
 import {
   COMPANION_MIRROR_KEY,
+  clearScopedPickups,
+  getPickupsStorageKey,
   readCompanionSettings,
+  readScopedPickups,
+  sanitizeCheckedPickups,
   sanitizeCompanionSettings,
   writeCompanionMirror,
+  writeScopedPickups,
 } from '../lib/companionMirror';
 import {
   AUTH_HINT_KEY,
@@ -74,6 +79,9 @@ export interface GuideProgressContextValue {
   state: GuidePersistedState;
   playstyle: PlaystyleMode;
   focusMode: boolean;
+  checkedPickups: Readonly<Record<string, true>>;
+  isPickupChecked: (id: string) => boolean;
+  togglePickupChecked: (id: string) => void;
   focusStepId: string | null;
   setFocusStepId: (id: string | null) => void;
   user: User | null;
@@ -281,6 +289,11 @@ async function loadFirebaseServices(): Promise<FirebaseServices | null> {
 export function GuideProgressProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<GuidePersistedState>(() => readScopedLocalState(null));
   const [companion, setCompanion] = useState(readCompanionSettings);
+  const [checkedPickups, setCheckedPickups] = useState<Record<string, true>>(() =>
+    readScopedPickups(null),
+  );
+  const latestPickupsRef = useRef<Record<string, true>>(checkedPickups);
+  latestPickupsRef.current = checkedPickups;
   const [focusStepId, setFocusStepId] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local-only');
@@ -399,6 +412,11 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
         setAuthHint(Boolean(nextUser));
         setUser(nextUser);
         await engine.handleAuthChange(nextUser?.uid ?? null);
+        if (!disposedRef.current) {
+          const nextPickups = readScopedPickups(engine.getPersistUid());
+          latestPickupsRef.current = nextPickups;
+          setCheckedPickups(nextPickups);
+        }
       });
     }
     return svc;
@@ -466,6 +484,16 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
         return;
       }
       const persistUid = engineRef.current?.getPersistUid() ?? null;
+      if (e.key === getPickupsStorageKey(persistUid)) {
+        try {
+          setCheckedPickups(
+            e.newValue ? sanitizeCheckedPickups(JSON.parse(e.newValue)) : {},
+          );
+        } catch {
+          // Ignore corrupted cross-tab pickups value
+        }
+        return;
+      }
       if (e.key !== getLocalStorageKey(persistUid) || !e.newValue) return;
       try {
         const external = parsePersistedState(JSON.parse(e.newValue));
@@ -690,6 +718,23 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const isPickupChecked = useCallback(
+    (id: string) => Object.prototype.hasOwnProperty.call(checkedPickups, id),
+    [checkedPickups],
+  );
+
+  const togglePickupChecked = useCallback((id: string) => {
+    const nextPickups = { ...latestPickupsRef.current };
+    if (Object.prototype.hasOwnProperty.call(nextPickups, id)) {
+      delete nextPickups[id];
+    } else {
+      nextPickups[id] = true;
+    }
+    latestPickupsRef.current = nextPickups;
+    writeScopedPickups(engineRef.current?.getPersistUid() ?? null, nextPickups);
+    setCheckedPickups(nextPickups);
+  }, []);
+
   const toggleReviewedCutoff = useCallback(
     (cutoffId: string) => {
       if (!isValidCutoffId(cutoffId)) return;
@@ -785,6 +830,9 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       if (!engineRef.current!.canImportBackup(effectiveGen)) {
         throw new Error('Your sign-in changed while this window was open. No progress was cleared.');
       }
+      clearScopedPickups(engineRef.current?.getPersistUid() ?? null);
+      latestPickupsRef.current = {};
+      setCheckedPickups({});
       applyUserMutation((prev) => ({
         schemaVersion: SCHEMA_VERSION,
         guideSlug: GUIDE_SLUG,
@@ -955,6 +1003,9 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       state,
       playstyle: companion.playstyle,
       focusMode: companion.focusMode,
+      checkedPickups,
+      isPickupChecked,
+      togglePickupChecked,
       focusStepId,
       setFocusStepId,
       user,
@@ -995,6 +1046,9 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
       state,
       companion.playstyle,
       companion.focusMode,
+      checkedPickups,
+      isPickupChecked,
+      togglePickupChecked,
       focusStepId,
       user,
       syncStatus,
