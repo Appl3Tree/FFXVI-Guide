@@ -9,7 +9,6 @@ import {
 } from 'react';
 import {
   Archive,
-  BookMarked,
   Cloud,
   CloudAlert,
   Eye,
@@ -21,7 +20,19 @@ import {
   X,
 } from 'lucide-react';
 import { IlluminatedProgressRule } from './components/svg/IlluminatedProgressRule';
-import { ValistheaEikonCrest } from './components/svg/ValistheaEikonCrest';
+import { GameEmblem } from './components/ui/GameEmblem';
+import {
+  ActiveTimeLoreTomeIcon,
+  BestiaryEikonCrestIcon,
+  BlackthorneAnvilSwordIcon,
+  ChronolithObeliskIcon,
+  HuntBoardSkullSealIcon,
+  RosarianQuestShieldIcon,
+  ValistheaCompassIcon,
+  ValistheaKnotGlyph,
+  WallOfMemoriesCrestIcon,
+  type GameIconProps,
+} from './components/ui/GameIcons';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
 import type { NavigationRequest } from './components/ui/tabListNav';
@@ -54,15 +65,40 @@ const SyncConflictModal = lazy(() => import('./components/ui/SyncConflictModal')
 
 type UserOverlay = null | 'search' | 'auth' | 'backup' | 'drawer';
 
-const NAV_TABS: readonly { id: ActiveView; label: string; sectionName: string }[] = [
-  { id: 'hub', label: 'Codex', sectionName: 'Thousand Tomes Codex' },
-  { id: 'story', label: 'Walkthrough', sectionName: 'Story Walkthrough' },
-  { id: 'quests', label: 'Quests', sectionName: 'Side Quests' },
-  { id: 'hunts', label: 'Hunts', sectionName: 'Hunt Board' },
-  { id: 'trials', label: 'Trials & Kairos', sectionName: 'Chronolith Trials & Kairos Gate' },
-  { id: 'collectibles', label: 'Wall & Rolls', sectionName: 'Wall of Memories & Rolls' },
-  { id: 'bestiary', label: 'Bestiary & Eikons', sectionName: 'Combat Bestiary & Eikon Codex' },
-  { id: 'forge-trophies', label: 'Forge & Trophies', sectionName: 'Forge, Gear & Trophies' },
+const NAV_TABS: readonly {
+  id: ActiveView;
+  label: string;
+  sectionName: string;
+  Icon: React.ComponentType<GameIconProps>;
+}[] = [
+  { id: 'hub', label: 'Codex', sectionName: 'Thousand Tomes Codex', Icon: ActiveTimeLoreTomeIcon },
+  { id: 'story', label: 'Walkthrough', sectionName: 'Story Walkthrough', Icon: ValistheaCompassIcon },
+  { id: 'quests', label: 'Quests', sectionName: 'Side Quests', Icon: RosarianQuestShieldIcon },
+  { id: 'hunts', label: 'Hunts', sectionName: 'Hunt Board', Icon: HuntBoardSkullSealIcon },
+  {
+    id: 'trials',
+    label: 'Trials & Kairos',
+    sectionName: 'Chronolith Trials & Kairos Gate',
+    Icon: ChronolithObeliskIcon,
+  },
+  {
+    id: 'collectibles',
+    label: 'Wall & Rolls',
+    sectionName: 'Wall of Memories & Rolls',
+    Icon: WallOfMemoriesCrestIcon,
+  },
+  {
+    id: 'bestiary',
+    label: 'Bestiary & Eikons',
+    sectionName: 'Combat Bestiary & Eikon Codex',
+    Icon: BestiaryEikonCrestIcon,
+  },
+  {
+    id: 'forge-trophies',
+    label: 'Forge & Trophies',
+    sectionName: 'Forge, Gear & Trophies',
+    Icon: BlackthorneAnvilSwordIcon,
+  },
 ];
 
 function getCompactSyncLabel(status: string, signedIn: boolean): string {
@@ -408,7 +444,7 @@ export default function App() {
               aria-label="Return to Thousand Tomes Codex Hub"
               className="xvi-touch-target inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] hover:bg-[var(--bg-elevated)]"
             >
-              <ValistheaEikonCrest size={34} />
+              <GameEmblem variant="crest" size={38} />
             </button>
             <h1
               id="xvi-masthead-title"
@@ -416,7 +452,7 @@ export default function App() {
             >
               <span className="md:hidden">FFXVI</span>
               <span className="hidden md:inline">Final Fantasy XVI</span>
-              <span className="hidden text-[var(--accent-gold-strong)] lg:inline">
+              <span className="hidden text-[var(--accent-gold-strong)] xl:inline">
                 {' '}
                 ❖ Thousand Tomes
               </span>
@@ -433,9 +469,29 @@ export default function App() {
             >
               <Search className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded-[1px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] md:inline">
+              <kbd className="hidden rounded-[1px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] lg:inline">
                 Ctrl+K
               </kbd>
+            </button>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={spoilerSafe}
+              aria-label="Spoiler-Safe mode"
+              onClick={() => setSpoilerSafe(!spoilerSafe)}
+              className={`xvi-touch-target hidden h-11 items-center gap-1.5 rounded-[2px] border px-2.5 text-xs font-semibold transition-colors lg:inline-flex ${
+                spoilerSafe
+                  ? 'xvi-badge-emerald'
+                  : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
+              }`}
+            >
+              {spoilerSafe ? (
+                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>Spoiler-Safe: {spoilerSafe ? 'On' : 'Off'}</span>
             </button>
 
             <button
@@ -457,6 +513,19 @@ export default function App() {
                 />
               )}
               <span className="hidden sm:inline">{syncLabel}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openOverlay('backup')}
+              aria-label="Backup and Restore progress"
+              className="xvi-btn-ghost xvi-touch-target hidden h-11 items-center gap-1.5 px-2.5 text-xs font-semibold lg:inline-flex"
+            >
+              <Archive
+                className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]"
+                aria-hidden="true"
+              />
+              <span className="hidden xl:inline">Backup</span>
             </button>
 
             <button
@@ -492,64 +561,44 @@ export default function App() {
         </div>
 
         {/* =================================================================
-            RULED CHAPTER TABS (lg+) — Single horizontal bound divider strip
-            with inline Spoiler-Safe switch & Backup at right margin.
+            OPEN HERALDIC HORIZONTAL TOP MENU BAR (lg+)
+            Full-width authentic FFXVI borderless top navigation with tapered
+            gold/crimson sword-point underline + glowing amber-gold medallion.
            ================================================================= */}
-        <div className="xvi-chapter-rail hidden lg:block">
-          <div className="mx-auto flex max-w-7xl items-stretch justify-between gap-3 px-5">
-            <nav aria-label="Guide sections" className="flex min-w-0 items-stretch overflow-x-auto">
+        <div className="xvi-open-nav-bar hidden lg:block">
+          <div className="mx-auto max-w-7xl px-4 xl:px-5">
+            <nav
+              aria-label="Guide sections"
+              className="flex min-w-0 items-stretch justify-between gap-0.5 xl:gap-1"
+            >
               {NAV_TABS.map((tab) => {
                 const selected = activeView === tab.id;
+                const TabIcon = tab.Icon;
                 return (
                   <button
                     key={tab.id}
                     type="button"
                     aria-current={selected ? 'page' : undefined}
                     onClick={() => handleSelectView(tab.id)}
-                    className={`xvi-chapter-tab xvi-touch-target shrink-0 border-r border-[var(--border-subtle)] px-3 py-2.5 font-crest text-[11px] font-bold uppercase tracking-[0.07em] first:border-l ${
-                      selected ? 'xvi-chapter-tab-active' : ''
+                    className={`xvi-open-nav-tab xvi-touch-target inline-flex shrink-0 items-center justify-center gap-1.5 px-2 py-2.5 font-crest text-[10.5px] font-bold uppercase tracking-[0.06em] xl:px-3 xl:text-[11px] xl:tracking-[0.07em] ${
+                      selected ? 'xvi-open-nav-tab-active' : ''
                     }`}
                   >
-                    {tab.label}
+                    {selected && (
+                      <span aria-hidden="true" className="xvi-nav-medallion-pip shrink-0" />
+                    )}
+                    <TabIcon
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        selected
+                          ? 'text-[var(--accent-gold-strong)]'
+                          : 'text-[var(--text-muted)]'
+                      }`}
+                    />
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}
             </nav>
-
-            <div className="flex shrink-0 items-center gap-2 py-1">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={spoilerSafe}
-                aria-label="Spoiler-Safe mode"
-                onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`xvi-touch-target inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                  spoilerSafe
-                    ? 'xvi-badge-emerald'
-                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {spoilerSafe ? (
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>Spoiler-Safe: {spoilerSafe ? 'On' : 'Off'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openOverlay('backup')}
-                aria-label="Backup and Restore progress"
-                className="xvi-btn-ghost xvi-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold"
-              >
-                <Archive
-                  className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]"
-                  aria-hidden="true"
-                />
-                <span>Backup</span>
-              </button>
-            </div>
           </div>
         </div>
 
@@ -674,8 +723,9 @@ export default function App() {
 
       <footer className="mt-auto border-t border-[var(--border-gilded)] bg-[var(--bg-header)] py-4 text-xs text-[var(--text-muted)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-5">
-          <p className="xvi-rubric-kicker font-crest text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
-            Harpocrates’ Thousand Tomes · Final Fantasy XVI Complete Edition
+          <p className="inline-flex items-center gap-2 font-crest text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+            <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
+            <span>Harpocrates’ Thousand Tomes · Final Fantasy XVI Complete Edition</span>
           </p>
           <p>
             Progress saves automatically on this device · Zero elemental weaknesses · Timely Rings
@@ -706,10 +756,7 @@ export default function App() {
           >
             <div className="flex items-center justify-between border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] px-4 py-3">
               <div className="flex items-center gap-2">
-                <BookMarked
-                  className="h-4 w-4 text-[var(--accent-gold-strong)]"
-                  aria-hidden="true"
-                />
+                <GameEmblem variant="compact" size={28} />
                 <span className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   Thousand Tomes
                 </span>
@@ -730,18 +777,24 @@ export default function App() {
             >
               {NAV_TABS.map((tab) => {
                 const selected = activeView === tab.id;
+                const TabIcon = tab.Icon;
                 return (
                   <button
                     key={tab.id}
                     type="button"
                     aria-current={selected ? 'page' : undefined}
                     onClick={() => handleSelectView(tab.id)}
-                    className={`xvi-touch-target flex w-full items-center justify-between rounded-[2px] border px-3.5 py-2.5 text-left font-crest text-xs font-bold uppercase tracking-wider ${
+                    className={`xvi-touch-target flex w-full items-center gap-2.5 rounded-[2px] border px-3.5 py-2.5 text-left font-crest text-xs font-bold uppercase tracking-wider ${
                       selected
-                        ? 'xvi-btn-active'
+                        ? 'xvi-menu-beam-active'
                         : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                     }`}
                   >
+                    <TabIcon
+                      className={`h-4 w-4 shrink-0 ${
+                        selected ? 'text-[var(--seal-ink)]' : 'text-[var(--accent-gold-strong)]'
+                      }`}
+                    />
                     <span>{tab.label}</span>
                   </button>
                 );

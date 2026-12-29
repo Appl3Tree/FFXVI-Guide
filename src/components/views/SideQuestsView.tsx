@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Eye, EyeOff, Search } from 'lucide-react';
+import { Eye, EyeOff, Search } from 'lucide-react';
 import { SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type { SideQuestEntry } from '../../types/guide';
 import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
+import {
+  RosarianQuestShieldIcon,
+  ValistheaKnotGlyph,
+  WaxSealAlertIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XviCheckbox } from '../ui/XviCheckbox';
 import { cleanDisplayText } from '../ui/prose';
@@ -144,8 +149,10 @@ export function SideQuestsView({
       <aside aria-label="Side quest filters" className="min-w-0 space-y-4">
         <div className="xvi-grimoire space-y-4 p-4 lg:sticky lg:top-[118px]">
           <div className="xvi-rubric-divider pb-2.5">
-            <h2 className="xvi-rubric-kicker font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)]">
-              Side Quests
+            <h2 className="inline-flex items-center gap-2 font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)]">
+              <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
+              <RosarianQuestShieldIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Side Quests</span>
             </h2>
             <p className="xvi-num mt-1 text-xs text-[var(--accent-gold-strong)]">
               {totalDone} / {SIDE_QUESTS.length} complete
@@ -252,10 +259,7 @@ export function SideQuestsView({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AlertTriangle
-                className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]"
-                aria-hidden="true"
-              />
+              <WaxSealAlertIcon className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
               <h3 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
                 Pre-Timeskip Cutoff — {expiringQuests.length} Permanently Expiring Quests
               </h3>

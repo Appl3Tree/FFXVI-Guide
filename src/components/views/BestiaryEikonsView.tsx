@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ChevronDown, Flame, Search, Shield, Sparkles } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import {
   AP_FARMING_GUIDE,
   COMBAT_ENEMIES,
@@ -9,6 +9,13 @@ import { BESTIARY_SPECIES, FULL_BESTIARY } from '../../data/fullBestiaryAndShops
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type { BestiarySpecies } from '../../types/guide';
+import {
+  BestiaryEikonCrestIcon,
+  EikonSigilMedallion,
+  PatronRenownSealIcon,
+  ValistheaKnotGlyph,
+  WaxSealAlertIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { cleanDisplayText } from '../ui/prose';
@@ -46,6 +53,17 @@ for (const f of FULL_BESTIARY) {
 
 const BASE_EIKON_COUNT = EIKON_CODEX.filter((e) => !e.isDlc).length;
 const DLC_EIKON_COUNT = EIKON_CODEX.length - BASE_EIKON_COUNT;
+
+const BOSS_EIKON_BY_ID: Readonly<Record<string, string>> = {
+  'enemy-01': 'Garuda',
+  'enemy-02': 'Ifrit',
+  'enemy-04': 'Titan',
+  'enemy-05': 'Bahamut',
+  'enemy-07': 'Odin',
+  'enemy-08': 'Ultima',
+  'enemy-09': 'Ultima',
+  'enemy-23': 'Leviathan',
+};
 
 export function BestiaryEikonsView({
   navigationRequest,
@@ -260,8 +278,10 @@ export function BestiaryEikonsView({
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
-              Combat Bestiary &amp; Eikon Codex
+            <h2 className="inline-flex flex-wrap items-center gap-2 font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
+              <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
+              <BestiaryEikonCrestIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Combat Bestiary &amp; Eikon Codex</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               Open-by-default boss tells, Will-Gauge stagger &amp; counter plans, Patch 1.31 Eikon
@@ -407,10 +427,7 @@ export function BestiaryEikonsView({
               aria-label="Combat Doctrine"
               className="callout-gold flex items-start gap-2.5 p-4 text-sm leading-relaxed text-[var(--text-primary)]"
             >
-              <Shield
-                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]"
-                aria-hidden="true"
-              />
+              <BestiaryEikonCrestIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
               <p>
                 <strong>No Elemental Weaknesses or Resistances:</strong> Fire never deals bonus
                 damage to ice foes, and lightning never resists lightning. Every fight revolves
@@ -433,35 +450,49 @@ export function BestiaryEikonsView({
               </div>
             ) : (
               <div className="space-y-3">
-                {filteredEnemies.map((enemy) => (
-                  <article
-                    key={enemy.id}
-                    id={enemy.id}
-                    tabIndex={-1}
-                    className={`xvi-grimoire space-y-3 p-4 sm:p-5 ${
-                      highlightedAnchorId === enemy.id ? 'xvi-target-highlight' : ''
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-2">
-                      <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
-                        {enemy.category}
-                      </span>
-                      {scopesNarrowed && matchesScope(enemy.tags, activeScopes) && (
-                        <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
-                          In Scope
+                {filteredEnemies.map((enemy) => {
+                  const bossEikon = BOSS_EIKON_BY_ID[enemy.id] ?? null;
+                  const maskBossEikon =
+                    spoilerSafe &&
+                    Boolean(enemy.spoilerSafeName) &&
+                    enemy.spoilerSafeName !== enemy.name;
+                  return (
+                    <article
+                      key={enemy.id}
+                      id={enemy.id}
+                      tabIndex={-1}
+                      className={`xvi-grimoire space-y-3 p-4 sm:p-5 ${
+                        highlightedAnchorId === enemy.id ? 'xvi-target-highlight' : ''
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-2">
+                        {bossEikon && (
+                          <EikonSigilMedallion
+                            eikon={bossEikon}
+                            spoilerMasked={maskBossEikon}
+                            size={30}
+                          />
+                        )}
+                        <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                          {enemy.category}
                         </span>
-                      )}
-                      <h3 className="font-grimoire text-xl font-bold leading-snug text-[var(--text-primary)]">
-                        <SpoilerRevealTitle
-                          safeText={enemy.spoilerSafeName ?? enemy.name}
-                          realText={enemy.name}
-                          itemLabel={enemy.category}
-                        />
-                      </h3>
-                    </div>
-                    <EnemyEntryBody enemy={enemy} />
-                  </article>
-                ))}
+                        {scopesNarrowed && matchesScope(enemy.tags, activeScopes) && (
+                          <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            In Scope
+                          </span>
+                        )}
+                        <h3 className="font-grimoire text-xl font-bold leading-snug text-[var(--text-primary)]">
+                          <SpoilerRevealTitle
+                            safeText={enemy.spoilerSafeName ?? enemy.name}
+                            realText={enemy.name}
+                            itemLabel={enemy.category}
+                          />
+                        </h3>
+                      </div>
+                      <EnemyEntryBody enemy={enemy} />
+                    </article>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -833,10 +864,11 @@ export function BestiaryEikonsView({
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Flame
-                      className="h-4 w-4 text-[var(--accent-ember-strong)]"
-                      aria-hidden="true"
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <EikonSigilMedallion
+                      eikon={eikon.name}
+                      spoilerMasked={spoilerSafe && Boolean(eikon.spoilerSafeName)}
+                      size={40}
                     />
                     <h3 className="font-grimoire text-xl font-bold text-[var(--text-primary)]">
                       <SpoilerRevealTitle
@@ -901,10 +933,7 @@ export function BestiaryEikonsView({
             }`}
           >
             <div className="flex items-center gap-2">
-              <Sparkles
-                className="h-5 w-5 text-[var(--accent-gold-strong)]"
-                aria-hidden="true"
-              />
+              <PatronRenownSealIcon className="h-5 w-5 text-[var(--accent-gold-strong)]" />
               <h3 className="font-grimoire text-2xl font-bold text-[var(--text-primary)]">
                 Fastest AP Farming Route — {AP_FARMING_GUIDE.bestSpot.name}
               </h3>
@@ -926,10 +955,7 @@ export function BestiaryEikonsView({
               <SpoilerText text={AP_FARMING_GUIDE.kanverAlternative} />
             </p>
             <div className="callout-ember flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-              <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-                aria-hidden="true"
-              />
+              <WaxSealAlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
               <p>
                 <SpoilerText text={AP_FARMING_GUIDE.masterclassPatch131Workaround} />
               </p>

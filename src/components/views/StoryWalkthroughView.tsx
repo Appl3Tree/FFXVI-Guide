@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   Bookmark,
   ChevronDown,
   ChevronLeft,
@@ -8,10 +7,7 @@ import {
   Eye,
   EyeOff,
   ListChecks,
-  Music,
   Package,
-  ShieldAlert,
-  Swords,
 } from 'lucide-react';
 import { STORY_WALKTHROUGH } from '../../data/storyWalkthrough';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -29,6 +25,19 @@ import type {
   StoryStep,
 } from '../../types/guide';
 import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
+import {
+  BestiaryEikonCrestIcon,
+  ChronolithObeliskIcon,
+  EikonSigilMedallion,
+  HuntBoardSkullSealIcon,
+  KairosGateSigilIcon,
+  OrchestrionRollIcon,
+  RosarianQuestShieldIcon,
+  ValistheaCompassIcon,
+  ValistheaKnotGlyph,
+  WallOfMemoriesCrestIcon,
+  WaxSealAlertIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -117,10 +126,7 @@ function StoryEnemyDisclosure({
     <details open={defaultOpen} className="xvi-disclosure">
       <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
         <span className="inline-flex flex-wrap items-center gap-2">
-          <Swords
-            className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-            aria-hidden="true"
-          />
+          <BestiaryEikonCrestIcon className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
           <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
             {enemy.category}
           </span>
@@ -426,8 +432,9 @@ export function StoryWalkthroughView({
         >
           <div className="xvi-grimoire sticky top-[118px] flex max-h-[calc(100vh-136px)] flex-col overflow-hidden">
             <div className="xvi-rubric-divider bg-[var(--bg-elevated)] px-3.5 py-2.5">
-              <p className="xvi-rubric-kicker font-crest text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
-                Chronicle Index
+              <p className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
+                <ValistheaCompassIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>Chronicle Index</span>
               </p>
             </div>
 
@@ -556,13 +563,16 @@ export function StoryWalkthroughView({
               </span>
             </div>
 
-            <h2 className="xvi-rubric-divider pb-2.5 font-crest text-xl font-bold leading-snug tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
-              <SpoilerRevealTitle
-                safeText={currentAct.safeTitle}
-                realText={currentAct.realTitle}
-                itemLabel={currentAct.actCode}
-                idLookup={idLookup}
-              />
+            <h2 className="xvi-rubric-divider flex flex-wrap items-center gap-2 pb-2.5 font-crest text-xl font-bold leading-snug tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
+              <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
+              <span>
+                <SpoilerRevealTitle
+                  safeText={currentAct.safeTitle}
+                  realText={currentAct.realTitle}
+                  itemLabel={currentAct.actCode}
+                  idLookup={idLookup}
+                />
+              </span>
             </h2>
 
             <p className="text-xs font-medium italic text-[var(--text-muted)]">
@@ -584,10 +594,7 @@ export function StoryWalkthroughView({
                 role="note"
                 className="callout-ember flex items-start gap-2.5 p-3.5 text-sm leading-relaxed text-[var(--text-primary)]"
               >
-                <AlertTriangle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-                  aria-hidden="true"
-                />
+                <WaxSealAlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
                 <p className="font-medium">
                   <SpoilerText text={currentAct.cutoffWarning} idLookup={idLookup} />
                 </p>
@@ -896,10 +903,7 @@ export function StoryWalkthroughView({
                       role="status"
                       className="callout-ember mt-3 flex items-start gap-2 p-3 text-xs font-medium text-[var(--text-primary)]"
                     >
-                      <AlertTriangle
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-                        aria-hidden="true"
-                      />
+                      <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
                       <p>
                         Step checked, but{' '}
                         <strong>
@@ -964,10 +968,7 @@ export function StoryWalkthroughView({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <ShieldAlert
-                              className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]"
-                              aria-hidden="true"
-                            />
+                            <WaxSealAlertIcon className="h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
                             <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
                               Departure Audit — All {preTimeskipQuests.length} Expiring Pre-Timeskip
                               Quests
@@ -1153,10 +1154,7 @@ export function StoryWalkthroughView({
                       <details className="xvi-disclosure">
                         <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
                           <span className="inline-flex items-center gap-2">
-                            <Swords
-                              className="h-4 w-4 shrink-0 text-[var(--accent-aether-strong)]"
-                              aria-hidden="true"
-                            />
+                            <KairosGateSigilIcon className="h-4 w-4 shrink-0 text-[var(--accent-aether-strong)]" />
                             <span className="font-crest uppercase tracking-wider text-[var(--accent-aether-strong)]">
                               Kairos Gate Circles 1–21 Target Times, Boss Walls &amp; Rewards Ledger
                             </span>
@@ -1225,8 +1223,9 @@ export function StoryWalkthroughView({
                     {/* 2. Inline Side Quests (deduplicated) */}
                     {visibleQuests.length > 0 && (
                       <div className="space-y-1.5">
-                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                          Side Quests in This Step ({visibleQuests.length})
+                        <p className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          <RosarianQuestShieldIcon className="h-3.5 w-3.5 shrink-0" />
+                          <span>Side Quests in This Step ({visibleQuests.length})</span>
                         </p>
                         <ul className="space-y-1.5">
                           {visibleQuests.map((quest) => {
@@ -1283,8 +1282,9 @@ export function StoryWalkthroughView({
                     {/* 3. Inline Notorious Marks (deduplicated) */}
                     {visibleHunts.length > 0 && (
                       <div className="space-y-1.5">
-                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                          Notorious Marks ({visibleHunts.length})
+                        <p className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          <HuntBoardSkullSealIcon className="h-3.5 w-3.5 shrink-0" />
+                          <span>Notorious Marks ({visibleHunts.length})</span>
                         </p>
                         <ul className="space-y-1.5">
                           {visibleHunts.map((mark) => {
@@ -1347,8 +1347,9 @@ export function StoryWalkthroughView({
                     {/* 4. Inline Chronolith Trials (deduplicated) */}
                     {visibleTrials.length > 0 && (
                       <div className="space-y-1.5">
-                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
-                          Chronolith Trials ({visibleTrials.length})
+                        <p className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                          <ChronolithObeliskIcon className="h-3.5 w-3.5 shrink-0" />
+                          <span>Chronolith Trials ({visibleTrials.length})</span>
                         </p>
                         <ul className="space-y-1.5">
                           {visibleTrials.map((trial) => {
@@ -1366,12 +1367,19 @@ export function StoryWalkthroughView({
                                   />
                                   <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
                                     <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
-                                      <span
-                                        className={
-                                          tDone ? 'text-[var(--text-muted)] line-through' : ''
-                                        }
-                                      >
-                                        {trial.chronolithName} — {trial.trialName}
+                                      <span className="inline-flex items-center gap-2">
+                                        <EikonSigilMedallion
+                                          eikon={trial.eikon}
+                                          spoilerMasked={spoilerSafe && Boolean(trial.isDlc)}
+                                          size={24}
+                                        />
+                                        <span
+                                          className={
+                                            tDone ? 'text-[var(--text-muted)] line-through' : ''
+                                          }
+                                        >
+                                          {trial.chronolithName} — {trial.trialName}
+                                        </span>
                                       </span>
                                       <ChevronDown
                                         className="xvi-chevron h-4 w-4 shrink-0 text-[var(--text-muted)]"
@@ -1393,8 +1401,9 @@ export function StoryWalkthroughView({
                     {/* 5. Inline Wall of Memories Curiosities (deduplicated) */}
                     {visibleCuriosities.length > 0 && (
                       <div className="space-y-1.5">
-                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                          Wall of Memories Curiosities ({visibleCuriosities.length})
+                        <p className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                          <WallOfMemoriesCrestIcon className="h-3.5 w-3.5 shrink-0" />
+                          <span>Wall of Memories Curiosities ({visibleCuriosities.length})</span>
                         </p>
                         <ul className="space-y-1.5">
                           {visibleCuriosities.map((cur) => {
@@ -1462,10 +1471,7 @@ export function StoryWalkthroughView({
                                   <details className="xvi-disclosure my-1 min-w-0 flex-1 border-0 bg-transparent">
                                     <summary className="flex items-center justify-between gap-2 px-1 py-2 text-xs font-semibold text-[var(--text-primary)]">
                                       <span className="flex flex-wrap items-center gap-1.5">
-                                        <Music
-                                          className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]"
-                                          aria-hidden="true"
-                                        />
+                                        <OrchestrionRollIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]" />
                                         <span
                                           className={
                                             rDone ? 'text-[var(--text-muted)] line-through' : ''

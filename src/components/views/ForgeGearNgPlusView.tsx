@@ -1,16 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  ChevronDown,
-  Eye,
-  EyeOff,
-  Hammer,
-  Search,
-  ShieldCheck,
-  Store,
-  Swords,
-  Trophy,
-} from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, Search, Store } from 'lucide-react';
 import {
   FFXVI_ACHIEVEMENTS,
   FFXVI_GEAR,
@@ -29,6 +18,13 @@ import type {
   InventoryCategory,
 } from '../../types/guide';
 import { WeaponForgeTreeSvg } from '../svg/WeaponForgeTreeSvg';
+import {
+  BestiaryEikonCrestIcon,
+  BlackthorneAnvilSwordIcon,
+  PatronRenownSealIcon,
+  ValistheaKnotGlyph,
+  WaxSealAlertIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -312,7 +308,7 @@ function DroppedByBestiaryRow({
   return (
     <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
       <span className="inline-flex items-center gap-1 font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
-        <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <BestiaryEikonCrestIcon className="h-3.5 w-3.5 shrink-0" />
         <span>Dropped By — View in Bestiary:</span>
       </span>
       {foes.map((foe) => (
@@ -639,8 +635,10 @@ export function ForgeGearNgPlusView({
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
-              Blackthorne’s Forge, Relics, NG+ &amp; Trophies
+            <h2 className="inline-flex flex-wrap items-center gap-2 font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
+              <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
+              <BlackthorneAnvilSwordIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Blackthorne’s Forge, Relics, NG+ &amp; Trophies</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               Ultimate weapon lineage, Fallen Bits &amp; Reflections, limited material budgets,
@@ -697,7 +695,7 @@ export function ForgeGearNgPlusView({
           <details className="xvi-disclosure">
             <summary className="flex items-center justify-between gap-2 px-4 py-3 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
               <span className="inline-flex items-center gap-2">
-                <Hammer className="h-4 w-4" aria-hidden="true" />
+                <BlackthorneAnvilSwordIcon className="h-4 w-4" />
                 <span>Ultimate Weapon Forge Tree Schematic (Gotterdammerung → Ultima → Original Sin)</span>
               </span>
               <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
@@ -708,10 +706,7 @@ export function ForgeGearNgPlusView({
           </details>
 
           <div className="callout-ember flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-            <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-              aria-hidden="true"
-            />
+            <WaxSealAlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
             <p>
               <strong>Fatal Weapon Sell Traps:</strong> NEVER sell <strong>Ragnarok</strong>,{' '}
               <strong>Fallen Enforcer</strong>, <strong>Tidestrike</strong>, or any{' '}
@@ -796,10 +791,7 @@ export function ForgeGearNgPlusView({
           className="space-y-4"
         >
           <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-            <ShieldCheck
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-              aria-hidden="true"
-            />
+            <PatronRenownSealIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
             <p>
               <strong>Timely Rings Are 100% Trophy-Safe:</strong> Equipping any Timely Ring NEVER
               disables any of the {FFXVI_ACHIEVEMENTS.length} Trophies / Achievements (including
@@ -1642,7 +1634,7 @@ export function ForgeGearNgPlusView({
                             <span
                               className={`inline-flex items-center gap-1 rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase ${gradeClass}`}
                             >
-                              <Trophy className="h-3 w-3" aria-hidden="true" />
+                              <PatronRenownSealIcon className="h-3 w-3" />
                               {ach.grade}
                             </span>
                             <h3

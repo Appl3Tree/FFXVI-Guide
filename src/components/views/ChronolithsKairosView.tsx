@@ -1,16 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  Award,
-  Clock,
-  Eye,
-  EyeOff,
-  Flame,
-  Search,
-  ShieldAlert,
-  Sparkles,
-  Swords,
-} from 'lucide-react';
+import { Clock, Eye, EyeOff, Search } from 'lucide-react';
 import {
   ARCADE_ULTIMANIAC_NOTE,
   CHRONOLITH_ADDITIONAL_BONUSES,
@@ -21,6 +10,16 @@ import {
 } from '../../data/chronolithsAndKairos';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
+import {
+  BestiaryEikonCrestIcon,
+  ChronolithObeliskIcon,
+  EikonPhoenixIcon,
+  EikonSigilMedallion,
+  KairosGateSigilIcon,
+  PatronRenownSealIcon,
+  ValistheaKnotGlyph,
+  WaxSealAlertIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -174,8 +173,10 @@ export function ChronolithsKairosView({
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
-              Chronolith Trials, Kairos Gate &amp; Medals of Valor
+            <h2 className="inline-flex flex-wrap items-center gap-2 font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
+              <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
+              <ChronolithObeliskIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Chronolith Trials, Kairos Gate &amp; Medals of Valor</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               {baseTrials.length} Base + {dlcTrials.length} Rising Tide Chronoliths · 20-Circle
@@ -370,10 +371,7 @@ export function ChronolithsKairosView({
               </div>
 
               <div className="callout-gold flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
-                <Flame
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-                  aria-hidden="true"
-                />
+                <ChronolithObeliskIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
                 <p>
                   <strong>Circle of Malius &amp; NG+ +1 Fusion:</strong> Clearing all{' '}
                   {baseTrials.length} Base Chronoliths grants{' '}
@@ -408,7 +406,12 @@ export function ChronolithsKairosView({
                           ariaLabel={`Mark Chronolith trial complete: ${trial.chronolithName}`}
                         />
                         <div className="min-w-0 flex-1 pt-1.5 space-y-2">
-                          <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <EikonSigilMedallion
+                              eikon={trial.eikon}
+                              spoilerMasked={spoilerSafe && Boolean(trial.isDlc)}
+                              size={38}
+                            />
                             <h3
                               className={`font-grimoire text-xl font-bold leading-snug ${
                                 done
@@ -452,8 +455,9 @@ export function ChronolithsKairosView({
             }`}
           >
             <div className="border-b border-[var(--border-subtle)] pb-3">
-              <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
-                Arete Stone · 20-Circle Endgame Gauntlet + Secret Circle 21
+              <p className="inline-flex items-center gap-1.5 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                <KairosGateSigilIcon className="h-4 w-4 shrink-0" />
+                <span>Arete Stone · 20-Circle Endgame Gauntlet + Secret Circle 21</span>
               </p>
               <h3 className="mt-0.5 font-grimoire text-2xl font-bold text-[var(--text-primary)]">
                 Kairos Gate Rules, Circle 1 S-Rank Blueprint &amp; Circles 1–21 Ledger
@@ -464,10 +468,7 @@ export function ChronolithsKairosView({
             </div>
 
             <div className="callout-ember flex items-start gap-2.5 p-3.5 text-sm leading-relaxed text-[var(--text-primary)]">
-              <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-                aria-hidden="true"
-              />
+              <WaxSealAlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
               <p>
                 <strong>Zero Mid-Run Saves:</strong> All 20 Circles must be cleared in one sitting
                 (exiting forfeits your run). Normal gear &amp; healing items are disabled, but you
@@ -539,10 +540,7 @@ export function ChronolithsKairosView({
             {/* CRITICAL: Circle 1 S-Rank Bottleneck (5 BP vs 6 BP Score Bonus) */}
             <div className="callout-ember space-y-2 p-4">
               <div className="flex items-center gap-2">
-                <Flame
-                  className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
-                  aria-hidden="true"
-                />
+                <EikonPhoenixIcon size={24} />
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)] sm:text-sm">
                   {KAIROS_GATE_GUIDE.circle1Bottleneck.headline}
                 </h4>
@@ -642,10 +640,7 @@ export function ChronolithsKairosView({
             {/* Point-Farming Wave Rotation & Standard vs S-Rank Summary */}
             <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 space-y-2.5">
               <div className="flex items-center gap-2">
-                <Sparkles
-                  className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-                  aria-hidden="true"
-                />
+                <KairosGateSigilIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                   Wave-by-Wave Technical Point-Farming Rotation (2.0×–3.0× Multiplier)
                 </h4>
@@ -669,10 +664,7 @@ export function ChronolithsKairosView({
             </div>
 
             <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-              <ShieldAlert
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-                aria-hidden="true"
-              />
+              <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
               <p>
                 <SpoilerText text={KAIROS_GATE_GUIDE.timelyBoonsNote} />
               </p>
@@ -752,10 +744,7 @@ export function ChronolithsKairosView({
             {/* Circle 21 Secret Boss */}
             <div className="callout-aether space-y-2 p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <Swords
-                  className="h-4 w-4 text-[var(--accent-aether-strong)]"
-                  aria-hidden="true"
-                />
+                <BestiaryEikonCrestIcon className="h-4 w-4 text-[var(--accent-aether-strong)]" />
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
                   Circle 21 Secret Boss —{' '}
                   <SpoilerRevealTitle
@@ -864,10 +853,7 @@ export function ChronolithsKairosView({
               }`}
             >
               <div className="flex items-center gap-2">
-                <Award
-                  className="h-4 w-4 text-[var(--accent-aether-strong)]"
-                  aria-hidden="true"
-                />
+                <PatronRenownSealIcon className="h-4 w-4 text-[var(--accent-aether-strong)]" />
                 <h3 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
                   {ARCADE_ULTIMANIAC_NOTE.headline}
                 </h3>

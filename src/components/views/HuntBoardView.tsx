@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Eye, EyeOff, Search } from 'lucide-react';
+import { Eye, EyeOff, Search } from 'lucide-react';
 import { NOTORIOUS_MARKS } from '../../data/notoriousMarks';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type { NotoriousMarkEntry } from '../../types/guide';
 import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
+import {
+  HuntBoardSkullSealIcon,
+  ValistheaKnotGlyph,
+  WaxSealAlertIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XviCheckbox } from '../ui/XviCheckbox';
 import { cleanDisplayText } from '../ui/prose';
@@ -113,8 +118,10 @@ export function HuntBoardView({
       <aside aria-label="Hunt Board filters" className="min-w-0 space-y-4">
         <div className="xvi-grimoire space-y-4 p-4 lg:sticky lg:top-[118px]">
           <div className="xvi-rubric-divider pb-3">
-            <h2 className="xvi-rubric-kicker font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)]">
-              Nektar’s Hunt Board
+            <h2 className="inline-flex items-center gap-2 font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)]">
+              <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
+              <HuntBoardSkullSealIcon className="h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+              <span>Nektar’s Hunt Board</span>
             </h2>
             <p className="xvi-num mt-1 text-xs text-[var(--accent-gold-strong)]">
               {totalDone} / {NOTORIOUS_MARKS.length} Marks Slain
@@ -253,10 +260,7 @@ export function HuntBoardView({
           aria-label="Hunt Board crafting material guard"
           className="callout-gold flex items-start gap-2.5 p-4 text-sm leading-relaxed text-[var(--text-primary)]"
         >
-          <AlertTriangle
-            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]"
-            aria-hidden="true"
-          />
+          <WaxSealAlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
           <div className="space-y-1">
             <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
               Crafting-Material Guard &amp; Unbuffed Base Gil

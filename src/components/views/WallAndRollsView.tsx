@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Eye, EyeOff, Music, Search, ShieldCheck, Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Search } from 'lucide-react';
 import {
   ORCHESTRION_GROUPS,
   ORCHESTRION_ROLLS,
@@ -13,6 +13,12 @@ import type {
   OrchestrionReleaseGroup,
 } from '../../types/guide';
 import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
+import {
+  OrchestrionRollIcon,
+  PatronRenownSealIcon,
+  ValistheaKnotGlyph,
+  WallOfMemoriesCrestIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -269,8 +275,10 @@ export function WallAndRollsView({
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
         <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
-              Wall of Memories, Renown &amp; Orchestrion Rolls
+            <h2 className="inline-flex flex-wrap items-center gap-2 font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
+              <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
+              <WallOfMemoriesCrestIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Wall of Memories, Renown &amp; Orchestrion Rolls</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               {baseCuriosities.length} Base Curiosities (For the Hoard) · {signboardCuriosities.length}{' '}
@@ -473,10 +481,7 @@ export function WallAndRollsView({
           className="space-y-4"
         >
           <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
-            <Sparkles
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-              aria-hidden="true"
-            />
+            <PatronRenownSealIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
             <p>
               <strong>Pre-NG+ Genji Gloves Rule:</strong> Always reach at least{' '}
               <strong>2,365 Renown</strong> (Tier 15) on your first playthrough to claim{' '}
@@ -578,10 +583,7 @@ export function WallAndRollsView({
             tabIndex={-1}
             className="callout-gold flex items-start gap-2.5 p-4 text-sm leading-relaxed text-[var(--text-primary)]"
           >
-            <ShieldCheck
-              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]"
-              aria-hidden="true"
-            />
+            <OrchestrionRollIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
             <div className="space-y-1">
               <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                 Zero Missable Shop Rolls — Automatic Charon’s Toll Migration
@@ -803,10 +805,7 @@ export function WallAndRollsView({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
                     <div className="flex items-center gap-2">
-                      <Music
-                        className="h-4 w-4 text-[var(--accent-gold-strong)]"
-                        aria-hidden="true"
-                      />
+                      <OrchestrionRollIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
                       <h4 className="font-grimoire text-xl font-bold text-[var(--text-primary)]">
                         {group.releaseGroup}
                       </h4>
