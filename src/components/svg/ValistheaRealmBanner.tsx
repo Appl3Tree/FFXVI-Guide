@@ -16,9 +16,11 @@ export const ValistheaRealmBanner = memo(function ValistheaRealmBanner({
     >
       <rect width="960" height="150" fill="var(--bg-inset)" />
 
-      {/* Subtle medieval folio grid lines */}
+      {/* Engraved manuscript hairline ruling & corner compass ticks */}
+      <rect x="10" y="8" width="940" height="134" fill="none" stroke="var(--folio-inner-rule)" strokeWidth="1" />
       <line x1="0" y1="36" x2="960" y2="36" stroke="var(--border-subtle)" strokeWidth="0.7" strokeDasharray="4 6" />
       <line x1="0" y1="118" x2="960" y2="118" stroke="var(--border-gilded)" strokeWidth="1" />
+      <polygon points="480,113 485,118 480,123 475,118" fill="var(--accent-gold)" />
 
       {/* Act-specific Valisthean horizon woodcut */}
       {act <= 2 && (

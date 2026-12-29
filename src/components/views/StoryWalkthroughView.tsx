@@ -28,6 +28,7 @@ import type {
   SideQuestEntry,
   StoryStep,
 } from '../../types/guide';
+import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -421,9 +422,9 @@ export function StoryWalkthroughView({
           aria-label="Act and Step Index"
           className="hidden lg:block"
         >
-          <div className="xvi-grimoire sticky top-[116px] flex max-h-[calc(100vh-132px)] flex-col overflow-hidden">
-            <div className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] px-3.5 py-2.5">
-              <p className="font-crest text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
+          <div className="xvi-grimoire sticky top-[118px] flex max-h-[calc(100vh-136px)] flex-col overflow-hidden">
+            <div className="xvi-rubric-divider bg-[var(--bg-elevated)] px-3.5 py-2.5">
+              <p className="xvi-rubric-kicker font-crest text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
                 Chronicle Index
               </p>
             </div>
@@ -541,19 +542,19 @@ export function StoryWalkthroughView({
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
+                <span className="xvi-badge-gold px-2.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
                   {currentAct.actCode}
                 </span>
-                <span className="text-xs font-medium text-[var(--text-muted)]">
+                <span className="xvi-num text-xs text-[var(--text-muted)]">
                   {currentAct.questSpan}
                 </span>
               </div>
-              <span className="font-crest text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
-                {actDoneCount} / {currentAct.steps.length} Steps Complete
+              <span className="xvi-num text-xs text-[var(--accent-gold-strong)]">
+                {actDoneCount} / {currentAct.steps.length} Steps
               </span>
             </div>
 
-            <h2 className="font-grimoire text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="xvi-rubric-divider pb-2.5 font-crest text-xl font-bold leading-snug tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               <SpoilerRevealTitle
                 safeText={currentAct.safeTitle}
                 realText={currentAct.realTitle}
@@ -562,25 +563,24 @@ export function StoryWalkthroughView({
               />
             </h2>
 
-            <p className="text-xs font-medium text-[var(--text-muted)]">
+            <p className="text-xs font-medium italic text-[var(--text-muted)]">
               Realms: {currentAct.realms}
             </p>
-            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-base leading-relaxed text-[var(--text-secondary)]">
               <SpoilerText text={currentAct.summary} idLookup={idLookup} />
             </p>
 
-            <progress
+            <IlluminatedProgressRule
               value={actDoneCount}
               max={currentAct.steps.length}
-              aria-label={`${currentAct.actCode} step completion: ${actDoneCount} of ${currentAct.steps.length}`}
-              className="xvi-progress"
+              ariaLabel={`${currentAct.actCode} step completion: ${actDoneCount} of ${currentAct.steps.length}`}
             />
 
             {/* ALWAYS-VISIBLE Act Cutoff / Crafting Guard Warning (never hidden by filters!) */}
             {currentAct.cutoffWarning && (
               <div
                 role="note"
-                className="callout-ember flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+                className="callout-ember flex items-start gap-2.5 p-3.5 text-sm leading-relaxed text-[var(--text-primary)]"
               >
                 <AlertTriangle
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
@@ -930,17 +930,17 @@ export function StoryWalkthroughView({
 
                   {/* Walkthrough Directions — ALWAYS VISIBLE (never hidden in spoiler-safe or scope filters) */}
                   <div className="mt-3 space-y-3 pl-0 sm:pl-[52px]">
-                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <p className="text-base leading-relaxed text-[var(--text-secondary)]">
                       <SpoilerText text={step.details} idLookup={idLookup} />
                     </p>
 
                     {/* Combat & Route Instructions — ALWAYS VISIBLE */}
                     {step.tactics && step.tactics.length > 0 && (
-                      <div className="callout-gold space-y-1.5 p-3">
-                        <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      <div className="callout-gold space-y-1.5 p-3.5">
+                        <p className="xvi-rubric-kicker font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                           Route &amp; Combat Guidance
                         </p>
-                        <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                        <ul className="space-y-1.5 text-sm leading-relaxed text-[var(--text-primary)]">
                           {step.tactics.map((tip, i) => (
                             <li key={i}>
                               • <SpoilerText text={tip} idLookup={idLookup} />
@@ -971,19 +971,19 @@ export function StoryWalkthroughView({
                               Quests
                             </h4>
                           </div>
-                          <span className="xvi-badge-ember rounded-[2px] px-2 py-0.5 text-xs font-bold tabular-nums">
+                          <span className="xvi-badge-ember xvi-num px-2 py-0.5 text-xs">
                             {preTimeskipDoneCount} / {preTimeskipQuests.length} complete
                           </span>
                         </div>
 
-                        <progress
+                        <IlluminatedProgressRule
                           value={preTimeskipDoneCount}
                           max={preTimeskipQuests.length}
-                          aria-label={`Pre-Timeskip departure audit: ${preTimeskipDoneCount} of ${preTimeskipQuests.length} quests complete`}
-                          className="xvi-progress xvi-progress-ember"
+                          variant="ember"
+                          ariaLabel={`Pre-Timeskip departure audit: ${preTimeskipDoneCount} of ${preTimeskipQuests.length} quests complete`}
                         />
 
-                        <p className="text-xs leading-relaxed text-[var(--text-primary)]">
+                        <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                           Every quest below vanishes permanently once you depart for Drake’s Head in{' '}
                           <strong>#26 The Crystals’ Curse</strong>. All {preTimeskipQuests.length}{' '}
                           stay visible here regardless of active filters (0 Renown, 0 Curiosities,

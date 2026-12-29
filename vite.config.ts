@@ -40,6 +40,7 @@ export default defineConfig(({ mode }) => {
     base: '/FFXVI-Guide/',
     build: {
       outDir: 'dist',
+      assetsInlineLimit: 0,
       rollupOptions: {
         output: {
           manualChunks(id) {

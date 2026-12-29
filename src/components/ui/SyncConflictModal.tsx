@@ -70,7 +70,7 @@ export function SyncConflictModal() {
               <Laptop className="h-4 w-4" aria-hidden="true" />
               <span>This Device</span>
             </div>
-            <p className="mt-1 font-crest text-lg font-bold tabular-nums text-[var(--text-primary)]">
+            <p className="xvi-num mt-1 text-lg text-[var(--text-primary)]">
               {localTotal} completed {localTotal === 1 ? 'item' : 'items'}
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -98,7 +98,7 @@ export function SyncConflictModal() {
               <Cloud className="h-4 w-4" aria-hidden="true" />
               <span>Cloud Save</span>
             </div>
-            <p className="mt-1 font-crest text-lg font-bold tabular-nums text-[var(--text-primary)]">
+            <p className="xvi-num mt-1 text-lg text-[var(--text-primary)]">
               {cloudTotal} completed {cloudTotal === 1 ? 'item' : 'items'}
             </p>
             <p className="text-xs text-[var(--text-secondary)]">

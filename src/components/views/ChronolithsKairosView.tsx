@@ -164,9 +164,9 @@ export function ChronolithsKairosView({
     <div className="space-y-5">
       {/* Header & Separately Usable Reference Tablist */}
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="font-grimoire text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               Chronolith Trials, Kairos Gate &amp; Medals of Valor
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -174,11 +174,11 @@ export function ChronolithsKairosView({
               Kairos Gauntlet · {MEDALS_OF_VALOR.length} No-Damage Boss Medals
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold tabular-nums">
-            <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5">
+          <div className="xvi-num flex flex-wrap gap-2 text-xs">
+            <span className="xvi-badge-gold px-2 py-0.5">
               Trials: {trialsDone}/{CHRONOLITH_TRIALS.length}
             </span>
-            <span className="xvi-badge-aether rounded-[2px] px-2 py-0.5">
+            <span className="xvi-badge-aether px-2 py-0.5">
               Medals: {medalsDone}/{MEDALS_OF_VALOR.length}
             </span>
           </div>
@@ -387,7 +387,7 @@ export function ChronolithsKairosView({
               </p>
             </div>
 
-            <div className="callout-ember flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+            <div className="callout-ember flex items-start gap-2.5 p-3.5 text-sm leading-relaxed text-[var(--text-primary)]">
               <AlertTriangle
                 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]"
                 aria-hidden="true"
@@ -404,7 +404,7 @@ export function ChronolithsKairosView({
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                   Core Rules &amp; Milestones
                 </h4>
-                <ul className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                <ul className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {KAIROS_GATE_GUIDE.coreRules.map((rule, idx) => (
                     <li key={idx}>
                       • <SpoilerText text={rule} />
@@ -417,11 +417,14 @@ export function ChronolithsKairosView({
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)]">
                   Boss Circles (5 / 10 / 15 / 20)
                 </h4>
-                <dl className="divide-y divide-[var(--border-subtle)] text-xs sm:text-[13px]">
+                <dl className="divide-y divide-[var(--border-subtle)] text-sm">
                   {KAIROS_GATE_GUIDE.bossCircles.map((bc) => (
                     <div key={bc.circle} className="py-2 first:pt-0 last:pb-0">
                       <dt className="font-semibold text-[var(--text-primary)]">
-                        Circle {bc.circle}: <SpoilerText text={bc.boss} />
+                        <span className="xvi-num text-xs text-[var(--accent-ember-strong)]">
+                          Circle {bc.circle}:
+                        </span>{' '}
+                        <SpoilerText text={bc.boss} />
                       </dt>
                       <dd className="text-[var(--accent-gold-strong)]">{bc.reward}</dd>
                     </div>
@@ -434,7 +437,7 @@ export function ChronolithsKairosView({
               <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
                 EP &amp; BP Strategy (Standard Clear vs. All-S-Rank FF Mode)
               </h4>
-              <ul className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+              <ul className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {KAIROS_GATE_GUIDE.epAndBpStrategy.map((tip, idx) => (
                   <li key={idx}>
                     • <SpoilerText text={tip} />
@@ -469,13 +472,13 @@ export function ChronolithsKairosView({
                   />
                 </h4>
               </div>
-              <p className="text-xs text-[var(--text-primary)] sm:text-[13px]">
+              <p className="text-sm text-[var(--text-primary)]">
                 <strong>Unlock:</strong> {KAIROS_GATE_GUIDE.circle21SecretBoss.unlockCondition}
               </p>
-              <p className="text-xs text-[var(--accent-gold-strong)] sm:text-[13px]">
+              <p className="text-sm text-[var(--accent-gold-strong)]">
                 <strong>Reward:</strong> {KAIROS_GATE_GUIDE.circle21SecretBoss.reward}
               </p>
-              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 <SpoilerText text={KAIROS_GATE_GUIDE.circle21SecretBoss.strategyNote} />
               </p>
             </div>
@@ -612,8 +615,8 @@ export function ChronolithsKairosView({
                         />
                         <div className="min-w-0 flex-1 pt-1.5 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase">
-                              Medal #{medal.number}
+                            <span className="xvi-badge-gold xvi-num px-1.5 py-0.5 text-[10px] uppercase">
+                              Medal #{String(medal.number).padStart(2, '0')}
                             </span>
                             <h4
                               className={`font-grimoire text-lg font-bold leading-snug ${
@@ -637,7 +640,7 @@ export function ChronolithsKairosView({
                           <p className="text-xs font-medium text-[var(--text-muted)]">
                             Stage: {medal.stage}
                           </p>
-                          <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                             <SpoilerText text={medal.tip} />
                           </p>
                         </div>

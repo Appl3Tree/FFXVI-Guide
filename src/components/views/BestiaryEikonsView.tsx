@@ -258,17 +258,18 @@ export function BestiaryEikonsView({
   return (
     <div className="space-y-5">
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="font-grimoire text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               Combat Bestiary &amp; Eikon Codex
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               Open-by-default boss tells, Will-Gauge stagger &amp; counter plans, Patch 1.31 Eikon
-              cooldowns, and {apTotals.total.toLocaleString()} AP mastery routing
+              cooldowns, and <span className="xvi-num">{apTotals.total.toLocaleString()} AP</span>{' '}
+              mastery routing
             </p>
           </div>
-          <span className="xvi-badge-ember rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
+          <span className="xvi-badge-ember px-2.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
             Zero Elemental Weaknesses
           </span>
         </div>
@@ -404,7 +405,7 @@ export function BestiaryEikonsView({
             {/* ALWAYS-VISIBLE Zero Elemental Affinities Combat Doctrine */}
             <section
               aria-label="Combat Doctrine"
-              className="callout-gold flex items-start gap-2.5 p-4 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+              className="callout-gold flex items-start gap-2.5 p-4 text-sm leading-relaxed text-[var(--text-primary)]"
             >
               <Shield
                 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]"
@@ -663,7 +664,7 @@ export function BestiaryEikonsView({
                       </div>
                     </div>
 
-                    <div className="space-y-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                    <div className="space-y-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {foe.quests && (
                         <p>
                           <strong className="font-semibold text-[var(--text-primary)]">
@@ -771,15 +772,15 @@ export function BestiaryEikonsView({
           {/* Dynamic AP Summary & Filters */}
           <div className="xvi-grimoire space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex flex-wrap gap-2 font-semibold tabular-nums">
-                <span className="xvi-badge-gold rounded-[2px] px-2 py-1">
-                  Base Mastery: {apTotals.base.toLocaleString()} AP
+              <div className="xvi-num flex flex-wrap gap-2">
+                <span className="xvi-badge-gold px-2 py-1">
+                  Base: {apTotals.base.toLocaleString()} AP
                 </span>
-                <span className="xvi-badge-aether rounded-[2px] px-2 py-1">
-                  Rising Tide DLC: {apTotals.dlc.toLocaleString()} AP
+                <span className="xvi-badge-aether px-2 py-1">
+                  Rising Tide: {apTotals.dlc.toLocaleString()} AP
                 </span>
-                <span className="xvi-badge-neutral rounded-[2px] px-2 py-1">
-                  Grand Total: {apTotals.total.toLocaleString()} AP
+                <span className="xvi-badge-neutral px-2 py-1">
+                  Total: {apTotals.total.toLocaleString()} AP
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -853,12 +854,12 @@ export function BestiaryEikonsView({
                       </span>
                     )}
                   </div>
-                  <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-xs font-bold tabular-nums">
-                    {eikon.apToMaster.toLocaleString()} AP to Master
+                  <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-xs">
+                    {eikon.apToMaster.toLocaleString()} AP
                   </span>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                   <strong className="font-semibold text-[var(--accent-gold-strong)]">
                     Eikonic Feat:{' '}
                   </strong>
@@ -911,7 +912,7 @@ export function BestiaryEikonsView({
             <p className="text-sm font-medium text-[var(--accent-gold-strong)]">
               <SpoilerText text={AP_FARMING_GUIDE.bestSpot.payout} />
             </p>
-            <ol className="space-y-1.5 border-l-2 border-[var(--border-gilded)] pl-3.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+            <ol className="space-y-1.5 border-l-2 border-[var(--border-gilded)] pl-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
               {AP_FARMING_GUIDE.bestSpot.route.map((step, i) => (
                 <li key={i}>
                   <strong>{i + 1}.</strong> <SpoilerText text={step} />

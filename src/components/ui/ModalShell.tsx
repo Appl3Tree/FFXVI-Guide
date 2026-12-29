@@ -178,11 +178,11 @@ export function ModalShell({
         tabIndex={-1}
         className={`xvi-grimoire xvi-ember-rule relative flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
+        <div className="xvi-rubric-divider flex items-start justify-between gap-3 bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="font-grimoire text-xl font-bold tracking-wide text-[var(--text-primary)] sm:text-2xl"
+              className="xvi-rubric-kicker font-crest text-base font-bold uppercase tracking-[0.06em] text-[var(--text-primary)] sm:text-lg"
             >
               {title}
             </h2>

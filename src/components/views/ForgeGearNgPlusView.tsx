@@ -637,9 +637,9 @@ export function ForgeGearNgPlusView({
   return (
     <div className="space-y-5">
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="font-grimoire text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               Blackthorne’s Forge, Relics, NG+ &amp; Trophies
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -647,7 +647,7 @@ export function ForgeGearNgPlusView({
               NG+ carryover, and all {FFXVI_ACHIEVEMENTS.length} unified Trophies / Achievements
             </p>
           </div>
-          <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-xs font-bold tabular-nums">
+          <span className="xvi-badge-gold xvi-num px-2.5 py-0.5 text-xs">
             Trophies: {trophiesDone}/{FFXVI_ACHIEVEMENTS.length}
           </span>
         </div>
@@ -967,7 +967,7 @@ export function ForgeGearNgPlusView({
                     {mat.supplyOrRealm}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                   <strong className="font-semibold text-[var(--text-primary)]">
                     Sources / Stock:{' '}
                   </strong>
@@ -1176,7 +1176,7 @@ export function ForgeGearNgPlusView({
                       </h3>
                       <span className="text-xs text-[var(--text-muted)]">{shop.location}</span>
                     </div>
-                    <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold tabular-nums">
+                    <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-[11px]">
                       {items.length} / {shop.items.length} items
                     </span>
                   </div>
@@ -1206,7 +1206,7 @@ export function ForgeGearNgPlusView({
                             <td className="py-1.5 pr-3 text-[var(--text-secondary)]">
                               {row.type}
                             </td>
-                            <td className="py-1.5 pr-3 text-right font-semibold tabular-nums text-[var(--accent-gold-strong)]">
+                            <td className="xvi-num py-1.5 pr-3 text-right text-[var(--accent-gold-strong)]">
                               {row.cost}
                             </td>
                             <td className="py-1.5 text-[var(--text-muted)]">
@@ -1376,13 +1376,13 @@ export function ForgeGearNgPlusView({
                         )}
                       </div>
                       {item.buySell && (
-                        <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 text-[11px] font-semibold tabular-nums">
+                        <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-[11px]">
                           {item.buySell}
                         </span>
                       )}
                     </div>
 
-                    <div className="space-y-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                    <div className="space-y-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                       <p>
                         <strong className="font-semibold text-[var(--text-primary)]">
                           Base Stats / Effect:{' '}

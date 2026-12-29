@@ -20,6 +20,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
+import { IlluminatedProgressRule } from './components/svg/IlluminatedProgressRule';
 import { ValistheaEikonCrest } from './components/svg/ValistheaEikonCrest';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
@@ -388,8 +389,19 @@ export default function App() {
          ================================================================= */}
       <header className="xvi-masthead sticky top-0 z-30">
         <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5">
-          {/* Crest + Single Visible Accessible H1 */}
-          <div className="flex min-w-0 items-center gap-2.5">
+          {/* Hub Back-Link + Crest + Single Visible Accessible H1 */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              className="xvi-hub-link hidden min-h-11 shrink-0 px-3 text-[11px] sm:inline-flex"
+            >
+              <span aria-hidden="true">←</span>{' '}
+              <span>All Guides</span>
+            </a>
+            <span
+              aria-hidden="true"
+              className="hidden h-7 w-px shrink-0 bg-[var(--border-gilded)] opacity-50 sm:block"
+            />
             <button
               type="button"
               onClick={() => handleSelectView('hub')}
@@ -400,12 +412,13 @@ export default function App() {
             </button>
             <h1
               id="xvi-masthead-title"
-              className="truncate font-crest text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--text-primary)] sm:text-sm md:text-base"
+              className="truncate font-crest text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--text-primary)] sm:text-sm lg:text-[15px]"
             >
-              <span className="sm:hidden">FFXVI</span>
-              <span className="hidden sm:inline">Final Fantasy XVI </span>
-              <span className="hidden text-[var(--accent-gold-strong)] sm:inline">
-                · Thousand Tomes
+              <span className="md:hidden">FFXVI</span>
+              <span className="hidden md:inline">Final Fantasy XVI</span>
+              <span className="hidden text-[var(--accent-gold-strong)] lg:inline">
+                {' '}
+                ❖ Thousand Tomes
               </span>
             </h1>
           </div>
@@ -420,7 +433,7 @@ export default function App() {
             >
               <Search className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-sans text-[10px] text-[var(--text-muted)] md:inline">
+              <kbd className="hidden rounded-[1px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] md:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -473,7 +486,7 @@ export default function App() {
               className="xvi-btn-ghost xvi-touch-target inline-flex h-11 items-center gap-1.5 px-2.5 text-xs font-semibold lg:hidden"
             >
               <Menu className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
-              <span>Tomes</span>
+              <span className="hidden sm:inline">Tomes</span>
             </button>
           </div>
         </div>
@@ -543,9 +556,19 @@ export default function App() {
         {/* SLIM COMPACT UTILITY STRIP (<lg) */}
         <div className="xvi-chapter-rail lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5">
-            <span className="truncate font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-              {activeTabMeta.label} · {summary.overallPercent}%
-            </span>
+            <div className="flex min-w-0 items-center gap-2">
+              <a
+                href="https://appl3tree.github.io/FF-Guides/"
+                className="xvi-hub-link inline-flex min-h-11 shrink-0 px-2.5 text-[10px] sm:hidden"
+              >
+                <span aria-hidden="true">←</span>{' '}
+                <span>All Guides</span>
+              </a>
+              <span className="truncate font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                <span className="hidden sm:inline">{activeTabMeta.label} · </span>
+                <span className="xvi-num">{summary.overallPercent}%</span>
+              </span>
+            </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
@@ -649,9 +672,9 @@ export default function App() {
         </ViewBoundary>
       </main>
 
-      <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-header)] py-4 text-xs text-[var(--text-muted)]">
+      <footer className="mt-auto border-t border-[var(--border-gilded)] bg-[var(--bg-header)] py-4 text-xs text-[var(--text-muted)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-5">
-          <p className="font-crest text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+          <p className="xvi-rubric-kicker font-crest text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
             Harpocrates’ Thousand Tomes · Final Fantasy XVI Complete Edition
           </p>
           <p>
@@ -728,15 +751,14 @@ export default function App() {
             <div className="space-y-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs">
               <div className="flex justify-between font-semibold text-[var(--text-primary)]">
                 <span>Overall Progress</span>
-                <span className="tabular-nums text-[var(--accent-gold-strong)]">
+                <span className="xvi-num text-[var(--accent-gold-strong)]">
                   {summary.overallPercent}%
                 </span>
               </div>
-              <progress
+              <IlluminatedProgressRule
                 value={summary.overallDone}
                 max={summary.overallTotal}
-                aria-label={`Overall completion: ${summary.overallPercent} percent`}
-                className="xvi-progress"
+                ariaLabel={`Overall completion: ${summary.overallPercent} percent`}
               />
             </div>
           </div>

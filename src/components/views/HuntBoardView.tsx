@@ -4,6 +4,7 @@ import { NOTORIOUS_MARKS } from '../../data/notoriousMarks';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type { NotoriousMarkEntry } from '../../types/guide';
+import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XviCheckbox } from '../ui/XviCheckbox';
 import { cleanDisplayText } from '../ui/prose';
@@ -110,19 +111,19 @@ export function HuntBoardView({
     <div className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
       {/* LEFT FILTER MARGIN */}
       <aside aria-label="Hunt Board filters" className="min-w-0 space-y-4">
-        <div className="xvi-grimoire space-y-4 p-4 lg:sticky lg:top-[116px]">
-          <div className="border-b border-[var(--border-subtle)] pb-2.5">
-            <h2 className="font-grimoire text-2xl font-bold text-[var(--text-primary)]">
+        <div className="xvi-grimoire space-y-4 p-4 lg:sticky lg:top-[118px]">
+          <div className="xvi-rubric-divider pb-3">
+            <h2 className="xvi-rubric-kicker font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)]">
               Nektar’s Hunt Board
             </h2>
-            <p className="mt-0.5 text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
-              {totalDone} / {NOTORIOUS_MARKS.length} Notorious Marks slain
+            <p className="xvi-num mt-1 text-xs text-[var(--accent-gold-strong)]">
+              {totalDone} / {NOTORIOUS_MARKS.length} Marks Slain
             </p>
-            <progress
+            <IlluminatedProgressRule
               value={totalDone}
               max={NOTORIOUS_MARKS.length}
-              aria-label={`Notorious Marks completed: ${totalDone} of ${NOTORIOUS_MARKS.length}`}
-              className="xvi-progress mt-2"
+              ariaLabel={`Notorious Marks completed: ${totalDone} of ${NOTORIOUS_MARKS.length}`}
+              className="mt-2"
             />
           </div>
 
@@ -151,7 +152,7 @@ export function HuntBoardView({
                   type="button"
                   aria-pressed={rankFilter === 'all'}
                   onClick={() => setRankFilter('all')}
-                  className={`xvi-touch-target rounded-[2px] border px-1.5 py-1.5 text-xs font-bold ${
+                  className={`xvi-touch-target rounded-[1px] border px-1 py-1.5 font-mono text-[11px] font-medium ${
                     rankFilter === 'all'
                       ? 'xvi-btn-active'
                       : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
@@ -165,13 +166,13 @@ export function HuntBoardView({
                     type="button"
                     aria-pressed={rankFilter === rank}
                     onClick={() => setRankFilter(rank)}
-                    className={`xvi-touch-target rounded-[2px] border px-1.5 py-1.5 font-crest text-xs font-bold ${
+                    className={`xvi-touch-target rounded-[1px] border px-1 py-1.5 font-mono text-[11px] font-medium tabular-nums ${
                       rankFilter === rank
                         ? 'xvi-btn-active'
                         : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
                     }`}
                   >
-                    {rank} ({rankCounts[rank]})
+                    {rank}({rankCounts[rank]})
                   </button>
                 ))}
               </div>
@@ -250,7 +251,7 @@ export function HuntBoardView({
         {/* ALWAYS-VISIBLE Crafting Trap & Base Gil Note */}
         <section
           aria-label="Hunt Board crafting material guard"
-          className="callout-gold flex items-start gap-2.5 p-4 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+          className="callout-gold flex items-start gap-2.5 p-4 text-sm leading-relaxed text-[var(--text-primary)]"
         >
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]"
@@ -312,7 +313,7 @@ export function HuntBoardView({
                     <div className="min-w-0 flex-1 pt-1.5 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider ${rankBadgeClass}`}
+                          className={`xvi-num px-2 py-0.5 text-[11px] uppercase tracking-wider ${rankBadgeClass}`}
                         >
                           Rank {mark.rank}
                         </span>
@@ -323,7 +324,10 @@ export function HuntBoardView({
                               : 'text-[var(--text-primary)]'
                           }`}
                         >
-                          #{mark.number} {mark.name}
+                          <span className="xvi-num mr-1 text-sm text-[var(--accent-gold-strong)]">
+                            #{String(mark.number).padStart(2, '0')}
+                          </span>
+                          {mark.name}
                         </h3>
                         {mark.billTitle && (
                           <span className="text-xs italic text-[var(--text-muted)]">

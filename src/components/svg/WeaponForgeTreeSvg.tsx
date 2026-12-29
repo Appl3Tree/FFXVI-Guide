@@ -43,19 +43,19 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
           <text x="152" y="57" textAnchor="middle" fill="var(--accent-gold-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="10.8" fontWeight="700">
             GOTTERDAMMERUNG (375 / NG+ 625)
           </text>
-          <text x="28" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="700">
+          <text x="28" y="84" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5" fontWeight="700">
             Blacksmith’s Blues I–IV Draft:
           </text>
-          <text x="28" y="103" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="28" y="103" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 1× Ragnarok (BB IV — NEVER SELL)
           </text>
-          <text x="28" y="121" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="28" y="121" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 3× Orichalcum (S-Hunts / Duty / Mgmt II)
           </text>
-          <text x="28" y="139" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="28" y="139" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 2× Darksteel (Thanatos + Prince of Death)
           </text>
-          <text x="28" y="158" fill="var(--accent-ember-strong)" fontFamily="Inter, sans-serif" fontSize="10.4" fontWeight="600">
+          <text x="28" y="158" fill="var(--accent-ember-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             • 1× Primitive Battlehorn (Gobermouch)
           </text>
 
@@ -65,19 +65,19 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
           <text x="445" y="57" textAnchor="middle" fill="var(--text-primary)" fontFamily="Cinzel, Georgia, serif" fontSize="10.8" fontWeight="700">
             7-EIKON REFORGED CHAIN (NG+)
           </text>
-          <text x="320" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="700">
+          <text x="320" y="84" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5" fontWeight="700">
             Sequential Flawless Shards:
           </text>
-          <text x="320" y="103" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="320" y="103" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             1. Stormcry → 2. Flametongue → 3. Levinbolt
           </text>
-          <text x="320" y="121" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="320" y="121" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             4. Grindstone → 5. Brightburn → 6. Icebrand
           </text>
-          <text x="320" y="139" fill="var(--accent-aether-strong)" fontFamily="Inter, sans-serif" fontSize="10.6" fontWeight="600">
+          <text x="320" y="139" fill="var(--accent-aether-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             7. Everdark Reforged (565 / 565)
           </text>
-          <text x="320" y="158" fill="var(--text-muted)" fontFamily="Inter, sans-serif" fontSize="10.4">
+          <text x="320" y="158" fill="var(--text-muted)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             + 1× Utterance of Creation (NG+ FF Start)
           </text>
 
@@ -91,19 +91,19 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
           <text x="739" y="57" textAnchor="middle" fill="var(--accent-aether-ink)" fontFamily="Cinzel, Georgia, serif" fontSize="10.8" fontWeight="700">
             ULTIMA WEAPON (700 / 700)
           </text>
-          <text x="628" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="700">
+          <text x="628" y="84" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5" fontWeight="700">
             NG+ Final Fantasy Mode Only:
           </text>
-          <text x="628" y="103" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="628" y="103" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • Gotterdammerung Reforged
           </text>
-          <text x="628" y="121" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="628" y="121" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • Everdark Reforged
           </text>
-          <text x="628" y="139" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="628" y="139" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • Utterance of Creation
           </text>
-          <text x="628" y="158" fill="var(--accent-gold-strong)" fontFamily="Inter, sans-serif" fontSize="10.4" fontWeight="600">
+          <text x="628" y="158" fill="var(--accent-gold-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             Best Base NG+ Sword (Ties Omega)
           </text>
 
@@ -117,19 +117,19 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
           <text x="1020" y="57" textAnchor="middle" fill="var(--accent-gold-ink)" fontFamily="Cinzel, Georgia, serif" fontSize="10.8" fontWeight="700">
             ORIGINAL SIN (750 / 750)
           </text>
-          <text x="908" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="700">
+          <text x="908" y="84" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5" fontWeight="700">
             True BiS (Rising Tide + FF Mode):
           </text>
-          <text x="908" y="103" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="908" y="103" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 1× Ultima Weapon
           </text>
-          <text x="908" y="121" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="908" y="121" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 1× Tidestrike Reforged
           </text>
-          <text x="908" y="139" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="908" y="139" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 1× Flawless Water Shard
           </text>
-          <text x="908" y="158" fill="var(--accent-ember-strong)" fontFamily="Inter, sans-serif" fontSize="10.4" fontWeight="600">
+          <text x="908" y="158" fill="var(--accent-ember-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             • 1× Opportunity (Kairos FF C20)
           </text>
 
@@ -138,10 +138,10 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
           <text x="30" y="214" fill="var(--accent-aether-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="10.8" fontWeight="700">
             OMEGA WEAPON — ECHOES OF THE FALLEN (410 / 410 · NG+ 700 / 700)
           </text>
-          <text x="30" y="235" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="30" y="235" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             Recipe: Fallen Enforcer + Living Tissue + Aqueous Humours + Omega Nodule.
           </text>
-          <text x="30" y="255" fill="var(--accent-ember-strong)" fontFamily="Inter, sans-serif" fontSize="10.4" fontWeight="600">
+          <text x="30" y="255" fill="var(--accent-ember-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             Unlocks “My Reward Is with Me” trophy — never sell Sagespire boss drops.
           </text>
 
@@ -149,10 +149,10 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
           <text x="600" y="214" fill="var(--accent-gold-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="10.8" fontWeight="700">
             TONBERRY KNIFE — RISING TIDE STAGGER KING (350/700 · NG+ 500/1,000)
           </text>
-          <text x="600" y="235" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.6">
+          <text x="600" y="235" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             Recipe: Notched Tang + Aqueous Membrane + 2× Orichalcum + 2× Fool’s Gold.
           </text>
-          <text x="600" y="255" fill="var(--text-muted)" fontFamily="Inter, sans-serif" fontSize="10.4">
+          <text x="600" y="255" fill="var(--text-muted)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             Orichalcum budget: 6 Base (+2 Mysidia = 8). Always forge Gotterdammerung first.
           </text>
         </g>

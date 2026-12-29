@@ -91,7 +91,7 @@ export function ScratchpadBox({
           <span>{label}</span>
         </label>
         <div className="flex items-center gap-2">
-          <span className="font-sans text-[11px] tabular-nums text-[var(--text-muted)]">
+          <span className="xvi-num text-[11px] text-[var(--text-muted)]">
             {draft.length.toLocaleString()} / {MAX_NOTE_LENGTH.toLocaleString()}
           </span>
           {draft.length > 0 && (

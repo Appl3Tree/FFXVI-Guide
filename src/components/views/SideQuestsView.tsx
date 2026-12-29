@@ -4,6 +4,7 @@ import { SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type { SideQuestEntry } from '../../types/guide';
+import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XviCheckbox } from '../ui/XviCheckbox';
 import { cleanDisplayText } from '../ui/prose';
@@ -141,13 +142,13 @@ export function SideQuestsView({
     <div className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]">
       {/* LEFT FILTER & INDEX MARGIN */}
       <aside aria-label="Side quest filters" className="min-w-0 space-y-4">
-        <div className="xvi-grimoire space-y-4 p-4 lg:sticky lg:top-[116px]">
-          <div className="border-b border-[var(--border-subtle)] pb-2.5">
-            <h2 className="font-grimoire text-2xl font-bold text-[var(--text-primary)]">
+        <div className="xvi-grimoire space-y-4 p-4 lg:sticky lg:top-[118px]">
+          <div className="xvi-rubric-divider pb-2.5">
+            <h2 className="xvi-rubric-kicker font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)]">
               Side Quests
             </h2>
-            <p className="mt-0.5 text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
-              {totalDone} / {SIDE_QUESTS.length} tracked complete
+            <p className="xvi-num mt-1 text-xs text-[var(--accent-gold-strong)]">
+              {totalDone} / {SIDE_QUESTS.length} complete
             </p>
           </div>
 
@@ -259,17 +260,17 @@ export function SideQuestsView({
                 Pre-Timeskip Cutoff — {expiringQuests.length} Permanently Expiring Quests
               </h3>
             </div>
-            <span className="xvi-badge-ember rounded-[2px] px-2 py-0.5 text-xs font-bold tabular-nums">
+            <span className="xvi-badge-ember xvi-num px-2 py-0.5 text-xs">
               {expiringDone} / {expiringQuests.length} cleared
             </span>
           </div>
-          <progress
+          <IlluminatedProgressRule
             value={expiringDone}
             max={expiringQuests.length}
-            aria-label={`Pre-Timeskip expiring quests completed: ${expiringDone} of ${expiringQuests.length}`}
-            className="xvi-progress xvi-progress-ember"
+            variant="ember"
+            ariaLabel={`Pre-Timeskip expiring quests completed: ${expiringDone} of ${expiringQuests.length}`}
           />
-          <p className="text-xs leading-relaxed text-[var(--text-primary)]">
+          <p className="text-sm leading-relaxed text-[var(--text-primary)]">
             Clear all {expiringQuests.length} Pre-Timeskip quests before departing for Drake’s Head
             in <strong>#26 The Crystals’ Curse</strong>. Skipping them costs 0 Renown, 0
             Curiosities, and 0 Trophies, but permanently prevents a 100% Quest Log. Post-Timeskip
@@ -285,13 +286,12 @@ export function SideQuestsView({
         ) : (
           groupedByPhase.map(([phase, quests]) => (
             <section key={phase} className="space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-gilded)] pb-1.5">
-                <h3 className="font-grimoire text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+              <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-1.5">
+                <h3 className="xvi-rubric-kicker font-crest text-base font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-lg">
                   {phase}
                 </h3>
-                <span className="text-xs font-semibold tabular-nums text-[var(--text-muted)]">
-                  Showing {quests.length}{' '}
-                  {quests.length === 1 ? 'quest' : 'quests'}
+                <span className="xvi-num text-xs text-[var(--text-muted)]">
+                  {quests.length} {quests.length === 1 ? 'quest' : 'quests'}
                 </span>
               </div>
 

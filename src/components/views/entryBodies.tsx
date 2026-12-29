@@ -51,7 +51,7 @@ export const EnemyEntryBody = memo(function EnemyEntryBody({
             <Swords className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Boss Tells &amp; Telegraphs</span>
           </p>
-          <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
             <SpoilerText text={enemy.telegraphs} revealed={revealed} idLookup={idLookup} />
           </p>
         </div>
@@ -60,7 +60,7 @@ export const EnemyEntryBody = memo(function EnemyEntryBody({
             <Shield className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Will Gauge, Stagger &amp; Counters</span>
           </p>
-          <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
             <SpoilerText text={enemy.staggerAndCounterTips} revealed={revealed} idLookup={idLookup} />
           </p>
         </div>
@@ -77,7 +77,7 @@ export const SideQuestEntryBody = memo(function SideQuestEntryBody({
   idLookup?: ReadonlyMap<string, string>;
 }) {
   return (
-    <div className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+    <div className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
         <p>
           <strong className="font-semibold text-[var(--text-primary)]">Giver: </strong>
@@ -133,16 +133,16 @@ export const HuntEntryBody = memo(function HuntEntryBody({
   idLookup?: ReadonlyMap<string, string>;
 }) {
   return (
-    <div className="space-y-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+    <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-        <span className="font-semibold text-[var(--text-primary)]">
-          Base Lv. {mark.baseLevel} · FF Mode Lv. {mark.ffLevel}
+        <span className="xvi-num text-[var(--text-primary)]">
+          Lv.{mark.baseLevel} · FF Lv.{mark.ffLevel}
         </span>
-        <span className="inline-flex items-center gap-1 text-[var(--accent-gold-strong)]">
+        <span className="xvi-num inline-flex items-center gap-1 text-[var(--accent-gold-strong)]">
           <Coins className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{mark.baseGil.toLocaleString()} Base Gil</span>
+          <span>{mark.baseGil.toLocaleString()} Gil</span>
         </span>
-        <span className="font-medium text-[var(--accent-aether-strong)]">
+        <span className="xvi-num text-[var(--accent-aether-strong)]">
           +{mark.renown} Renown
         </span>
         <span>Realm: {mark.realm}</span>
@@ -189,7 +189,7 @@ export const TrialEntryBody = memo(function TrialEntryBody({
 }) {
   const safeEikon = trial.isDlc ? 'Lost Water Eikon (DLC)' : trial.eikon;
   return (
-    <div className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+    <div className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <span>
           <strong className="font-semibold text-[var(--text-primary)]">Eikon: </strong>
@@ -230,7 +230,7 @@ export const CuriosityEntryBody = memo(function CuriosityEntryBody({
   idLookup?: ReadonlyMap<string, string>;
 }) {
   return (
-    <div className="space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+    <div className="space-y-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 text-[11px] font-semibold">
           {curiosity.category}
@@ -261,7 +261,7 @@ export const GearEntryBody = memo(function GearEntryBody({
   idLookup?: ReadonlyMap<string, string>;
 }) {
   return (
-    <div className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+    <div className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <span>
           <strong className="font-semibold text-[var(--text-primary)]">Base: </strong>
@@ -306,7 +306,7 @@ export const AchievementEntryBody = memo(function AchievementEntryBody({
   const realCondition = achievement.conditionReal ?? achievement.conditionSafe;
 
   return (
-    <div className="space-y-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+    <div className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div>
         <strong className="font-semibold text-[var(--text-primary)]">Condition: </strong>
         <SpoilerRevealTitle

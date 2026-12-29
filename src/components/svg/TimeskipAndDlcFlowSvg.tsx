@@ -43,16 +43,16 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
           <text x="146" y="58" textAnchor="middle" fill="var(--accent-ember-ink)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
             ACT I · PRE-TIMESKIP (#1–#25)
           </text>
-          <text x="28" y="88" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="700">
+          <text x="28" y="88" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="13" fontWeight="700">
             HARD CUTOFF BEFORE #26
           </text>
-          <text x="28" y="108" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="28" y="108" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • All 18 Pre-Timeskip Side Quests
           </text>
-          <text x="28" y="126" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="28" y="126" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • 6 Hideaway, 5 Rosaria, 7 Sanbreque
           </text>
-          <text x="28" y="148" fill="var(--accent-ember-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="28" y="148" fill="var(--accent-ember-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             Expire at #26 The Crystals’ Curse
           </text>
 
@@ -66,16 +66,16 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
           <text x="444" y="58" textAnchor="middle" fill="var(--accent-gold-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
             ACTS II–III · POST-TIMESKIP (#27–#67)
           </text>
-          <text x="320" y="88" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="700">
+          <text x="320" y="88" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="13" fontWeight="700">
             No Quest Cutoffs (Watch Sell Traps)
           </text>
-          <text x="320" y="108" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="320" y="108" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • 58 Side Quests · 32 Marks · 7 Trials
           </text>
-          <text x="320" y="126" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="320" y="126" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • 22 Curiosities · 2,850 Renown Cap
           </text>
-          <text x="320" y="148" fill="var(--accent-gold-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="320" y="148" fill="var(--accent-gold-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             Forge Gotterdammerung FIRST (3 Ori.)
           </text>
 
@@ -89,16 +89,16 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
           <text x="746" y="58" textAnchor="middle" fill="var(--accent-aether-ink)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
             #67 ORIGIN GATE · EXPANSIONS
           </text>
-          <text x="624" y="88" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="700">
+          <text x="624" y="88" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="13" fontWeight="700">
             Req: Where There’s a Will + Priceless
           </text>
-          <text x="624" y="108" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="624" y="108" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • Echoes: 6 Fallen Bits + Omega Weapon
           </text>
-          <text x="624" y="126" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="624" y="126" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • Rising Tide: 11 Quests + 8th Trial
           </text>
-          <text x="624" y="148" fill="var(--accent-aether-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="624" y="148" fill="var(--accent-aether-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             Lv. Cap: 50 → 55 (Echoes) → 60 (Tide)
           </text>
 
@@ -112,16 +112,16 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
           <text x="1028" y="58" textAnchor="middle" fill="var(--accent-gold-ink)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
             CLEAR SAVE &amp; NG+ FF MODE
           </text>
-          <text x="924" y="88" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="700">
+          <text x="924" y="88" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="13" fontWeight="700">
             Lv. 110 · Kairos Gate · 69/69
           </text>
-          <text x="924" y="108" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="924" y="108" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • Arete Stone: 9th Eikon &amp; Kairos
           </text>
-          <text x="924" y="126" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="924" y="126" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             • +1 Relics &amp; Ultima Weapon
           </text>
-          <text x="924" y="148" fill="var(--accent-gold-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="924" y="148" fill="var(--accent-gold-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
             Original Sin (750 ATK / 750 STG)
           </text>
 
@@ -130,10 +130,10 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
           <text x="30" y="208" fill="var(--accent-gold-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
             STAGE REPLAY &amp; CHARON SAFETY NET
           </text>
-          <text x="30" y="228" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.8">
+          <text x="30" y="228" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             Missed stage coffers (incl. all 6 Sagespire Fallen Bits) stay recoverable via Stage Replay.
           </text>
-          <text x="30" y="245" fill="var(--text-muted)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="30" y="246" fill="var(--text-muted)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             Orchestrion Rolls from closed town shops automatically move to Charon’s Toll.
           </text>
 
@@ -141,10 +141,10 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
           <text x="600" y="208" fill="var(--accent-ember-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
             FATAL SELL TRAPS — NEVER SELL UNIQUE FORGE ITEMS
           </text>
-          <text x="600" y="228" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="10.8">
+          <text x="600" y="228" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             Keep Ragnarok, Orichalcum (6 Base / 8 w/ Tide), Darksteel (2), Primitive Battlehorn (1),
           </text>
-          <text x="600" y="245" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="600" y="246" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             Fallen Enforcer, Omega Nodule, all Eikon Swords, Utterance of Creation &amp; Opportunity.
           </text>
         </g>

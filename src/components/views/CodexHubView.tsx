@@ -16,6 +16,7 @@ import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
+import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
 import { TimeskipAndDlcFlowSvg } from '../svg/TimeskipAndDlcFlowSvg';
 import { ValistheaRealmBanner } from '../svg/ValistheaRealmBanner';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -174,14 +175,14 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
         aria-label="Reading position and Point of No Return alert"
         className="xvi-grimoire xvi-ember-rule overflow-hidden"
       >
-        <div className="relative h-28 w-full overflow-hidden border-b border-[var(--border-gilded)] sm:h-32">
+        <div className="relative h-36 w-full overflow-hidden border-b border-[var(--border-gilded)] sm:h-36">
           <ValistheaRealmBanner act={resumeTarget.act} />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-transparent" />
           <div className="absolute bottom-2.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
-            <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
+            <span className="xvi-badge-gold px-2.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
               {resumeTarget.meta.actCode} · {resumeTarget.meta.questSpan}
             </span>
-            <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span className="xvi-badge-neutral px-2 py-0.5 text-xs font-medium">
               {resumeTarget.meta.realms}
             </span>
           </div>
@@ -190,21 +191,21 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
         <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
           {/* Continue / Begin Chronicle */}
           <div className="space-y-3">
-            <p className="font-crest text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
+            <p className="xvi-rubric-kicker font-crest text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
               {resumeTarget.mode === 'begin'
                 ? 'Start the Chronicle'
                 : resumeTarget.mode === 'bookmark'
                   ? `Bookmarked Reading Position · Step ${resumeTarget.stepIndex} of ${resumeTarget.meta.stepCount}`
                   : `Continue Your Playthrough · Step ${resumeTarget.stepIndex} of ${resumeTarget.meta.stepCount}`}
             </p>
-            <h2 className="font-grimoire text-2xl font-bold leading-tight text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="font-crest text-xl font-bold leading-snug tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               <SpoilerRevealTitle
                 safeText={resumeTarget.meta.safeTitle}
                 realText={resumeTarget.meta.realTitle}
                 itemLabel={resumeTarget.meta.actCode}
               />
             </h2>
-            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="text-base leading-relaxed text-[var(--text-secondary)]">
               <SpoilerText text={resumeTarget.meta.summary} />
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -246,7 +247,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)]">
                   Only Point of No Return — Before Drake’s Head (#26)
                 </p>
-                <p className="text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                   Departing for Drake’s Head in{' '}
                   <strong>#26 The Crystals’ Curse</strong> triggers a five-year timeskip that
                   permanently expires{' '}
@@ -257,18 +258,18 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
               </div>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-primary)]">
                 <span>Pre-Timeskip Expiring Quests</span>
-                <span className="tabular-nums text-[var(--accent-ember-strong)]">
+                <span className="xvi-num text-xs text-[var(--accent-ember-strong)]">
                   {summary.preTimeskipDone} / {summary.preTimeskipTotal} cleared
                 </span>
               </div>
-              <progress
+              <IlluminatedProgressRule
                 value={summary.preTimeskipDone}
                 max={summary.preTimeskipTotal}
-                aria-label={`Pre-Timeskip expiring quests completed: ${summary.preTimeskipDone} of ${summary.preTimeskipTotal}`}
-                className="xvi-progress xvi-progress-ember"
+                variant="ember"
+                ariaLabel={`Pre-Timeskip expiring quests completed: ${summary.preTimeskipDone} of ${summary.preTimeskipTotal}`}
               />
             </div>
 
@@ -303,14 +304,14 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
         <div className="min-w-0 space-y-6">
           {/* Seven-Act Illuminated Chronicle Ledger */}
           <section className="xvi-grimoire p-4 sm:p-5" aria-labelledby="hub-acts-heading">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+            <div className="xvi-rubric-divider mb-3.5 flex flex-wrap items-baseline justify-between gap-2 pb-2.5">
               <h2
                 id="hub-acts-heading"
-                className="font-grimoire text-2xl font-bold text-[var(--text-primary)]"
+                className="xvi-rubric-kicker font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-xl"
               >
                 Seven-Act Play-Along Chronicle
               </h2>
-              <span className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+              <span className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                 Base + Echoes + Rising Tide + NG+ FF
               </span>
             </div>
@@ -356,16 +357,16 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
 
                       <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+                          <span className="xvi-num text-xs text-[var(--text-secondary)]">
                             {done} / {meta.stepCount} steps
                           </span>
                         </div>
-                        <div className="w-24">
-                          <progress
+                        <div className="w-28">
+                          <IlluminatedProgressRule
                             value={done}
                             max={meta.stepCount}
-                            aria-label={`${meta.actCode} completion: ${done} of ${meta.stepCount} steps`}
-                            className="xvi-progress"
+                            compact
+                            ariaLabel={`${meta.actCode} completion: ${done} of ${meta.stepCount} steps`}
                           />
                         </div>
                         <button
@@ -387,10 +388,10 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
 
           {/* Valisthea Field Primer (WAI-ARIA Tablist) */}
           <section className="xvi-grimoire p-4 sm:p-5" aria-labelledby="hub-primer-heading">
-            <div className="mb-3 border-b border-[var(--border-subtle)] pb-2.5">
+            <div className="xvi-rubric-divider mb-3.5 pb-2.5">
               <h2
                 id="hub-primer-heading"
-                className="font-grimoire text-2xl font-bold text-[var(--text-primary)]"
+                className="xvi-rubric-kicker font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-xl"
               >
                 Harpocrates’ Field Primer
               </h2>
@@ -452,7 +453,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 ))}
               </ul>
               {primer.warning && (
-                <div className="callout-gold flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]">
+                <div className="callout-gold flex items-start gap-2.5 p-3.5 text-sm leading-relaxed text-[var(--text-primary)]">
                   <ShieldAlert
                     className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
                     aria-hidden="true"
@@ -481,22 +482,22 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
         <aside aria-label="Codex Ledger, Platform, and Watchlist" className="min-w-0 space-y-5">
           {/* Codex Ledger (compact ruled table — zero duplicate stat grids!) */}
           <section className="xvi-grimoire p-4" aria-labelledby="hub-ledger-heading">
-            <div className="mb-2.5 flex items-baseline justify-between border-b border-[var(--border-subtle)] pb-2">
+            <div className="xvi-rubric-divider mb-3 flex items-baseline justify-between pb-2">
               <h2
                 id="hub-ledger-heading"
-                className="font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]"
+                className="xvi-rubric-kicker font-crest text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]"
               >
                 Codex Ledger
               </h2>
-              <span className="font-crest text-sm font-bold tabular-nums text-[var(--text-primary)]">
+              <span className="xvi-num text-sm text-[var(--text-primary)]">
                 {summary.overallPercent}%
               </span>
             </div>
-            <progress
+            <IlluminatedProgressRule
               value={summary.overallDone}
               max={summary.overallTotal}
-              aria-label={`Overall guide completion: ${summary.overallPercent} percent`}
-              className="xvi-progress mb-3"
+              ariaLabel={`Overall guide completion: ${summary.overallPercent} percent`}
+              className="mb-3"
             />
             <ul className="divide-y divide-[var(--border-subtle)] text-xs">
               {ledgerRows.map((row) => (
@@ -510,7 +511,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                       {row.label}
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+                      <span className="xvi-num text-[12px] text-[var(--text-primary)]">
                         {row.value}
                       </span>
                       {row.note && (
@@ -558,15 +559,15 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
 
           {/* Critical Cutoff & Crafting-Trap Watchlist */}
           <section className="xvi-grimoire p-4" aria-labelledby="hub-watchlist-heading">
-            <div className="mb-2.5 flex items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+            <div className="xvi-rubric-divider mb-3 flex items-baseline justify-between gap-2 pb-2">
               <h2
                 id="hub-watchlist-heading"
-                className="font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-ember-strong)]"
+                className="xvi-rubric-kicker font-crest text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-ember-strong)]"
               >
                 Cutoff &amp; Trap Watchlist
               </h2>
-              <span className="text-xs font-semibold tabular-nums text-[var(--text-muted)]">
-                {reviewedCount} / {CRITICAL_CUTOFF_WATCHLIST.length} reviewed
+              <span className="xvi-num text-[11px] text-[var(--text-muted)]">
+                {reviewedCount} / {CRITICAL_CUTOFF_WATCHLIST.length}
               </span>
             </div>
             <ul className="divide-y divide-[var(--border-subtle)]">

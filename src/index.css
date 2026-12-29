@@ -1,113 +1,212 @@
-@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource/cinzel/latin-600.css';
 @import '@fontsource/cinzel/latin-700.css';
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/eb-garamond/latin-400-italic.css';
+@import '@fontsource/eb-garamond/latin-500.css';
+@import '@fontsource/eb-garamond/latin-600.css';
+@import '@fontsource/eb-garamond/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* =========================================================================
-   HARPOCRATES ILLUMINATED PARCHMENT (Light Theme)
+   HARPOCRATES' ILLUMINATED PARCHMENT (Light Theme)
    WCAG 2.1 AA >= 4.5:1 text & >= 3.0:1 interactive control borders
    ========================================================================= */
 :root {
   color-scheme: light;
-  --bg-ground: #f3ece0;
-  --bg-header: #e8decb;
-  --bg-surface: #ffffff;
-  --bg-elevated: #eee6d6;
-  --bg-inset: #e4d9c5;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-primary: #1c1613;      /* 17.9:1 on #fff */
-  --text-secondary: #3b3029;    /* 12.6:1 on #fff */
-  --text-muted: #57493e;        /* 8.3:1 on #fff; 5.95:1 on #e4d9c5 */
+  --bg-ground: #f3ebd9;
+  --bg-header: #e7dbc2;
+  --bg-surface: #fbf7ee;
+  --bg-elevated: #efe5ce;
+  --bg-inset: #e6d9be;
 
-  --border-subtle: #c8ba9f;
-  --border-control: #6b5c46;    /* >= 4.5:1 on #fff / #eee6d6 (WCAG 1.4.11) */
-  --border-gilded: #7a5410;     /* >= 4.5:1 on #e4d9c5 */
+  --text-primary: #1f1812;          /* 16.4:1 on #fbf7ee */
+  --text-secondary: #3d3024;        /* 11.9:1 on #fbf7ee */
+  --text-muted: #5c4b3a;            /* 7.8:1 on #fbf7ee; 5.96:1 on #e6d9be */
 
-  --accent-ember: #be123c;
-  --accent-ember-strong: #9f1239;   /* 8.0:1 on #fff; 6.8:1 on #fce8ee */
-  --accent-ember-soft: #fce8ee;
-  --accent-ember-ink: #ffffff;      /* 6.29:1 on #be123c */
+  --border-subtle: #c8b694;
+  --border-control: #6d5a42;        /* 5.25:1 on #efe5ce (WCAG 1.4.11) */
+  --border-gilded: #8b5e1a;         /* 5.29:1 on #fbf7ee; 4.05:1 on #e6d9be */
 
-  --accent-gold: #85590d;
-  --accent-gold-strong: #6d4607;    /* 7.3:1 on #f7ecd5 */
-  --accent-gold-soft: #f7ecd5;
-  --accent-gold-ink: #ffffff;       /* 5.84:1 on #85590d */
+  /* Book-Plate Folio Double-Rule & Engraved Corner Ticks */
+  --folio-outer-rule: #9c7a42;
+  --folio-gap: #fbf7ee;
+  --folio-inner-rule: rgba(139, 94, 26, 0.34);
+  --folio-tick: #8b5e1a;
+  --folio-shadow: rgba(31, 24, 18, 0.11);
 
-  --accent-aether: #6d28d9;
-  --accent-aether-strong: #5b21b6;  /* 8.4:1 on #fff */
-  --accent-aether-soft: #ede9fe;
-  --accent-aether-ink: #ffffff;     /* 7.05:1 on #6d28d9 */
+  --accent-ember: #991b1b;
+  --accent-ember-strong: #8c1616;   /* 8.76:1 on #fbf7ee; 7.75:1 on #fae5e2 */
+  --accent-ember-soft: #fae5e2;
+  --accent-ember-ink: #fffaf8;      /* 8.03:1 on #991b1b */
 
-  --accent-emerald-strong: #065f46;
-  --accent-emerald-soft: #d1fae5;
+  --accent-gold: #8b5e1a;
+  --accent-gold-strong: #6e470e;    /* 7.64:1 on #fbf7ee; 6.73:1 on #f5e8cc */
+  --accent-gold-soft: #f5e8cc;
+  --accent-gold-ink: #fffcf5;       /* 5.52:1 on #8b5e1a */
 
-  --scrim: rgba(16, 12, 10, 0.74);
-  --xvi-header-height: 116px;
+  --accent-aether: #5b21b6;
+  --accent-aether-strong: #4c1d95;  /* 9.07:1 on #ece7fb */
+  --accent-aether-soft: #ece7fb;
+  --accent-aether-ink: #ffffff;     /* 8.5:1 on #5b21b6 */
+
+  --accent-emerald-strong: #064e3b; /* 7.74:1 on #cfece0 */
+  --accent-emerald-soft: #cfece0;
+
+  /* Wax-Seal & Hammered Bronze Plate Surfaces */
+  --seal-bg-top: #a61e1e;
+  --seal-bg-bot: #7f1414;
+  --seal-border: #631010;
+  --seal-ink: #fffaf5;              /* 8.01:1 – 10.06:1 */
+  --seal-inner-glint: rgba(255, 244, 232, 0.28);
+
+  --plate-gold-top: #f7e9c7;
+  --plate-gold-bot: #e8cf99;
+  --plate-gold-ink: #4e3006;        /* 8.19:1 – 9.80:1 */
+  --plate-gold-glint: rgba(255, 252, 242, 0.85);
+
+  --plate-aether-top: #efeafc;
+  --plate-aether-bot: #dfd5fa;
+  --plate-aether-ink: #3b1478;      /* 10.50:1 */
+
+  --plate-emerald-top: #daf4e9;
+  --plate-emerald-bot: #c3e8d9;
+  --plate-emerald-ink: #064e3b;     /* 7.74:1 */
+
+  /* Illuminated Progress Rule Stops */
+  --progress-gilded-start: #991b1b;
+  --progress-gilded-mid: #8b5e1a;
+  --progress-gilded-end: #966418;
+  --progress-ember-start: #7f1414;
+  --progress-ember-mid: #991b1b;
+  --progress-ember-end: #c42828;
+  --progress-sheen: rgba(255, 250, 235, 0.45);
+  --progress-core: #fbf7ee;
+
+  --scrim: rgba(22, 16, 11, 0.74);
+  --xvi-header-height: 118px;
 }
 
 /* =========================================================================
-   OBSIDIAN & EMBER GRIMOIRE (Dark Theme — Default)
+   CANDLELIT HIDEAWAY OBSIDIAN VELLUM (Dark Theme — Default)
    ========================================================================= */
 .dark {
   color-scheme: dark;
-  --bg-ground: #0d0b0a;
-  --bg-header: #130f0d;
-  --bg-surface: #171210;
-  --bg-elevated: #211b17;
+  --bg-ground: #0c0a09;
+  --bg-header: #120e0c;
+  --bg-surface: #161210;
+  --bg-elevated: #201a16;
   --bg-inset: #100d0b;
 
-  --text-primary: #f6efe6;      /* 16.5:1 on #171210 */
-  --text-secondary: #d5c9ba;    /* 11.4:1 on #171210 */
-  --text-muted: #a69887;        /* 6.6:1 on #171210; 5.9:1 on #211b17 */
+  --text-primary: #efe6d5;          /* 15.02:1 on #161210 */
+  --text-secondary: #d5c7b2;        /* 11.21:1 on #161210 */
+  --text-muted: #ab9c86;            /* 6.94:1 on #161210; 6.42:1 on #201a16 */
 
-  --border-subtle: #352b24;
-  --border-control: #7c6850;    /* >= 3.55:1 on #171210 / #211b17 */
-  --border-gilded: #9c742c;     /* >= 4.2:1 on #100d0b */
+  --border-subtle: #3a2e25;
+  --border-control: #836f54;        /* 3.58:1 on #201a16 (WCAG 1.4.11) */
+  --border-gilded: #a67f36;         /* 5.06:1 on #161210 */
 
-  --accent-ember: #be123c;
-  --accent-ember-strong: #fb7185;   /* 6.3:1 on #171210 */
-  --accent-ember-soft: rgba(190, 18, 60, 0.2);
-  --accent-ember-ink: #fff5f7;      /* 5.88:1 on #be123c */
+  /* Book-Plate Folio Double-Rule & Engraved Corner Ticks */
+  --folio-outer-rule: #7d643d;      /* 3.33:1 on #161210; 3.54:1 on #0c0a09 */
+  --folio-gap: #161210;
+  --folio-inner-rule: rgba(207, 163, 85, 0.30);
+  --folio-tick: #cfa355;
+  --folio-shadow: rgba(0, 0, 0, 0.56);
 
-  --accent-gold: #d4a246;
-  --accent-gold-strong: #f0c46c;    /* 10.6:1 on #171210 */
-  --accent-gold-soft: rgba(212, 162, 70, 0.16);
-  --accent-gold-ink: #110d0a;       /* 8.6:1 on #d4a246 */
+  --accent-ember: #dc2626;          /* Ifrit ember crimson: 3.56:1 on #201a16 */
+  --accent-ember-strong: #fb7f7f;   /* 7.49:1 on #161210; 6.22:1 on ember-soft */
+  --accent-ember-soft: rgba(220, 38, 38, 0.21);
+  --accent-ember-ink: #fffaf8;      /* 4.66:1 on #dc2626 */
+
+  --accent-gold: #cfa355;
+  --accent-gold-strong: #ebc578;    /* 11.34:1 on #161210; 8.65:1 on gold-soft */
+  --accent-gold-soft: rgba(207, 163, 85, 0.16);
+  --accent-gold-ink: #140f0a;       /* 8.18:1 on #cfa355 */
 
   --accent-aether: #7c3aed;
-  --accent-aether-strong: #c4b5fd;  /* 9.9:1 on #171210 */
-  --accent-aether-soft: rgba(124, 58, 237, 0.2);
-  --accent-aether-ink: #ffffff;     /* 5.7:1 on #7c3aed */
+  --accent-aether-strong: #c4b5fd;  /* 8.49:1 on aether-soft */
+  --accent-aether-soft: rgba(124, 58, 237, 0.22);
+  --accent-aether-ink: #ffffff;
 
-  --accent-emerald-strong: #34d399;
-  --accent-emerald-soft: rgba(16, 185, 129, 0.16);
+  --accent-emerald-strong: #34d399; /* 7.64:1 on emerald-soft */
+  --accent-emerald-soft: rgba(16, 185, 129, 0.18);
 
-  --scrim: rgba(7, 5, 4, 0.84);
+  /* Wax-Seal & Hammered Bronze Plate Surfaces */
+  --seal-bg-top: #8a1616;
+  --seal-bg-bot: #560d0d;
+  --seal-border: #dc2626;
+  --seal-ink: #ffe4e1;              /* 8.66:1 – 12.21:1 */
+  --seal-inner-glint: rgba(255, 228, 225, 0.22);
+
+  --plate-gold-top: rgba(207, 163, 85, 0.24);
+  --plate-gold-bot: rgba(139, 94, 26, 0.30);
+  --plate-gold-ink: #f2cf84;        /* 8.32:1 – 9.60:1 */
+  --plate-gold-glint: rgba(242, 207, 132, 0.28);
+
+  --plate-aether-top: rgba(124, 58, 237, 0.26);
+  --plate-aether-bot: rgba(88, 28, 135, 0.34);
+  --plate-aether-ink: #ddd0ff;      /* 10.63:1 */
+
+  --plate-emerald-top: rgba(16, 185, 129, 0.22);
+  --plate-emerald-bot: rgba(6, 95, 70, 0.30);
+  --plate-emerald-ink: #6ee7b7;     /* 8.98:1 */
+
+  /* Illuminated Progress Rule Stops */
+  --progress-gilded-start: #dc2626;
+  --progress-gilded-mid: #cfa355;
+  --progress-gilded-end: #f0cf85;
+  --progress-ember-start: #dc2626;
+  --progress-ember-mid: #ef4444;
+  --progress-ember-end: #f87171;
+  --progress-sheen: rgba(255, 245, 220, 0.42);
+  --progress-core: #161210;
+
+  --scrim: rgba(6, 4, 3, 0.86);
 }
 
 html {
   background-color: var(--bg-ground);
   color: var(--text-primary);
-  scroll-padding-top: calc(var(--xvi-header-height, 116px) + 18px);
+  scroll-padding-top: calc(var(--xvi-header-height, 118px) + 18px);
 }
 
 body {
   background-color: var(--bg-ground);
   color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(251, 247, 238, 0.65) 0%, transparent 56%),
+    radial-gradient(circle at 12% 14%, rgba(153, 27, 27, 0.045) 0%, transparent 40%),
+    radial-gradient(circle at 88% 10%, rgba(139, 94, 26, 0.06) 0%, transparent 38%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 31px,
+      rgba(139, 94, 26, 0.045) 31px 32px
+    );
 }
 
 .dark body {
   background-image:
-    radial-gradient(circle at 14% 10%, rgba(190, 18, 60, 0.12) 0%, transparent 42%),
-    radial-gradient(circle at 86% 6%, rgba(212, 162, 70, 0.08) 0%, transparent 36%);
+    radial-gradient(circle at 14% 8%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 86% 6%, rgba(207, 163, 85, 0.09) 0%, transparent 36%),
+    radial-gradient(ellipse at 50% 100%, rgba(139, 94, 26, 0.06) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 31px,
+      rgba(207, 163, 85, 0.025) 31px 32px
+    );
 }
 
 select option {
@@ -128,16 +227,45 @@ iframe[src*='/__/auth/iframe'] {
   border: 0;
 }
 
-/* Engraved Valisthean Grimoire Plates — zero backdrop-filter */
+@layer components {
+/* =========================================================================
+   SHARP BOOK-PLATE FOLIOS (2px corners, Inset Engraved Double Borders
+   & 4-Corner Brass Registration Cross Ticks — pure CSS, zero inline styles)
+   ========================================================================= */
 .xvi-grimoire {
+  position: relative;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--folio-outer-rule);
   border-radius: 2px;
   box-shadow:
-    inset 0 0 0 1px rgba(212, 162, 70, 0.08),
-    0 2px 10px rgba(0, 0, 0, 0.14);
+    inset 0 0 0 3px var(--folio-gap),
+    inset 0 0 0 4px var(--folio-inner-rule),
+    0 4px 16px var(--folio-shadow);
 }
 
+.xvi-grimoire::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 2px;
+  background:
+    /* Top-left engraved cross tick */
+    linear-gradient(var(--folio-tick), var(--folio-tick)) left 2px top 4px / 11px 1px no-repeat,
+    linear-gradient(var(--folio-tick), var(--folio-tick)) left 4px top 2px / 1px 11px no-repeat,
+    /* Top-right engraved cross tick */
+    linear-gradient(var(--folio-tick), var(--folio-tick)) right 2px top 4px / 11px 1px no-repeat,
+    linear-gradient(var(--folio-tick), var(--folio-tick)) right 4px top 2px / 1px 11px no-repeat,
+    /* Bottom-left engraved cross tick */
+    linear-gradient(var(--folio-tick), var(--folio-tick)) left 2px bottom 4px / 11px 1px no-repeat,
+    linear-gradient(var(--folio-tick), var(--folio-tick)) left 4px bottom 2px / 1px 11px no-repeat,
+    /* Bottom-right engraved cross tick */
+    linear-gradient(var(--folio-tick), var(--folio-tick)) right 2px bottom 4px / 11px 1px no-repeat,
+    linear-gradient(var(--folio-tick), var(--folio-tick)) right 4px bottom 2px / 1px 11px no-repeat;
+}
+
+/* Rubricated Top Illuminated Rule */
 .xvi-ember-rule {
   position: relative;
 }
@@ -149,24 +277,88 @@ iframe[src*='/__/auth/iframe'] {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-ember), var(--accent-gold), var(--accent-aether));
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    var(--accent-ember) 0%,
+    var(--accent-gold) 48%,
+    var(--accent-gold-strong) 52%,
+    var(--accent-ember) 100%
+  );
   pointer-events: none;
 }
 
-.xvi-seal-cta {
-  background-color: var(--accent-gold);
-  color: var(--accent-gold-ink);
-  font-family: 'Cinzel', Georgia, serif;
+/* Rubricated Chapter Heading Divider & Fleuron Kicker */
+.xvi-rubric-divider {
+  border-bottom: 1px solid var(--border-gilded);
+  box-shadow:
+    0 3px 0 -2px var(--bg-surface),
+    0 4px 0 -2px var(--folio-inner-rule);
+}
+
+.xvi-rubric-kicker::before {
+  content: '❖ ';
+  color: var(--accent-ember-strong);
+  font-size: 0.85em;
+}
+
+/* Numeric Ledger Utility (JetBrains Mono for Renown, AP, Ranks, Levels, Gil) */
+.xvi-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* =========================================================================
+   HUB BACK-LINK & HERALDIC CONTROLS
+   ========================================================================= */
+.xvi-hub-link {
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  background-color: var(--bg-elevated);
+  color: var(--accent-gold-strong);
+  border: 1px solid var(--border-gilded);
+  border-radius: 2px;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-decoration: none;
+  box-shadow:
+    inset 0 0 0 2px var(--bg-header),
+    inset 0 0 0 3px var(--folio-inner-rule);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.xvi-hub-link:hover {
+  background-color: var(--accent-gold-soft);
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+}
+
+.xvi-hub-link:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.xvi-seal-cta {
+  background: linear-gradient(180deg, var(--accent-gold) 0%, var(--border-gilded) 100%);
+  color: var(--accent-gold-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   border: 1px solid var(--border-gilded);
   border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.25);
   transition: filter 140ms ease;
 }
 
 .xvi-seal-cta:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.09);
 }
 
 .xvi-control {
@@ -174,6 +366,7 @@ iframe[src*='/__/auth/iframe'] {
   color: var(--text-primary);
   border: 1px solid var(--border-control);
   border-radius: 2px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
 }
 
 .xvi-control::placeholder {
@@ -186,57 +379,69 @@ iframe[src*='/__/auth/iframe'] {
   color: var(--text-primary);
   border: 1px solid var(--border-control);
   border-radius: 2px;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .xvi-btn-ghost:hover {
   border-color: var(--accent-gold);
+  background-color: var(--accent-gold-soft);
 }
 
 .xvi-btn-active {
-  background-color: var(--accent-ember);
-  color: var(--accent-ember-ink);
-  border: 1px solid var(--accent-ember);
+  background: linear-gradient(180deg, var(--seal-bg-top) 0%, var(--seal-bg-bot) 100%);
+  color: var(--seal-ink);
+  border: 1px solid var(--seal-border);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--seal-inner-glint);
 }
 
-/* Semantic Callouts */
+/* =========================================================================
+   ILLUMINATED SEMANTIC CALLOUTS
+   ========================================================================= */
 .callout-ember {
   background-color: var(--accent-ember-soft);
   border: 1px solid var(--accent-ember-strong);
-  border-left-width: 4px;
+  border-left: 4px solid var(--accent-ember);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 2px transparent;
 }
 
 .callout-gold {
   background-color: var(--accent-gold-soft);
   border: 1px solid var(--border-gilded);
-  border-left-width: 4px;
+  border-left: 4px solid var(--accent-gold);
   border-radius: 2px;
 }
 
 .callout-aether {
   background-color: var(--accent-aether-soft);
   border: 1px solid var(--accent-aether);
-  border-left-width: 4px;
+  border-left: 4px solid var(--accent-aether);
   border-radius: 2px;
 }
 
-/* Bound Medieval Field Guide Surfaces */
+/* =========================================================================
+   BOUND TOME SPINE & CHAPTER RAIL
+   ========================================================================= */
 .xvi-masthead {
   background-color: var(--bg-header);
   border-bottom: 1px solid var(--border-gilded);
+  box-shadow:
+    inset 0 -3px 0 -2px var(--folio-inner-rule),
+    0 4px 14px var(--folio-shadow);
 }
 
 .xvi-chapter-rail {
   background-color: var(--bg-surface);
+  border-top: 1px solid var(--folio-inner-rule);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .xvi-chapter-tab {
   position: relative;
   color: var(--text-secondary);
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
@@ -248,20 +453,25 @@ iframe[src*='/__/auth/iframe'] {
 .xvi-chapter-tab-active {
   color: var(--text-primary);
   background-color: var(--accent-gold-soft);
-  border-bottom-color: var(--accent-ember-strong);
+  border-bottom-color: var(--accent-ember);
 }
 
 .xvi-marginalia {
   background-color: var(--bg-inset);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--border-gilded);
+  border: 1px solid var(--folio-outer-rule);
+  border-left: 4px solid var(--border-gilded);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 2px var(--bg-inset), inset 0 0 0 3px var(--folio-inner-rule);
 }
 
 .xvi-disclosure {
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
   background-color: var(--bg-elevated);
+}
+
+.xvi-disclosure[open] {
+  border-color: var(--folio-outer-rule);
 }
 
 .xvi-disclosure > summary {
@@ -282,74 +492,81 @@ iframe[src*='/__/auth/iframe'] {
   transform: rotate(180deg);
 }
 
-/* Strict-CSP Progress Bars (native <progress>, zero inline style attributes) */
-.xvi-progress {
-  display: block;
-  width: 100%;
-  height: 7px;
-  appearance: none;
-  -webkit-appearance: none;
-  border: 1px solid var(--border-control);
+/* Engraved Wax Check Seal */
+.xvi-check-seal {
   border-radius: 1px;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.xvi-check-seal-checked {
+  background: linear-gradient(180deg, var(--seal-bg-top) 0%, var(--seal-bg-bot) 100%);
+  color: var(--seal-ink);
+  border-color: var(--seal-border);
+  box-shadow: inset 0 0 0 1px var(--seal-inner-glint);
+}
+
+.xvi-check-seal-empty {
   background-color: var(--bg-inset);
-  overflow: hidden;
+  color: transparent;
+  border-color: var(--border-control);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
 }
 
-.xvi-progress::-webkit-progress-bar {
-  background-color: var(--bg-inset);
-}
-
-.xvi-progress::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--accent-ember), var(--accent-gold));
-}
-
-.xvi-progress::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--accent-ember), var(--accent-gold));
-}
-
-.xvi-progress-ember::-webkit-progress-value {
-  background-color: var(--accent-ember);
-}
-
-.xvi-progress-ember::-moz-progress-bar {
-  background-color: var(--accent-ember);
-}
-
-/* AA-Verified Inked Badges (both Obsidian Dark & Illuminated Parchment) */
+/* =========================================================================
+   WAX-SEAL CRIMSON TAGS & HAMMERED BRONZE / IRON EIKONIC PLATES (1px sharp)
+   All pairs strictly >= 7.5:1 AA contrast in both Light and Dark themes
+   ========================================================================= */
 .xvi-badge-ember {
-  background-color: var(--accent-ember-soft);
-  color: var(--accent-ember-strong);
-  border: 1px solid var(--accent-ember-strong);
+  background: linear-gradient(180deg, var(--seal-bg-top) 0%, var(--seal-bg-bot) 100%);
+  color: var(--seal-ink);
+  border: 1px solid var(--seal-border);
+  border-radius: 1px;
+  box-shadow:
+    inset 0 0 0 1px var(--seal-inner-glint),
+    0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .xvi-badge-gold {
-  background-color: var(--accent-gold-soft);
-  color: var(--accent-gold-strong);
+  background: linear-gradient(180deg, var(--plate-gold-top) 0%, var(--plate-gold-bot) 100%);
+  color: var(--plate-gold-ink);
   border: 1px solid var(--border-gilded);
+  border-radius: 1px;
+  box-shadow:
+    inset 0 1px 0 var(--plate-gold-glint),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16);
 }
 
 .xvi-badge-aether {
-  background-color: var(--accent-aether-soft);
-  color: var(--accent-aether-strong);
+  background: linear-gradient(180deg, var(--plate-aether-top) 0%, var(--plate-aether-bot) 100%);
+  color: var(--plate-aether-ink);
   border: 1px solid var(--accent-aether-strong);
+  border-radius: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .xvi-badge-emerald {
-  background-color: var(--accent-emerald-soft);
-  color: var(--accent-emerald-strong);
+  background: linear-gradient(180deg, var(--plate-emerald-top) 0%, var(--plate-emerald-bot) 100%);
+  color: var(--plate-emerald-ink);
   border: 1px solid var(--accent-emerald-strong);
+  border-radius: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .xvi-badge-neutral {
   background-color: var(--bg-inset);
   color: var(--text-secondary);
   border: 1px solid var(--border-control);
+  border-radius: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .xvi-target-highlight {
   box-shadow:
+    inset 0 0 0 3px var(--folio-gap),
+    inset 0 0 0 4px var(--accent-gold),
     0 0 0 2px var(--accent-gold),
-    0 4px 18px rgba(0, 0, 0, 0.2);
+    0 4px 20px rgba(0, 0, 0, 0.28);
 }
 
 :focus-visible {
@@ -382,14 +599,15 @@ select.xvi-control {
 }
 
 @media (forced-colors: active) {
-  .xvi-seal-cta {
+  .xvi-seal-cta,
+  .xvi-hub-link {
     border: 2px solid ButtonText;
   }
   .xvi-chapter-tab-active {
     border-bottom: 3px solid Highlight;
   }
-  .xvi-progress::-webkit-progress-value,
-  .xvi-progress::-moz-progress-bar {
-    background: Highlight;
+  .xvi-progress-fill,
+  .xvi-progress-diamond-lit {
+    fill: Highlight;
   }
 }

@@ -12,6 +12,7 @@ import type {
   OrchestrionAcquisitionType,
   OrchestrionReleaseGroup,
 } from '../../types/guide';
+import { IlluminatedProgressRule } from '../svg/IlluminatedProgressRule';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { XviCheckbox } from '../ui/XviCheckbox';
@@ -266,9 +267,9 @@ export function WallAndRollsView({
   return (
     <div className="space-y-5">
       <header className="xvi-grimoire xvi-ember-rule space-y-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="xvi-rubric-divider flex flex-wrap items-baseline justify-between gap-2 pb-3">
           <div>
-            <h2 className="font-grimoire text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h2 className="xvi-rubric-kicker font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               Wall of Memories, Renown &amp; Orchestrion Rolls
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
@@ -277,14 +278,14 @@ export function WallAndRollsView({
               Orchestrion Rolls
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold tabular-nums">
-            <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5">
+          <div className="xvi-num flex flex-wrap gap-2 text-xs">
+            <span className="xvi-badge-gold px-2 py-0.5">
               Curiosities: {curiositiesDone}/{WALL_CURIOSITIES.length}
             </span>
-            <span className="xvi-badge-aether rounded-[2px] px-2 py-0.5">
+            <span className="xvi-badge-aether px-2 py-0.5">
               Signboards: {signboardsDone}/{signboardCuriosities.length}
             </span>
-            <span className="xvi-badge-neutral rounded-[2px] px-2 py-0.5">
+            <span className="xvi-badge-neutral px-2 py-0.5">
               Rolls: {rollsDone}/{totalOrchestrionRolls}
             </span>
           </div>
@@ -338,19 +339,18 @@ export function WallAndRollsView({
           className="grid gap-6 lg:grid-cols-[276px_minmax(0,1fr)]"
         >
           <aside aria-label="Wall of Memories filters" className="min-w-0">
-            <div className="xvi-grimoire space-y-3.5 p-4 lg:sticky lg:top-[116px]">
-              <div className="space-y-1 border-b border-[var(--border-subtle)] pb-2.5 text-xs">
+            <div className="xvi-grimoire space-y-3.5 p-4 lg:sticky lg:top-[118px]">
+              <div className="space-y-1.5 border-b border-[var(--border-subtle)] pb-3 text-xs">
                 <div className="flex justify-between font-semibold text-[var(--text-primary)]">
                   <span>Base (For the Hoard)</span>
-                  <span className="tabular-nums text-[var(--accent-gold-strong)]">
+                  <span className="xvi-num text-[var(--accent-gold-strong)]">
                     {baseCuriositiesDone}/{baseCuriosities.length}
                   </span>
                 </div>
-                <progress
+                <IlluminatedProgressRule
                   value={baseCuriositiesDone}
                   max={baseCuriosities.length}
-                  aria-label={`Base curiosities collected: ${baseCuriositiesDone} of ${baseCuriosities.length}`}
-                  className="xvi-progress"
+                  ariaLabel={`Base curiosities collected: ${baseCuriositiesDone} of ${baseCuriosities.length}`}
                 />
               </div>
 
@@ -537,7 +537,7 @@ export function WallAndRollsView({
                     <div className="min-w-0 flex-1 pt-1.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`rounded-[2px] px-2 py-0.5 font-crest text-[11px] font-bold uppercase ${
+                          className={`xvi-num px-2 py-0.5 text-[11px] uppercase ${
                             tier.highlight ? 'xvi-badge-gold' : 'xvi-badge-neutral'
                           }`}
                         >
@@ -553,7 +553,7 @@ export function WallAndRollsView({
                           {tier.donationName}
                         </h3>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                         <SpoilerText text={tier.rewards} />
                       </p>
                     </div>
@@ -576,7 +576,7 @@ export function WallAndRollsView({
           <section
             id="orchestrion-rolls"
             tabIndex={-1}
-            className="callout-gold flex items-start gap-2.5 p-4 text-xs leading-relaxed text-[var(--text-primary)] sm:text-[13px]"
+            className="callout-gold flex items-start gap-2.5 p-4 text-sm leading-relaxed text-[var(--text-primary)]"
           >
             <ShieldCheck
               className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]"
@@ -672,21 +672,21 @@ export function WallAndRollsView({
 
           {/* COMPLETE 77 ORCHESTRION ROLLS LEDGER */}
           <section aria-labelledby="all-orchestrion-rolls-heading" className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-gilded)] pb-1.5">
+            <div className="xvi-rubric-divider flex flex-wrap items-center justify-between gap-2 pb-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3
                   id="all-orchestrion-rolls-heading"
-                  className="font-grimoire text-xl font-bold text-[var(--text-primary)] sm:text-2xl"
+                  className="xvi-rubric-kicker font-crest text-base font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-lg"
                 >
                   All {ORCHESTRION_ROLLS.length} Orchestrion Rolls
                 </h3>
-                <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 text-xs font-semibold tabular-nums">
-                  Collected: {rollsDone} / {ORCHESTRION_ROLLS.length}
+                <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-xs">
+                  {rollsDone} / {ORCHESTRION_ROLLS.length}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-semibold tabular-nums text-[var(--text-muted)]">
-                  Showing {filteredRolls.length} of {ORCHESTRION_ROLLS.length}
+                <span className="xvi-num text-[var(--text-muted)]">
+                  Showing {filteredRolls.length} / {ORCHESTRION_ROLLS.length}
                 </span>
                 {(query || rollGroupFilter !== 'all' || rollAcqFilter !== 'all') && (
                   <button
@@ -729,7 +729,7 @@ export function WallAndRollsView({
                       <div className="grid min-w-0 flex-1 gap-2 pt-1.5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center">
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-crest text-[11px] font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                            <span className="xvi-num text-[11px] text-[var(--accent-gold-strong)]">
                               #{String(roll.number).padStart(2, '0')}
                             </span>
                             <h4
@@ -754,7 +754,7 @@ export function WallAndRollsView({
                               {roll.acquisitionType}
                             </span>
                             {roll.price && (
-                              <span className="xvi-badge-gold rounded-[2px] px-1.5 py-0.5 tabular-nums">
+                              <span className="xvi-badge-gold xvi-num px-1.5 py-0.5">
                                 {roll.price}
                               </span>
                             )}
@@ -811,11 +811,11 @@ export function WallAndRollsView({
                         {group.releaseGroup}
                       </h4>
                     </div>
-                    <span className="xvi-badge-gold rounded-[2px] px-2 py-0.5 font-crest text-xs font-bold tabular-nums">
+                    <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-xs">
                       {group.count} {group.count === 1 ? 'Roll' : 'Rolls'}
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     <SpoilerText text={group.summary} />
                   </p>
                   <p className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">

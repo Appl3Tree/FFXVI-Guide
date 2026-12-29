@@ -33,10 +33,10 @@ export const XviCheckbox = memo(function XviCheckbox({
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none inline-flex h-[22px] w-[22px] items-center justify-center rounded-[2px] border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-gold)] ${
+        className={`xvi-check-seal pointer-events-none inline-flex h-[22px] w-[22px] items-center justify-center border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-gold)] ${
           checked
-            ? 'border-[var(--accent-ember-strong)] bg-[var(--accent-ember)] text-[var(--accent-ember-ink)]'
-            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent peer-hover:border-[var(--accent-gold)]'
+            ? 'xvi-check-seal-checked'
+            : 'xvi-check-seal-empty peer-hover:border-[var(--accent-gold)]'
         }`}
       >
         <Check className="h-3.5 w-3.5 stroke-[3]" />
