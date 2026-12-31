@@ -66,7 +66,7 @@ const craftingText = [
   actText(4),
   guide.VALISTHEA_PRIMER_GUIDE.crafting.summary,
   ...guide.VALISTHEA_PRIMER_GUIDE.crafting.bullets,
-  ...guide.FFXVI_GEAR.map((g) => `${g.name} ${g.source} ${g.craftTrapWarning ?? ''} ${g.notes}`),
+  ...guide.FFXVI_GEAR.map((g) => `${g.name} ${g.source} ${g.craftTrapWarning ?? ''} ${g.notes} ${g.endgameNotes ?? ''}`),
   ...guide.LIMITED_MATERIALS_AND_SHOPS.map((m) => `${m.name} ${m.supplyOrRealm} ${m.sourcesOrStock} ${m.warningOrTip}`),
 ].join(' ');
 

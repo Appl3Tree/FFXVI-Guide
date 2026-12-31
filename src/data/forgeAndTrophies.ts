@@ -30,8 +30,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '385 / 430 / 445 ATK & STG (Reforged)',
     source: 'Forged sequentially from Wind Shard (#14), Fire Shard (#22), and Lightning Shard (#27).',
     craftTrapWarning:
-      'NEVER SELL OR SKIP IN NG+ FF MODE! Each Reforged Eikon sword requires the previous Reforged sword in sequence to reach Everdark Reforged -> Ultima Weapon!',
-    notes: 'First three links of the mandatory 7-sword Eikon weapon chain (Radiant glamour variants unlock in Kairos Gate Circles 10, 5, and 3).',
+      'Keep each sword until you use it to make the next one.',
+    notes: 'These are the first three of the seven Eikon swords.',
+    endgameNotes: 'In Final Fantasy Mode, forge all seven Reforged Eikon swords in order to make Everdark Reforged for Ultima Weapon. Kairos Gate Circles 10, 5, and 3 unlock the Radiant looks for these first three swords, in that order.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -42,8 +43,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '475 / 520 / 550 ATK & STG (Reforged)',
     source: 'Forged sequentially from Earth Shard (#38), Light Shard (#51), and Ice Shard (#62).',
     craftTrapWarning:
-      'NEVER SELL! Brightburn Reforged requires Grindstone Reforged, and Icebrand Reforged requires Brightburn Reforged on the path to Ultima Weapon.',
-    notes: 'Mid-to-late-game Eikon chain links (Radiant glamour variants unlock in Kairos Gate Circles 15, 13, and 8).',
+      'Keep Grindstone to make Brightburn, and keep Brightburn to make Icebrand.',
+    notes: 'Make these three Eikon swords in order as you find their shards.',
+    endgameNotes: 'In Final Fantasy Mode, keep Grindstone Reforged for Brightburn Reforged and Brightburn Reforged for Icebrand Reforged. You need the full chain for Ultima Weapon. The Radiant looks unlock in Kairos Gate Circles 15, 13, and 8, respectively.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -74,8 +76,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '565 ATK / 565 STG (Reforged)',
     source: 'Link 7 of the Eikon chain — forged from Icebrand + Dark Shard (#64 The Last King) + Meteorite ×8 + Sharp Fang ×400.',
     craftTrapWarning:
-      'MANDATORY FOR ULTIMA WEAPON! In NG+ FF Mode, Everdark Reforged (completing all 7 Reforged Eikon swords) is consumed to craft Ultima Weapon.',
-    notes: 'Kairos Gate Circle 20 drops Radiant Everdark as a cosmetic appearance only (NOT a crafting ingredient — keep your forged Everdark / Everdark Reforged!).',
+      'Keep the sword you forge. A weapon look is not the sword itself.',
+    notes: 'Everdark is the last of the seven Eikon swords.',
+    endgameNotes: 'In Final Fantasy Mode, forge all seven Reforged Eikon swords and use Everdark Reforged to make Ultima Weapon. Radiant Everdark from Kairos Gate Circle 20 is just a look, not a crafting ingredient.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -96,8 +99,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '575 ATK / 575 STG (Reforged)',
     source: 'Reward for completing Side Quest Blacksmith’s Blues IV (#62 Across the Narrow).',
     craftTrapWarning:
-      'CRITICAL TRAP — NEVER SELL RAGNAROK! Only 1 copy exists per playthrough and it is strictly consumed to forge Gotterdammerung (and Gotterdammerung Reforged in NG+).',
-    notes: 'Keep locked in inventory until you assemble 3× Orichalcum, 2× Darksteel, and 1× Primitive Battlehorn.',
+      'Do not sell Ragnarok. You only get one per playthrough, and crafting Gotterdammerung uses it up.',
+    notes: 'Keep it until you have 3 Orichalcum, 2 Darksteel, and 1 Primitive Battlehorn.',
+    endgameNotes: 'In Final Fantasy Mode, keep Ragnarok Reforged to craft Gotterdammerung Reforged.',
     tags: ['base', 'missable'],
   },
   {
@@ -108,8 +112,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '625 ATK / 625 STG (Reforged)',
     source: 'Craft from Blacksmith’s Blues IV draft: Ragnarok + Orichalcum ×3 + Darksteel ×2 + Primitive Battlehorn ×1.',
     craftTrapWarning:
-      'CRAFT BEFORE TONBERRY KNIFE OR EXTRA ARMOR! Awards Half Past Twilight Trophy and is consumed as Gotterdammerung Reforged to forge Ultima Weapon in NG+ FF Mode.',
-    notes: 'Strongest Base Game non-DLC sword; gather Darksteel from Hunts #26 Thanatos & #32 Prince of Death and Primitive Battlehorn from Hunt #23 Gobermouch.',
+      'Make this before spending your Orichalcum on the Tonberry Knife or extra armor. Making it earns Half Past Twilight.',
+    notes: 'The strongest sword in the base game. Get Darksteel from Hunt #26 (Thanatos) and Hunt #32 (Prince of Death). Get the Primitive Battlehorn from Hunt #23 (Gobermouch).',
+    endgameNotes: 'In Final Fantasy Mode, crafting Ultima Weapon uses up Gotterdammerung Reforged.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -120,8 +125,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '650 ATK / 650 STG (Reforged)',
     source: 'Dropped by Sigma at the end of The Sagespire initial entry/ground section, before the lift to the Lower Ring (Echoes of the Fallen DLC).',
     craftTrapWarning:
-      'NEVER SELL FALLEN ENFORCER! Strictly consumed as the base sword to forge Omega Weapon (and Omega Weapon Reforged in FF Mode).',
-    notes: 'Immediately eclipses Gotterdammerung mid-dungeon inside The Sagespire.',
+      'Do not sell Fallen Enforcer. You need it to make Omega Weapon.',
+    notes: 'Equip it when you get it in the Sagespire. It has higher Attack and Stagger than Gotterdammerung.',
+    endgameNotes: 'In Final Fantasy Mode, keep Fallen Enforcer Reforged to make Omega Weapon Reforged.',
     tags: ['dlc'],
   },
   {
@@ -133,7 +139,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     source: 'Craft after completing Echoes of the Fallen: Fallen Enforcer + Omega Nodule + Living Tissue + Aqueous Humours.',
     craftTrapWarning:
       'Do NOT sell Living Tissue (Sigma), Aqueous Humours (Angra Mainyu), or Omega Nodule (Sagespire Final Boss) — awards My Reward Is with Me Trophy!',
-    notes: 'Strongest raw-ATK weapon obtainable on a First Playthrough (410/410) and ties Ultima Weapon at 700/700 when Reforged in FF Mode.',
+    notes: 'At 410 Attack and 410 Stagger, this sword has the highest Attack you can get on your first playthrough.',
+    endgameNotes: 'Omega Weapon Reforged ties Ultima Weapon at 700 Attack and 700 Stagger in Final Fantasy Mode.',
     tags: ['dlc', 'ng-plus'],
   },
   {
@@ -144,8 +151,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: '675 ATK / 675 STG (Reforged)',
     source: 'Craft after defeating Perykos in The Surge (The Rising Tide DLC): Aqueous Orb + Wyrrite ×75 + Magicked Ash ×75.',
     craftTrapWarning:
-      'NEVER SELL TIDESTRIKE IN FF MODE! Tidestrike Reforged is strictly required alongside Ultima Weapon + Opportunity + Flawless Water Shard to forge Original Sin!',
-    notes: 'Kairos Gate Circle 18 drops Radiant Tidestrike as a cosmetic appearance only (NOT a crafting ingredient — keep your forged Tidestrike / Tidestrike Reforged!).',
+      'Keep the sword you forge; changing its look does not give you another copy.',
+    notes: 'The smith in Haven can make this sword for you once you have the Aqueous Orb.',
+    endgameNotes: 'Keep Tidestrike Reforged, Ultima Weapon, Opportunity, and a Flawless Water Shard to craft Original Sin in Final Fantasy Mode. Radiant Tidestrike from Kairos Gate Circle 18 is just a look, not a crafting ingredient.',
     tags: ['dlc', 'ng-plus'],
   },
   {
@@ -157,7 +165,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     source: 'Craft at Pavaat’s Haven Foundry after The Rising Tide: Notched Tang + Aqueous Membrane + Orichalcum ×2 + Fool’s Gold ×2.',
     craftTrapWarning:
       'USES 2× ORICHALCUM! Always craft Gotterdammerung (3× Orichalcum) first, or claim the 2 bonus Mysidia Orichalcum from Reign of Pain & Lost in the Woods.',
-    notes: 'Highest Stagger stat in the entire game (700 Base / 1,000 in FF Mode) — melts boss Will Gauges paired with Leviathan’s Tidal Torrent and Deluge.',
+    notes: 'Its 700 Stagger makes it the best weapon for wearing down a boss’s Will Gauge. Pair it with Leviathan’s Tidal Torrent and Deluge.',
+    endgameNotes: 'The +1 version has 1,000 Stagger in Final Fantasy Mode.',
     tags: ['dlc'],
   },
   {
@@ -245,7 +254,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Belt',
     baseStats: '110–116 DEF / +45–55 HP (+2)',
     ngPlusStats: '190–196 DEF / +100–110 HP (Reinforced)',
-    source: 'Bought from Nadena in Haven (8,000 Gil / 35,000 Gil FF Mode after The Pursuit of Knowledge); reinforced with Bilious Scales & Timeless Gardbrace.',
+    source: 'Buy from Nadena in Haven after The Pursuit of Knowledge (8,000 gil). Use Bilious Scales and a Timeless Gardbrace to improve it.',
+    endgameNotes: 'Nadena charges 35,000 gil for this item in Final Fantasy Mode.',
     notes: 'Immediately outclasses Fallen Belt +2 even at Base level — buy as soon as Nadena opens.',
     tags: ['dlc'],
   },
@@ -255,7 +265,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Vambraces',
     baseStats: '110–116 DEF / +45–55 HP (+2)',
     ngPlusStats: '190–196 DEF / +100–110 HP (Reinforced)',
-    source: 'Bought from Nadena in Haven (8,000 Gil / 35,000 Gil FF Mode after The Pursuit of Knowledge); reinforced with Bilious Scales & Timeless Gardbrace.',
+    source: 'Buy from Nadena in Haven after The Pursuit of Knowledge (8,000 gil). Use Bilious Scales and a Timeless Gardbrace to improve it.',
+    endgameNotes: 'Nadena charges 35,000 gil for this item in Final Fantasy Mode.',
     notes: 'Pairs with Minwu Waistcloth for massive mid-DLC survivability against Timekeeper and Leviathan.',
     tags: ['dlc'],
   },
@@ -301,8 +312,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     ngPlusStats: 'All damage dealt +10% (+1 via 2× Genji Gloves)',
     source: 'Patron’s Whisper Tier 15 (Continental Acclaim — 2,365 Renown).',
     craftTrapWarning:
-      'CLAIM BEFORE STARTING NG+ & NEVER SELL! You need both your Base Run copy and your NG+ copy to fuse Genji Gloves +1 (+10% universal damage).',
-    notes: 'Universal staple across every endgame boss and Final Fantasy Mode build.',
+      'Claim this reward before starting another playthrough. Keep the gloves; do not sell them.',
+    notes: 'These gloves raise all your damage, so they work with any set of abilities.',
+    endgameNotes: 'In Final Fantasy Mode, combine the gloves from your first run and the ones from your second to make Genji Gloves +1 (+10% damage).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -321,8 +333,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'Dancing Steel Zantetsuken gauge gain +25%',
     ngPlusStats: 'Dancing Steel Zantetsuken gauge gain +50% (+1)',
     source: 'Dropped by Drake’s Spine Boss during Main Quest #66 Streets of Madness.',
-    craftTrapWarning: 'NEVER SELL! Fusing +1 in NG+ lets a single naked Dancing Steel fill Lv. 5 Zantetsuken without Lightning Rod!',
-    notes: 'Game-breaking Odin enabler for fast boss kills and effortless Ravenwit Walls AP farming.',
+    craftTrapWarning: 'Do not sell this accessory. Keep it so you can improve it later.',
+    notes: 'Use it with Odin to fill the Zantetsuken gauge faster, including when farming Ability Points at Ravenwit Walls.',
+    endgameNotes: 'In Final Fantasy Mode, combine two copies to make +1. One use of Dancing Steel then fills Lv. 5 Zantetsuken without Lightning Rod.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -332,7 +345,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'AP earned in normal encounters +20%',
     ngPlusStats: 'AP earned in normal encounters +40% (+1) — stacks with base copy for +60%!',
     source: 'Charon’s Toll (15,000 Gil, unlocked at #28 Home, Sweet Home; also sold in Lostwing).',
-    notes: 'Buy 1 copy in Base Game and 2 in NG+ (Charon’s Toll + Lostwing) so you can fuse +1 (+40%) and equip it alongside a Base copy (+20%) for +60% AP (1,280 AP/pack at Waloed Hyenas!).',
+    notes: 'Buy and equip one copy if you want to earn Ability Points faster from regular fights. Keep the accessory.',
+    endgameNotes: 'In Final Fantasy Mode, buy one more from Charon and one from Lostwing. Combine two copies for +40% AP and wear it with the original for +60% total (1,280 AP per Waloed Hyena pack).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -342,7 +356,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'EXP earned +15%',
     ngPlusStats: 'EXP earned +30% (+1) — stacks with base copy for +45%!',
     source: 'Charon’s Toll (5,500 Gil, unlocked at #28 Home, Sweet Home).',
-    notes: 'Buy 1 copy in Base Game and another in NG+ to fuse +1 (+30%), or stack Base + +1 on a 3rd run if chasing Lv. 110 fast.',
+    notes: 'Wear it to level up faster. Keep one copy from your first playthrough.',
+    endgameNotes: 'In Final Fantasy Mode, buy a second copy and combine them for +30% EXP. On a third run, you can wear an original and a +1 together for +45% EXP on the way to Lv. 110.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -352,7 +367,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'Gil earned +35%',
     ngPlusStats: 'Gil earned +50% (+1)',
     source: 'Charon’s Toll (5,000 Gil, unlocked at #28 Home, Sweet Home).',
-    notes: 'Great for funding all 77 Orchestrion Rolls and Tub & Crown’s 36,000 Gil Eureka Trophy (note: Hunt Board guide payouts are unbuffed base Gil without this ring).',
+    notes: 'Equip it to save up for music rolls or the 36,000 gil you need for Eureka at the Tub & Crown.',
+    endgameNotes: 'Hunt rewards are listed before any bonus from this accessory.',
     tags: ['base'],
   },
   {
@@ -362,7 +378,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'Diamond Dust cooldown -7.5s',
     ngPlusStats: 'Diamond Dust cooldown -15s (+1)',
     source: 'Reward for completing Side Quest Priceless (#67 Back to Their Origin).',
-    craftTrapWarning: 'Collect in Base Game before NG+ to fuse +1 (-15s Diamond Dust cooldown)!',
+    craftTrapWarning: 'Collect and keep this accessory before starting another playthrough.',
+    endgameNotes: 'In Final Fantasy Mode, combine two copies for the +1 version, which shortens Diamond Dust’s cooldown by 15 seconds.',
     notes: 'Lets you open virtually every boss stagger cycle with Diamond Dust.',
     tags: ['base', 'ng-plus'],
   },
@@ -373,8 +390,9 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'Gigaflare cooldown -6s',
     ngPlusStats: 'Gigaflare cooldown -12s (+1)',
     source: 'Reward for completing Side Quest A Tail to Tell (#67 Back to Their Origin).',
-    craftTrapWarning: 'Collect in Base Game before NG+ to fuse +1 (-12s Gigaflare cooldown)!',
-    notes: 'Drops Gigaflare down to a blazing 48-second cooldown in Final Fantasy Mode.',
+    craftTrapWarning: 'Collect and keep this accessory before starting another playthrough.',
+    notes: 'Use it to bring Gigaflare back sooner during long fights.',
+    endgameNotes: 'In Final Fantasy Mode, combine two copies for +1. It cuts 12 seconds off Gigaflare’s cooldown, bringing it to 48 seconds.',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -384,7 +402,8 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'Gigaflare damage +5%',
     ngPlusStats: 'Gigaflare damage +10% (+1)',
     source: 'Reward for clearing The Hand of Mimas Chronolith Trial (Cape Orsiere).',
-    craftTrapWarning: 'Clear all 7 Base Chronoliths before NG+ so you can fuse +1 Chronolith rings in FF Mode!',
+    craftTrapWarning: 'Finish all seven base-game trials before starting another playthrough, and keep the accessories they award.',
+    endgameNotes: 'In Final Fantasy Mode, combine each trial accessory with the one from your first run to make +1.',
     notes: 'Top third-slot DPS accessory alongside Genji Gloves and Assailment Bit.',
     tags: ['base', 'ng-plus'],
   },
@@ -417,7 +436,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Fallen Bit',
     baseStats: 'Increases HP Regain potential when hit & passively regenerates the HP Regain gauge',
     source: 'White chest in The Sagespire Mid Ring after the Domovoi + Spire Wyvern room, before Omicron (Bit 2/6 for Bit Fit).',
-    notes: 'Pairs well with Flames of Rebirth or Limit Break for high-sustain FF Mode exploration.',
+    notes: 'Pair it with Flames of Rebirth or Limit Break to heal during long fights.',
     tags: ['dlc'],
   },
   {
@@ -453,7 +472,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Fallen Bit',
     baseStats: 'Enhances Limit Break stats, boosts LB HP regen +50%, & auto-triggers LB to prevent KO if gauge is full!',
     source: 'Automatic drop from defeating Asterios in The Sagespire Upper Ring (Bit 6/6 — completes Bit Fit Trophy!).',
-    notes: 'Built-in fatal-hit safety net for aggressive Final Fantasy Mode boss fights.',
+    notes: 'Keep your Limit Break gauge full if you want it to save you from a hit that would knock you out.',
     tags: ['dlc'],
   },
 

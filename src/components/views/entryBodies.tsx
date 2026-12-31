@@ -446,13 +446,13 @@ export const GearEntryBody = memo(function GearEntryBody({
         </span>
         {showFinalFantasyMode && gear.ngPlusStats && (
           <span className="text-[var(--accent-gold-strong)]">
-            <strong className="font-semibold">NG+ Final Fantasy Mode: </strong>
+            <strong className="font-semibold">Final Fantasy Mode: </strong>
             <SpoilerText text={gear.ngPlusStats} idLookup={idLookup} />
           </span>
         )}
       </div>
       <p>
-        <strong className="font-semibold text-[var(--text-primary)]">Source / Recipe: </strong>
+        <strong className="font-semibold text-[var(--text-primary)]">Where to get it: </strong>
         <SpoilerText text={gear.source} idLookup={idLookup} />
       </p>
       {gear.craftTrapWarning && (
@@ -469,6 +469,9 @@ export const GearEntryBody = memo(function GearEntryBody({
       <p>
         <SpoilerText text={gear.notes} idLookup={idLookup} />
       </p>
+      {showFinalFantasyMode && gear.endgameNotes && (
+        <p><SpoilerText text={gear.endgameNotes} idLookup={idLookup} /></p>
+      )}
     </div>
   );
 });

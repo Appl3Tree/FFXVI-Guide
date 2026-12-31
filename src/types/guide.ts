@@ -421,6 +421,7 @@ export interface GearEntry {
   source: string;
   craftTrapWarning?: string;
   notes: string;
+  endgameNotes?: string;
   tags: ScopeTag[];
 }
 

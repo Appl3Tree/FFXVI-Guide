@@ -1,8 +1,29 @@
 import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { GearEntryBody } from '../src/components/views/entryBodies';
+import { FFXVI_GEAR } from '../src/data/forgeAndTrophies';
+import { GuideProgressProvider } from '../src/hooks/useGuideProgress';
 import { cleanDisplayText, formatPlayerProse } from '../src/components/ui/prose';
 import { getIdToDisplayNameMap } from '../src/components/views/catalogMaps';
 import { STORY_WALKTHROUGH } from '../src/data/storyWalkthrough';
 import { buildSearchIndex, runSearchWithTotal } from '../src/lib/search';
+
+it('keeps first-run crafting instructions without giving away later swords or trials', () => {
+  const gear = FFXVI_GEAR.find((entry) => entry.id === 'gear-03')!;
+  const renderGear = (showFinalFantasyMode: boolean) => renderToStaticMarkup(
+    createElement(GuideProgressProvider, {
+      children: createElement(GearEntryBody, { gear, showFinalFantasyMode }),
+    }),
+  );
+  const firstRun = renderGear(false);
+  const reference = renderGear(true);
+
+  expect(firstRun).toContain('Keep Grindstone to make Brightburn');
+  expect(firstRun).not.toMatch(/Final Fantasy Mode|Kairos Gate|Ultima Weapon/i);
+  expect(reference).toContain('Kairos Gate Circles 15, 13, and 8');
+  expect(reference).toContain('Brightburn Reforged');
+});
 
 const RAW_ID_RE =
   /\b(?:sq|hunt|cur|trial|enemy|gear|mat|ach-16|eikon|medal|renown|orch)-\d+\b/i;

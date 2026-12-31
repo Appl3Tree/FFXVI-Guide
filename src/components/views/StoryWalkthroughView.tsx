@@ -1852,7 +1852,7 @@ export function StoryWalkthroughView({
                     {visibleGear.length > 0 && (
                       <div className="space-y-1.5">
                         <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                          Gear, Relics &amp; Crafting Guards ({visibleGear.length})
+                          Gear and crafting tips ({visibleGear.length})
                         </p>
                         <div className="space-y-1.5">
                           {visibleGear.map((gear) => (
@@ -1882,7 +1882,7 @@ export function StoryWalkthroughView({
                                 <GearEntryBody
                                   gear={gear}
                                   idLookup={idLookup}
-                                  showFinalFantasyMode={pastMainStory}
+                                  showFinalFantasyMode={currentAct.act === 7}
                                 />
                               </div>
                             </details>

@@ -195,7 +195,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
 
   for (const gear of FFXVI_GEAR) {
     add('forge-trophies', gear.id, gear.name, gear.baseStats, gear.slot, gear.tags,
-      `${gear.ngPlusStats ?? ''} ${spoilerSafe ? '' : `${gear.source} ${gear.notes} ${gear.craftTrapWarning ?? ''}`}`);
+      `${gear.ngPlusStats ?? ''} ${spoilerSafe ? '' : `${gear.source} ${gear.notes} ${gear.craftTrapWarning ?? ''} ${gear.endgameNotes ?? ''}`}`);
   }
   for (const material of LIMITED_MATERIALS_AND_SHOPS) {
     add('forge-trophies', material.id, material.name, material.supplyOrRealm,
