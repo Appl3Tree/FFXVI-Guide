@@ -509,7 +509,9 @@ export function ChronolithsKairosView({
                 Kairos Gate: Rules, S-Rank Tips &amp; Circle Guide
               </h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                <SpoilerText text={KAIROS_GATE_GUIDE.unlockCondition} />
+                <SpoilerText text={KAIROS_GATE_GUIDE.unlockCondition} /> The game doesn’t show the
+                exact score needed for S Rank in each Circle. Use the tested Circle 1 targets below
+                as a guide, not a guaranteed cutoff.
               </p>
             </div>
 

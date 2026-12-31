@@ -849,7 +849,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           merchantWave(
             'Bloodlines',
             'During #32 Bloodlines (Amber — temporary vendor)',
-            'Check the counter price of Night Terrors in Amber before buying. If you skip it here, Charon’s Toll sells it for 20,000 Gil after Amber closes.',
+            'Night Terrors costs 20,000 Gil in Amber. If you skip it here, Charon’s Toll sells it for the same price after Amber closes.',
           ),
           merchantWave(
             'Black Light Burns',
@@ -1147,7 +1147,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           merchantWave(
             'Onward',
             'During #48 Onward (Boklad Markets)',
-            'Buy Enhancer only if crafting along its upgrade line; Betrayal & O’er Shifting Sands Lie Rolls remain available all game.',
+            'Buy Enhancer only if crafting along its upgrade line. Betrayal costs 20,000 Gil (reported; some guides list 40,000), so bring 40,000 Gil to cover either price. This roll and O’er Shifting Sands Lie remain available all game.',
           ),
           merchantWave(
             'Fire in the Sky',
@@ -2344,7 +2344,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           'Enter Kairos Gate at the Arete Stone (ZERO mid-run saves across 20 Circles; fixed gear/stats, free Eikon swaps between Circles; Boss Circles 5, 10, 15, and 20). Clearing Circle 20 unlocks Occasio Calva + 4× Eludium (for Eludium Belt & Wristlets) + 8 Creator Accessories, and clearing Circle 20 on Final Fantasy Mode awards Opportunity -> combine Ultima Weapon + Tidestrike Reforged + Opportunity + Flawless Water Shard to craft Original Sin (750/750)! For prestige perfection, S-Rank all 20 FF Mode Circles to battle Circle 21 secret boss The Shadow Within (enemy-24) for Emblem of Proof.',
         tactics: [
           'Easy Standard-Clear Plan (Occasio Calva & Opportunity): Equip Ultima (Ultimate Demise + Judgment Bolt), Leviathan (Diamond Dust + Tsunami), and Odin (Dancing Steel + Gigaflare). Turn on the free 0-BP Timely Evasion, Timely Focus, and Timely Assistance boons (leave Timely Strikes off so it never fires Zantetsuken below Lv. 5). Max Ability Potency and Defense with EP, save your BP until Circles 15–20, buy Limit Break Potency (5 BP) on Circles 15–19, and spend your saved BP on every helpful combat boon for Circle 20 Odin.',
-          'In Circle 1 you start with only 5 BP, so buy Technical Combos (4 BP) instead of Score Bonus (6 BP). Aim for about 2.7–3 million points and finish Final Fantasy Mode’s first Circle in under 3:10. The 1.5× Lv. 3 Time Bonus brings that score to about 4 million or more. From Circle 2, keep Score Bonus (6 BP), Technical Combos (4 BP), and Aerial Attack Improvement (4 BP) active.',
+          'In Circle 1 you start with only 5 BP, so buy Technical Combos (4 BP) instead of Score Bonus (6 BP). Aim for about 2.5–3.0 million points before the 1.5× Lv. 3 Time Bonus and about 4 million or more after it. Finish in under 3:10 for the bonus. The game doesn’t show exact S-Rank scores for each Circle. From Circle 2, keep Score Bonus (6 BP), Technical Combos (4 BP), and Aerial Attack Improvement (4 BP) active.',
           'S-Rank EP & Spare BP Order: Buy Boon Potency Rank 2 (4,500 EP), then Boon Duration Rank 1 (1,000 EP), then Max HP and Defense — leave Ability and Attack Potency for last because killing waves too fast starves your Technical score. Spend spare BP in order on Stagger Score Bonus (4 BP, 200% stagger cap), Eikonic Ability Score Bonus (5 BP), Technical Fenrir (4 BP), and Magic Burst Cooldown (4 BP).',
           'Toughest Final Fantasy Mode Circles: Circle 1 Kairos Chimera, Circle 5 Infernal Ifrit, Circle 10 Warden of Wind, Circle 14 (3 Flans + Agni), Circle 15 Warden of Stone, Circle 16 Lype (Thanatos), Circle 18 Acedia (Necrophobe), Circle 19 Philargyria (Prince of Death) + 2 Giants + Lv. 100 Kairos King (Behemoth King), and Circle 20 Warden of Darkness.',
         ],

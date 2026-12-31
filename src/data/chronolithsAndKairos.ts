@@ -896,7 +896,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       'Circles 1–5 are the hardest S-Ranks in Final Fantasy Mode: you start Circle 1 with only 5 BP while Score Bonus costs 6 BP, and you have no Boon Potency upgrades yet.',
     steps: [
       'Circle 1 First Buy: Spend 4 BP on Technical Combos (you cannot afford the 6-BP Score Bonus yet).',
-      'Circle 1: Build long combos across all three waves and finish in under 3:10. Aim for about 2.7–3 million points before the 1.5× Lv. 3 Time Bonus to reach about 4 million or more. That’s a useful S-rank target for the first five Circles.',
+      'Circle 1: Build long combos across all three waves and finish in under 3:10. Aim for about 2.5–3.0 million points before the 1.5× Lv. 3 Time Bonus and about 4 million or more after it. These are tested targets, not exact S-Rank cutoffs.',
       'Circle 2 Onward: Buy Score Bonus (6 BP), Aerial Attack Improvement (4 BP), and Technical Combos (4 BP) together, and keep all 3 running by rebuying them every 2 Circles.',
     ],
   },

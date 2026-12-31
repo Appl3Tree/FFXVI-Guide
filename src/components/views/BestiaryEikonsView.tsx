@@ -286,7 +286,8 @@ export function BestiaryEikonsView({
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
               Find boss attacks and counters, Eikonic Ability cooldowns, and ways to earn the{' '}
               <span className="xvi-num">{apTotals.total.toLocaleString()} AP</span> needed to master
-              every ability.
+              every ability. Final Fantasy XVI hides numeric enemy HP in-game, so entries list
+              levels, rewards, Will Gauge breaks, and counter windows instead.
             </p>
           </div>
           <span className="xvi-badge-ember px-2.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">

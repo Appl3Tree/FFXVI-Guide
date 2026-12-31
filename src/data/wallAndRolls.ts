@@ -651,8 +651,9 @@ export const ORCHESTRION_ROLLS: OrchestrionRollEntry[] = [
     title: 'Betrayal',
     releaseGroup: 'Base Game Launch',
     acquisitionType: 'Merchant',
+    price: '20,000 Gil (reported; some guides list 40,000)',
     location: 'Boklad Markets (Merchant)',
-    unlockCondition: 'Buy it from #48 Onward. Check the price at the counter.',
+    unlockCondition: 'Buy it from #48 Onward. Bring 40,000 Gil if you want to cover either reported price.',
     tags: ['base'],
   },
   {
@@ -661,9 +662,9 @@ export const ORCHESTRION_ROLLS: OrchestrionRollEntry[] = [
     title: 'Night Terrors',
     releaseGroup: 'Base Game Launch',
     acquisitionType: 'Merchant',
-    price: '20,000 Gil at Charon’s Toll',
+    price: '20,000 Gil',
     location: 'Amber (Merchant), then Charon’s Toll if Amber closes',
-    unlockCondition: 'From #32 Bloodlines. Confirm the price at the Amber merchant before buying; if you miss it there, check Charon’s Toll after Amber closes.',
+    unlockCondition: 'From #32 Bloodlines. If you miss it before Amber closes, buy it for the same price at Charon’s Toll.',
     tags: ['base'],
   },
   {
