@@ -4,7 +4,7 @@ import type { PlaystyleMode } from '../../types/guide';
 
 const OPTIONS = [
   { id: 'story', label: 'Story / Casual', short: 'Story', hint: 'Zero Missables', Icon: Compass },
-  { id: 'platinum', label: 'Platinum / Trophies', short: 'Platinum', hint: 'Base game + FF Mode', Icon: Award },
+  { id: 'platinum', label: 'Platinum / Trophies', short: 'Platinum', hint: 'Base game trophies', Icon: Award },
   { id: '100%', label: 'True 100%', short: 'True 100%', hint: 'Complete Edition', Icon: Crown },
 ] as const;
 

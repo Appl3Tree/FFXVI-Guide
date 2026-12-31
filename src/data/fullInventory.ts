@@ -156,7 +156,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     id: 'inv-016',
     name: 'Diamond Sword',
     category: 'Weapon',
-    baseStatsOrEffect: '245 ATK / 245 STG · +1: 255/255 · +2: 265/265',
+    baseStatsOrEffect: '245 ATK / 245 STG · +1: 255 ATK / 255 STG · +2: 265 ATK / 265 STG',
     ffModeStatsOrEffect: '+3: 495/495 · +4: 505/505 · Reforged: 515/515',
     buySell: 'Buy 3,000 Gil, 15,000 Gil (+3) · Sell 1,500 Gil',
     source: 'Buy from Goetz in the Crystalline Dominion during Fire in the Sky Main Quest, also available for purchase during Things Fall Apart Main Quest and after',

@@ -463,7 +463,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 className="inline-flex items-center gap-2 font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-xl"
               >
                 <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
-                <span>Seven-Act Play-Along Chronicle</span>
+                <span>Walkthrough</span>
               </h2>
               <span className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                 Base + Echoes + Rising Tide + NG+ FF
@@ -491,7 +491,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                           </span>
                           {meta.hasCutoff && (
                             <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
-                              {meta.act === 2 ? 'Point of No Return' : 'Trap Guard'}
+                              {meta.act === 2 ? 'Point of No Return' : 'Things to Check'}
                             </span>
                           )}
                           {!inPlaystyle && (
@@ -554,10 +554,10 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 className="inline-flex items-center gap-2 font-crest text-lg font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-xl"
               >
                 <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
-                <span>Harpocrates’ Field Primer</span>
+                <span>Game Tips</span>
               </h2>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                Essential mechanics, zero-element combat rules, crafting traps, and NG+ preparation.
+                Learn how combat works, what not to sell, and what to do before starting a new run.
               </p>
             </div>
 
@@ -647,8 +647,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
               Platform Edition
             </legend>
             <p className="mb-2.5 text-xs text-[var(--text-muted)]">
-              All {summary.allAchievementsTotal} Trophies / Achievements are unified 1:1 across
-              every platform.
+              Every platform has the same trophies or achievements.
             </p>
             <div className="grid grid-cols-2 gap-1.5">
               {PLATFORM_OPTIONS.map((opt) => {
@@ -680,7 +679,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-ember-strong)]"
               >
                 <WaxSealAlertIcon className="h-4 w-4 shrink-0" />
-                <span>Cutoff &amp; Trap Watchlist</span>
+                <span>Missables &amp; Crafting Warnings</span>
               </h2>
               <span className="xvi-num text-[11px] text-[var(--text-muted)]">
                 {reviewedCount} / {CRITICAL_CUTOFF_WATCHLIST.length}
@@ -736,8 +735,8 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
           {/* Inked Marginal Notes */}
           <ScratchpadBox
             noteKey="hub-notes"
-            label="Codex Marginal Notes"
-            placeholder="Record your active Eikon loadout, Orichalcum count, or goals before rolling into NG+ Final Fantasy Mode…"
+            label="Guide Notes"
+            placeholder="Write down your favorite abilities, materials you still need, or what to do next…"
           />
         </aside>
       </div>

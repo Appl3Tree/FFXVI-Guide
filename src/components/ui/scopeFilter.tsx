@@ -3,12 +3,15 @@ import { ALL_SCOPES } from '../../lib/storage';
 import type { ScopeTag } from '../../types/guide';
 import { SCOPE_OPTIONS } from './scopeUtils';
 
+const EARLY_SCOPE_OPTIONS = SCOPE_OPTIONS.filter(({ id }) => id !== 'postgame' && id !== 'ng-plus');
+
 interface ScopeFilterBarProps {
   activeScopes: readonly ScopeTag[];
   onToggleScope: (scope: ScopeTag) => void;
   onResetScopes: () => void;
   compact?: boolean;
   caption?: string;
+  hideEndgameScopes?: boolean;
 }
 
 export function ScopeFilterBar({
@@ -17,7 +20,9 @@ export function ScopeFilterBar({
   onResetScopes,
   compact = false,
   caption,
+  hideEndgameScopes = false,
 }: ScopeFilterBarProps) {
+  const visibleOptions = hideEndgameScopes ? EARLY_SCOPE_OPTIONS : SCOPE_OPTIONS;
   const isNarrowed = activeScopes.length < ALL_SCOPES.length;
 
   return (
@@ -32,7 +37,7 @@ export function ScopeFilterBar({
           <span>Scope Filter</span>
           {isNarrowed && (
             <span className="font-sans text-[11px] font-medium normal-case tracking-normal text-[var(--text-muted)]">
-              ({activeScopes.length}/{ALL_SCOPES.length} active)
+              ({visibleOptions.filter(({ id }) => activeScopes.includes(id)).length}/{visibleOptions.length} active)
             </span>
           )}
         </span>
@@ -49,7 +54,7 @@ export function ScopeFilterBar({
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {SCOPE_OPTIONS.map((opt) => {
+        {visibleOptions.map((opt) => {
           const active = activeScopes.includes(opt.id);
           const isOnlyActive = active && activeScopes.length === 1;
           return (

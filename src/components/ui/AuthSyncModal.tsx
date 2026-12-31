@@ -193,7 +193,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
       onClose={handleClose}
       closeDisabled={busy}
       title="Save & Cloud Sync"
-      subtitle="Your checklist, marginal notes, and settings save automatically on this device. Sign in to sync across devices."
+      subtitle="Your checklist, notes, and settings are saved on this device. Sign in to keep them in sync across devices."
       maxWidthClass="max-w-lg"
     >
       <div className="space-y-4">
@@ -231,11 +231,10 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
 
         {!firebaseEnabled ? (
           <div className="callout-gold space-y-2 p-4 text-sm text-[var(--text-primary)]">
-            <p className="font-semibold">Automatic Device Saving Is Active</p>
+            <p className="font-semibold">Saved on This Device</p>
             <p className="text-[var(--text-secondary)]">
-              Cloud sync is not configured in this deployment. All checked items, notes, bookmarks,
-              and preferences save directly in this browser, and you can transfer them between
-              devices anytime using Backup &amp; Restore.
+              Cloud sync is unavailable. Your progress, notes, and settings still save on this
+              device. To move them to another device, use Backup &amp; Restore.
             </p>
           </div>
         ) : user ? (
@@ -245,11 +244,11 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
                 Signed-In Account
               </p>
               <p className="mt-1 break-all text-sm font-semibold text-[var(--text-primary)]">
-                {user.email ?? user.displayName ?? 'Cloud Sync Account'}
+                {user.email ?? user.displayName ?? 'Cloud account'}
               </p>
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                Updates sync automatically while online. Signing out flushes pending changes before
-                switching back to guest progress on this device.
+                Your progress syncs automatically when you’re online. When you sign out, the guide
+                saves your changes and returns to your guest progress on this device.
               </p>
             </div>
 

@@ -138,15 +138,18 @@ export const SideQuestEntryBody = memo(function SideQuestEntryBody({
 export const HuntEntryBody = memo(function HuntEntryBody({
   mark,
   idLookup,
+  showFinalFantasyMode = true,
 }: {
   mark: NotoriousMarkEntry;
   idLookup?: ReadonlyMap<string, string>;
+  showFinalFantasyMode?: boolean;
 }) {
   return (
     <div className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <span className="xvi-num text-[var(--text-primary)]">
-          Lv.{mark.baseLevel} · FF Lv.{mark.ffLevel}
+          Lv.{mark.baseLevel}
+          {showFinalFantasyMode ? ` · FF Lv.${mark.ffLevel}` : ''}
         </span>
         {mark.baseExp !== undefined && (
           <span className="xvi-num text-[var(--text-secondary)]">
@@ -155,13 +158,15 @@ export const HuntEntryBody = memo(function HuntEntryBody({
         )}
         {mark.baseAp !== undefined && (
           <span className="xvi-num text-[var(--accent-gold-strong)]">
-            {mark.baseAp} AP (FF {mark.baseAp * 2})
+            {mark.baseAp} AP
+            {showFinalFantasyMode ? ` (FF ${mark.baseAp * 2})` : ''}
           </span>
         )}
         <span className="xvi-num inline-flex items-center gap-1 text-[var(--accent-gold-strong)]">
           <Coins className="h-3.5 w-3.5" aria-hidden="true" />
           <span>
-            {mark.baseGil.toLocaleString()} Gil (FF {(mark.baseGil * 3).toLocaleString()})
+            {mark.baseGil.toLocaleString()} Gil
+            {showFinalFantasyMode ? ` (FF ${(mark.baseGil * 3).toLocaleString()})` : ''}
           </span>
         </span>
         <span className="xvi-num text-[var(--accent-aether-strong)]">
@@ -206,10 +211,12 @@ export const TrialEntryBody = memo(function TrialEntryBody({
   trial,
   idLookup,
   defaultOpenBonuses = false,
+  showFinalFantasyMode = true,
 }: {
   trial: ChronolithTrialEntry;
   idLookup?: ReadonlyMap<string, string>;
   defaultOpenBonuses?: boolean;
+  showFinalFantasyMode?: boolean;
 }) {
   const safeEikon = trial.isDlc ? 'Lost Water Eikon (DLC)' : trial.eikon;
   return (
@@ -235,6 +242,12 @@ export const TrialEntryBody = memo(function TrialEntryBody({
       <p>
         <strong className="font-semibold text-[var(--accent-gold-strong)]">Accessory Reward: </strong>
         {trial.rewardAccessory} — <SpoilerText text={trial.rewardEffect} idLookup={idLookup} />
+        {showFinalFantasyMode && trial.ffRewardEffect && (
+          <span className="text-[var(--accent-gold-strong)]">
+            {' '}
+            (<SpoilerText text={trial.ffRewardEffect} idLookup={idLookup} />)
+          </span>
+        )}
       </p>
       <p>
         <strong className="font-semibold text-[var(--accent-aether-strong)]">
@@ -266,7 +279,7 @@ export const TrialEntryBody = memo(function TrialEntryBody({
                   <SpoilerText text={sl.actionWaves} idLookup={idLookup} />
                 </p>
               )}
-              {sl.ffWaves && (
+              {showFinalFantasyMode && sl.ffWaves && (
                 <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
                   <strong className="text-[var(--accent-gold-strong)]">FF Mode: </strong>
                   <SpoilerText text={sl.ffWaves} idLookup={idLookup} />
@@ -275,6 +288,7 @@ export const TrialEntryBody = memo(function TrialEntryBody({
               {sl.bossNote && (
                 <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                   <SpoilerText text={sl.bossNote} idLookup={idLookup} />
+                  {showFinalFantasyMode && sl.ffBossNote ? ` (${sl.ffBossNote})` : ''}
                 </p>
               )}
             </div>
@@ -417,9 +431,11 @@ export const CuriosityEntryBody = memo(function CuriosityEntryBody({
 export const GearEntryBody = memo(function GearEntryBody({
   gear,
   idLookup,
+  showFinalFantasyMode = true,
 }: {
   gear: GearEntry;
   idLookup?: ReadonlyMap<string, string>;
+  showFinalFantasyMode?: boolean;
 }) {
   return (
     <div className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -428,9 +444,9 @@ export const GearEntryBody = memo(function GearEntryBody({
           <strong className="font-semibold text-[var(--text-primary)]">Base: </strong>
           <SpoilerText text={gear.baseStats} idLookup={idLookup} />
         </span>
-        {gear.ngPlusStats && (
+        {showFinalFantasyMode && gear.ngPlusStats && (
           <span className="text-[var(--accent-gold-strong)]">
-            <strong className="font-semibold">NG+ FF Mode: </strong>
+            <strong className="font-semibold">NG+ Final Fantasy Mode: </strong>
             <SpoilerText text={gear.ngPlusStats} idLookup={idLookup} />
           </span>
         )}

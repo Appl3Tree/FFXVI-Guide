@@ -183,7 +183,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       onClose={onClose}
       closeDisabled={busy}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your Thousand Tomes codex or restore from an earlier backup."
+      subtitle="Save a copy of your guide progress or load a backup you saved earlier."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-5">
@@ -209,11 +209,11 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
 
         <section className="space-y-2.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
           <h3 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-            Export Current Progress
+            Save a Backup
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
-            Saves all completed walkthrough steps, quests, hunts, Chronolith trials, Wall of
-            Memories curiosities, trophies, marginal notes, platform choice, and reviewed cutoffs.
+            A backup includes your checklist progress, notes, platform choice, and cutoff warnings
+            you’ve marked as read.
           </p>
           <div className="flex flex-wrap gap-2.5 pt-1">
             <button
@@ -223,7 +223,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="xvi-seal-cta xvi-touch-target inline-flex items-center gap-2 px-4 py-2 text-xs disabled:opacity-60"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Backup File</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -258,7 +258,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               }`}
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
-              <span>Choose Backup File</span>
+              <span>Load Backup File</span>
             </label>
           </div>
 
@@ -276,7 +276,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               maxLength={MAX_IMPORT_BYTES}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder="Paste exported backup text here…"
+              placeholder="Paste the backup text you copied here…"
               className="xvi-control w-full resize-y px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] disabled:opacity-60"
             />
             <div className="flex flex-wrap items-center gap-2">
@@ -309,7 +309,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
                 Reset All Progress
               </h3>
               <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                Clears every checked item, note, route bookmark, and reviewed cutoff in this codex.
+                Clears every checked item, note, bookmark, and cutoff you’ve marked as read.
               </p>
             </div>
             {!confirmReset && (
@@ -328,7 +328,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
           {confirmReset && (
             <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--accent-ember-strong)] pt-3">
               <p className="w-full text-xs font-semibold text-[var(--text-primary)]">
-                Are you sure? Export a backup first if you might want this playthrough back.
+                Are you sure? Save a backup first if you might want this progress back.
               </p>
               <button
                 type="button"

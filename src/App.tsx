@@ -78,8 +78,8 @@ const NAV_TABS: readonly {
   { id: 'hunts', label: 'Hunts', sectionName: 'Hunt Board', Icon: HuntBoardSkullSealIcon },
   {
     id: 'trials',
-    label: 'Trials & Kairos',
-    sectionName: 'Chronolith Trials & Kairos Gate',
+    label: 'Trials & Endgame',
+    sectionName: 'Trials & Endgame',
     Icon: ChronolithObeliskIcon,
   },
   {
@@ -91,7 +91,7 @@ const NAV_TABS: readonly {
   {
     id: 'bestiary',
     label: 'Bestiary & Eikons',
-    sectionName: 'Combat Bestiary & Eikon Codex',
+    sectionName: 'Bestiary & Eikons',
     Icon: BestiaryEikonCrestIcon,
   },
   {
@@ -149,7 +149,7 @@ function ViewLoadingFallback({ sectionName }: { sectionName: string }) {
       aria-busy="true"
       className="xvi-grimoire p-8 text-center text-sm text-[var(--text-secondary)]"
     >
-      Turning pages to {sectionName}…
+      Opening {sectionName}…
     </section>
   );
 }

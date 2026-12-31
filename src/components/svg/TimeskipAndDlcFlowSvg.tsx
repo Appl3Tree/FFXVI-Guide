@@ -8,7 +8,7 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
     <div
       tabIndex={0}
       role="region"
-      aria-label="Scrollable Valisthea Timeskip, DLC, and NG+ Progression Schematic"
+      aria-label="Scrollable Valisthea Timeskip, DLC, and NG+ Progression Map"
       className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3"
     >
       <svg
@@ -18,7 +18,7 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
         className="block h-auto min-w-[760px] w-full"
       >
         <title id={titleId}>
-          Valisthea Complete Edition Progression, Pre-Timeskip Cutoff & DLC Flow Schematic
+          Valisthea Complete Edition Progression, Pre-Timeskip Cutoff & DLC Flow Map
         </title>
         <desc id={descId}>
           Chronological flow from Prologue and Act I (18 expiring Pre-Timeskip Side Quests) into Main Quest 26 The Crystals Curse 5-Year Timeskip cutoff, followed by Acts II and III (58 Side Quests, 32 Hunts, 7 Base Chronoliths, 22 Base Curiosities), Main Quest 67 Back to Their Origin unlocking Echoes of the Fallen and The Rising Tide, and Clear Save unlocking the 9th Eikon, Kairos Gate, and NG+ Final Fantasy Mode (Level 110, Ultima Weapon, Original Sin).
@@ -139,7 +139,7 @@ export const TimeskipAndDlcFlowSvg = memo(function TimeskipAndDlcFlowSvg() {
 
           <rect x="586" y="186" width="558" height="70" rx="2" fill="var(--accent-ember-soft)" stroke="var(--accent-ember-strong)" strokeWidth="1.4" />
           <text x="600" y="208" fill="var(--accent-ember-strong)" fontFamily="Cinzel, Georgia, serif" fontSize="11" fontWeight="700">
-            FATAL SELL TRAPS — NEVER SELL UNIQUE FORGE ITEMS
+            DO NOT SELL — UNIQUE CRAFTING ITEMS
           </text>
           <text x="600" y="228" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5">
             Keep Ragnarok, Orichalcum (6 Base / 8 w/ Tide), Darksteel (2), Primitive Battlehorn (1),

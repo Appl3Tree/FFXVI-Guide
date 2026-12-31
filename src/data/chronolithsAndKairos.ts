@@ -13,11 +13,11 @@ export const CHRONOLITH_SHARED_RULES = {
   startingTime: '1:20',
   stageClearBonus: '+20s per stage cleared (Stages 1–3; Stage 4 is the Final Boss duel)',
   abilityRule:
-    'All Eikon abilities are automatically Mastered inside the trial (even if unlearned outside), with predetermined 2-ability loadouts per stage.',
+    'Every Eikon ability is automatically Mastered inside the trial (even if you have not learned it yet), using a fixed pair of abilities per stage.',
   healingRule:
-    'Consumables and Potions are disabled — recover green HP regain via Limit Break regen (or Phoenix’s Flames of Rebirth during Trial by Fire).',
+    'Potions and Tonics are disabled — recover your green HP bar with Limit Break healing (or Flames of Rebirth during Trial by Fire).',
   timelyStrikesRule:
-    'Easy Clear Setup & Trial #7 Odin Warning: Story-Focused mode + Ring of Timely Evasion + Ring of Timely Strikes effortlessly clears Trials #1–#6 (and #8) by auto-chaining bonus-scoring combos while you trigger Eikon abilities on cooldown — UNEQUIP Ring of Timely Strikes before Trial #7 (Odin / The Hand of Enceladus), because auto-combos waste Zantetsuken below Lv. 5 and starve your +15s Lv. 5 Zantetsuken bonuses!',
+    'Easy Clear Tip & Trial #7 Warning: Story-Focused mode with Ring of Timely Evasion and Ring of Timely Strikes clears Trials #1–#6 and #8 smoothly while you fire Eikon abilities whenever they recharge. Always UNEQUIP Ring of Timely Strikes before Trial #7 (Odin / The Hand of Enceladus) — its auto-combos fire Zantetsuken below Lv. 5 and cost you the +15s Lv. 5 Zantetsuken time bonus.',
 };
 
 export const CHRONOLITH_ADDITIONAL_BONUSES: ChronolithAdditionalBonus[] = [
@@ -80,10 +80,11 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Southern dead-end clearing of The Greensheaves (north of Martha’s Rest)',
     finalBoss: 'Firebound Plague',
     rewardAccessory: 'The Favor of Fire (Flames of Rebirth)',
-    rewardEffect: 'Flames of Rebirth damage +8% (+16% at +1 in NG+)',
-    tips: 'Farm +12s bonuses on every wave with Rising Finish airborne kills, Collateral Cyclone (2+ foes), and Heatwave Counters against ranged mages/nodes. Save Flames of Rebirth for staggered enemies (+15s) and to restore green HP regain since potions are disabled.',
+    rewardEffect: 'Flames of Rebirth damage +8%',
+    ffRewardEffect: '+16% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Use Rising Flames for airborne kills and hit at least two enemies with Scarlet Cyclone. Reflect shots from mages and Nodes with Heatwave. Each of these techniques adds 12 seconds. Use Flames of Rebirth on a staggered enemy for 15 seconds and to restore recoverable HP.',
     trapWarning:
-      'Shift Combo (+8s) Trap: Do NOT end your 4-hit melee combo after Phoenix Shift with a Magic Burst — weaving a Magic Burst onto the 4th hit cancels the Shift Combo bonus!',
+      'After Phoenix Shift, complete the four-hit sword combo without a Magic Burst on the last hit. Otherwise you miss the 8-second Shift Combo bonus.',
     stageLoadouts: [
       {
         stage: 1,
@@ -110,7 +111,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Rising Flames', 'Flames of Rebirth'],
-        bossNote: 'Firebound Plague (FF Mode adds Firebound Wraiths)',
+        bossNote: 'Firebound Plague',
+        ffBossNote: 'Final Fantasy Mode adds Firebound Wraiths',
       },
     ],
     timeBonuses: [
@@ -171,10 +173,11 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Drakos Deep gorge (fastest route: southwest from Laetny’s Cleft via Abandoned Fishing Village)',
     finalBoss: 'Windbound Coeurl',
     rewardAccessory: 'The Will of Wind (Aerial Blast)',
-    rewardEffect: 'Aerial Blast Will damage +12% (+24% at +1 in NG+)',
-    tips: 'Stack +12s bonuses by mashing Full Gouge to max duration, launching with Wicked Wheel into 3 aerial strikes, and landing Precision Rook’s Gambit counters. Always pull 50% partially staggered heavy foes down with Deadly Takedown (+8s) and save Aerial Blast for 3+ packs (+15s).',
+    rewardEffect: 'Aerial Blast Will damage +12%',
+    ffRewardEffect: '+24% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Keep pressing the ability button to extend Gouge, follow Wicked Wheel with three hits in the air, and use Rook’s Gambit to dodge and counter. Each earns 12 seconds. Use Deadly Takedown at 50% Will Gauge for 8 seconds and save Aerial Blast to hit at least three enemies for 15 seconds.',
     trapWarning:
-      'Deadly Combo (+8s) & Full Gouge (+12s) Traps: Do NOT end Deadly Combo’s 4-hit melee combo with a Magic Burst, and never cast Gouge on a near-dead foe or cancel early — it must reach full mashed duration to grant +12s.',
+      'After pulling in an enemy with Deadly Embrace, stop after the fourth sword hit to get the 8-second Deadly Combo bonus. For the 12-second Full Gouge bonus, pick a target with enough HP to last the whole move and don’t dodge out.',
     stageLoadouts: [
       {
         stage: 1,
@@ -201,7 +204,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Aerial Blast', 'Gouge'],
-        bossNote: 'Windbound Coeurl (FF Mode adds Windbound Worgens)',
+        bossNote: 'Windbound Coeurl',
+        ffBossNote: 'Final Fantasy Mode adds Windbound Worgens',
       },
     ],
     timeBonuses: [
@@ -263,10 +267,11 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Northern hillside alcove of Norvent Valley (east of Lostwing)',
     finalBoss: 'Thunderbound Griffon',
     rewardAccessory: 'The Favor of Lightning (Judgment Bolt)',
-    rewardEffect: 'Judgment Bolt damage +6% (+12% at +1 in NG+)',
-    tips: 'Use Patch 1.31 Blind Justice (faster lock-on + Feat button detonation) to farm both Singular Justice (+5s) and 4-target Justice Discharged (+8s), knock small foes down before dropping Thunderstorm (+12s), and Taunt enemies into hitting Lightning Rod 3 times (+12s).',
+    rewardEffect: 'Judgment Bolt damage +6%',
+    ffRewardEffect: '+12% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Press the Feat button again to set off Blind Justice early. Put every orb on one enemy for Singular Justice (+5s), or attach orbs to four enemies for Justice Discharged (+8s). Use Thunderstorm on a downed enemy (+12s) and get enemies to hit Lightning Rod three times (+12s).',
     trapWarning:
-      'Thunderfall (+12s) & Striking Thrice (+12s) Setup: Knock a foe down first (Lunge or Pile Drive) before casting Thunderstorm, and use Taunt (R2 + Touchpad) beside Lightning Rod if enemies stay passive so they trigger all 3 rod hits.',
+      'Knock an enemy down with Lunge or Pile Drive before using Thunderstorm. If enemies won’t attack the Lightning Rod, stand behind it and use Taunt (R2 + Touch Pad) to draw their swings.',
     stageLoadouts: [
       {
         stage: 1,
@@ -293,7 +298,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Judgment Bolt', 'Thunderstorm'],
-        bossNote: 'Thunderbound Griffon (FF Mode adds Thunderbound Widows)',
+        bossNote: 'Thunderbound Griffon',
+        ffBossNote: 'Final Fantasy Mode adds Thunderbound Widows',
       },
     ],
     timeBonuses: [
@@ -355,10 +361,11 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Northwestern ruin plateau of The Northern Velkroy Desert (northwest of Dalimil Inn)',
     finalBoss: 'Earthbound Giant',
     rewardAccessory: 'The Favor of Earth (Earthen Fury)',
-    rewardEffect: 'Earthen Fury damage +7% (+14% at +1 in NG+)',
-    tips: 'Fish for 3 Precision Titanic Blocks (+8s) and 6 Titanic Counters (+8s) early in every stage, release Upheaval and Windup strictly inside the red sweet spot (+12s each), counter with Raging Fists (+12s), and cleave 2+ foes with Earthen Fury (+15s).',
+    rewardEffect: 'Earthen Fury damage +7%',
+    ffRewardEffect: '+14% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Get three Precision Titanic Blocks and six Titanic Counters early in each stage; each goal earns 8 seconds. Release Upheaval and Windup in the red zone and counter with Raging Fists for 12 seconds each. Hit two or more enemies with Earthen Fury for 15 seconds.',
     trapWarning:
-      'Red-Zone Sweet Spot Trap: Holding Upheaval or Windup past the red gauge segment overcharges and drops them out of Perfect timing — release squarely inside the red zone to earn +12s!',
+      'Release Upheaval and Windup while the gauge is still red. Holding past the red zone costs you the 12-second bonus.',
     stageLoadouts: [
       {
         stage: 1,
@@ -385,7 +392,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Raging Fists', 'Earthen Fury'],
-        bossNote: 'Earthbound Giant (FF Mode adds Earthbound Hunters)',
+        bossNote: 'Earthbound Giant',
+        ffBossNote: 'Final Fantasy Mode adds Earthbound Hunters',
       },
     ],
     timeBonuses: [
@@ -447,8 +455,9 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Western cliffside ruins of Cape Orsiere (northwest of Northreach)',
     finalBoss: 'Lightbound Warlord',
     rewardAccessory: 'The Favor of Light (Gigaflare)',
-    rewardEffect: 'Gigaflare damage +5% (+10% at +1 in NG+)',
-    tips: 'Keep Satellite active constantly (+12s at 60 shots) — mash Magic to fire Satellite beams even while charging Wings of Light or channeling Flare Breath! Chain Megaflare Dodges to hit Lv. 4 fast (+8s + 50 strikes +8s), sweep packs with Flare Breath for 120 hits (+12s), and cleave 2+ foes with Impulse (+12s) and Gigaflare (+15s).',
+    rewardEffect: 'Gigaflare damage +5%',
+    ffRewardEffect: '+10% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Keep Satellite active and tap Magic repeatedly for 60 shots (+12s), even while charging Wings of Light or using Flare Breath. Use Megaflare Dodges to reach Lv. 4 and land a fully charged Megaflare (+8s). Land 50 total Megaflare hits for another 8 seconds. Sweep groups with Flare Breath for 120 hits (+12s), and catch two or more enemies with each Impulse (+12s) and Gigaflare (+15s).',
     stageLoadouts: [
       {
         stage: 1,
@@ -475,7 +484,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Flare Breath', 'Gigaflare'],
-        bossNote: 'Lightbound Warlord (FF Mode adds Lightbound Orcs)',
+        bossNote: 'Lightbound Warlord',
+        ffBossNote: 'Final Fantasy Mode adds Lightbound Orcs',
       },
     ],
     timeBonuses: [
@@ -536,10 +546,11 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Western chasm inlet of The Angry Gap (east from Eistla or north/east from The Shadow Coast, beside Masamune)',
     finalBoss: 'Icebound Necrophobe',
     rewardAccessory: 'The Will of Ice (Diamond Dust)',
-    rewardEffect: 'Diamond Dust Will damage +10% (+20% at +1 in NG+)',
-    tips: 'Bait melee strikes into Cold Snap Permafrost (+8s) and finish frozen foes for Snap Shatter (+8s). Pull packs together with Mesmerize (+12s) straight into Rime (3+ foes = +12s), release Ice Age squarely in the red zone (+12s), and cleave 2+ enemies with Diamond Dust (+15s).',
+    rewardEffect: 'Diamond Dust Will damage +10%',
+    ffRewardEffect: '+20% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Time Cold Snap right before a hit to freeze enemies (+8s), then defeat them while frozen for Snap Shatter (+8s). Group enemies with Mesmerize (+12s) before hitting at least three with Rime (+12s). Release Ice Age in the red zone (+12s) and hit two or more enemies with Diamond Dust (+15s).',
     trapWarning:
-      'Perfect Ice (+12s) & Collateral Rime (+12s) Setup: Release Ice Age inside the red sweet spot (do not overcharge), and cast Mesmerize right before Rime in Stage 1 so 3+ foes sit inside the crystal.',
+      'Release Ice Age while the gauge is still red. In Stage 1, use Mesmerize before Rime so the crystal hits at least three enemies.',
     stageLoadouts: [
       {
         stage: 1,
@@ -566,7 +577,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Diamond Dust', 'Rime'],
-        bossNote: 'Icebound Necrophobe (FF Mode adds Icebound Revenants)',
+        bossNote: 'Icebound Necrophobe',
+        ffBossNote: 'Final Fantasy Mode adds Icebound Revenants',
       },
     ],
     timeBonuses: [
@@ -628,10 +640,11 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'The Badbach Conservatory offshoot in southeastern Vidargraes (head south from Vidargraes obelisk through Beldam Boughs)',
     finalBoss: 'Darkbound Chimera',
     rewardAccessory: 'The Will of Darkness (Dancing Steel)',
-    rewardEffect: 'Dancing Steel Will damage +20% (+40% at +1 in NG+)',
-    tips: 'Mash Gungnir and Heaven’s Cloud to max duration (+12s each), parry with Arm of Darkness (+5s), chain 3 consecutive Rift Slip attack cancels (+8s), lock onto one healthy target for full-hit Dancing Steel (+15s), and unleash Lv. 5 Zantetsuken (+15s). Clearing all 7 Base Chronoliths unlocks The Circle of Malius Curiosity!',
+    rewardEffect: 'Dancing Steel Will damage +20%',
+    ffRewardEffect: '+40% at +1 in NG+ Final Fantasy Mode',
+    tips: 'Keep tapping the ability button to extend Gungnir and Heaven’s Cloud (+12s each). Parry with Arm of Darkness (+5s), cancel three attacks in a row with Rift Slip (+8s), and land every Dancing Steel hit on one target (+15s). Use Lv. 5 Zantetsuken for another 15 seconds. Clear all seven base-game trials for The Circle of Malius.',
     trapWarning:
-      'UNEQUIP RING OF TIMELY STRIKES! Auto-combo triggers Zantetsuken below Lv. 5, costing you +15s Lv. 5 Zantetsuken bonuses and massive boss damage (keep Timely Evasion on if desired). Also lock onto ONE healthy heavy target before Dancing Steel so all hits land on a single foe (+15s), and chain strike -> Rift Slip -> strike 3× consecutively for Rift Combo (+8s).',
+      'Take off the Ring of Timely Strikes so it doesn’t spend Zantetsuken before Lv. 5 and cost you the 15-second bonus. You can still use Timely Evasion. Lock on to a healthy, heavy enemy before Dancing Steel so every hit lands on one target. For the 8-second Rift Combo bonus, strike again after using Rift Slip to cancel an attack, three times in a row.',
     stageLoadouts: [
       {
         stage: 1,
@@ -658,7 +671,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Gungnir', 'Dancing Steel'],
-        bossNote: 'Darkbound Chimera (FF Mode adds Darkbound Scorpions)',
+        bossNote: 'Darkbound Chimera',
+        ffBossNote: 'Final Fantasy Mode adds Darkbound Scorpions',
       },
     ],
     timeBonuses: [
@@ -720,11 +734,12 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     location: 'Languor Falls (southwest via Riversmeet -> Sunken Ruins after Roles of Honor)',
     finalBoss: 'Waterbound King',
     rewardAccessory: 'The Favor of Water (Tsunami)',
-    rewardEffect: 'Tsunami damage +7% (+14% at +1 in NG+)',
+    rewardEffect: 'Tsunami damage +7%',
+    ffRewardEffect: '+14% at +1 in NG+ Final Fantasy Mode',
     isDlc: true,
-    tips: 'Open every wave with Abyssal Tear to charge Lv. 4 Vent (+12s), pull 3+ foes together with Cross Swell (+12s), stack 40 Torrent hits (Constant Torrent +6s), 20 Stream hits (Constant Stream +6s), and 40 Deluge hits (Multi Deluge +12s), and cleave 2+ foes with Tsunami (+15s) to earn the Still Breathing DLC Trophy.',
+    tips: 'Start charging Abyssal Tear when it’s available, then release a Lv. 4 Vent (+12s). Catch at least three enemies with Cross Swell (+12s) or at least two with Tsunami (+15s). Build time with 40 Torrent hits (+6s), 20 Stream hits (+6s), and 40 Deluge hits (+12s). Beat the trial for Still Breathing.',
     trapWarning:
-      'Exact Hit Thresholds: Constant Torrent (+6s) requires 40 Tidal/Charged/Precision Torrent hits, Constant Stream (+6s) requires 20 Stream hits, and Multi Deluge (+12s) requires 40 Deluge hits — use Quick Refill (♾️) cleanly so reloads do not stall your hit count.',
+      'Constant Torrent needs 40 Torrent hits and Constant Stream needs 20 Stream hits. Tidal, Charged, and Precision hits count for both. Multi Deluge needs 40 Deluge hits. Time Quick Refill for unlimited ammo so you can keep shooting.',
     stageLoadouts: [
       {
         stage: 1,
@@ -751,7 +766,8 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
         stage: 4,
         label: 'Stage 4 (Boss)',
         abilities: ['Deluge', 'Tsunami'],
-        bossNote: 'Waterbound King (FF Mode adds Waterbound Wraiths)',
+        bossNote: 'Waterbound King',
+        ffBossNote: 'Final Fantasy Mode adds Waterbound Wraiths',
       },
     ],
     timeBonuses: [
@@ -844,13 +860,13 @@ export interface KairosGateGuide {
 
 export const KAIROS_GATE_GUIDE: KairosGateGuide = {
   unlockCondition:
-    'Interact with the Arete Stone in The Hideaway on a Clear Save File after completing The Rising Tide DLC (also unlocks the 9th Equippable Eikon and the Deus Ex Trophy).',
+    'Finish the main story and The Rising Tide. On your cleared save, interact with the “?” at the Hideaway’s Arete Stone, then win the three tutorial waves to unlock Kairos Gate and earn Deus Ex.',
   coreRules: [
-    '20-Circle battle gauntlet (3 waves per standard circle; solo boss every 5th circle) with ZERO mid-run manual saves — exiting forfeits your active run.',
-    'Clive’s Level, stats, and equipment are strictly fixed (Lv. 40 / 2,550 HP / 420 ATK in Action Mode; Lv. 80 / 4,610 HP / 785 ATK in Final Fantasy Mode) and normal Accessories + healing items are disabled.',
-    'You MAY freely customize your Eikons and Mastered Abilities between every Circle.',
-    'Clearing beneath each Circle’s Target Time grants the Lv. 3 Time Bonus (1.5× final battle performance score + 3 extra BP).',
-    'First-time Circle rewards include 4× Eludium (Circles 1, 6, 11, 16 — required for Eludium Belt & Eludium Wristlets), 8 Creator Accessories (Circles 2, 4, 7, 9, 12, 14, 17, 19), 8 Radiant Eikon weapon skins, Emblem of the Dark Season (Circle 20), and Opportunity (FF Mode Circle 20 — mandatory for Original Sin!).',
+    '20-Circle battle challenge (3 waves per regular Circle, plus a solo boss every 5th Circle) with ZERO mid-run saves — leaving ends your current run.',
+    'Clive’s level, stats, and gear are fixed (Lv. 40, 2,550 HP, 420 ATK in Action Mode; Lv. 80, 4,610 HP, 785 ATK in Final Fantasy Mode), and normal accessories and healing items are turned off.',
+    'You can freely change your equipped Eikons and Mastered Abilities between every Circle.',
+    'Beating a Circle faster than its Target Time awards the Lv. 3 Time Bonus (1.5× final score plus 3 extra BP).',
+    'First-time Circle rewards include 4× Eludium (Circles 1, 6, 11, 16 — needed for Eludium Belt and Eludium Wristlets), 8 Creator Accessories (Circles 2, 4, 7, 9, 12, 14, 17, 19), 8 Radiant Eikon weapon appearances, Emblem of the Dark Season (Circle 20), and Opportunity (Final Fantasy Mode Circle 20 — required for Original Sin).',
   ],
   fixedAttributes: [
     {
@@ -875,13 +891,13 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
     },
   ],
   circle1Bottleneck: {
-    headline: 'Circle 1 S-Rank Bottleneck (5 BP Start vs. 6 BP Score Bonus)',
+    headline: 'Circle 1 S-Rank Tip (5 BP Start vs. 6 BP Score Bonus)',
     summary:
-      'Circles 1–5 are the tightest S-Rank checks of the entire FF Mode gauntlet: you start Circle 1 with only 5 BP while Score Bonus costs 6 BP, and you have zero Boon Potency ranks yet.',
+      'Circles 1–5 are the hardest S-Ranks in Final Fantasy Mode: you start Circle 1 with only 5 BP while Score Bonus costs 6 BP, and you have no Boon Potency upgrades yet.',
     steps: [
-      'Circle 1 Mandatory Buy: Spend 4 BP on Technical Combos (cannot afford Score Bonus 6 BP yet).',
-      'Circle 1 Score Target: Drag Waves 1–3 cleanly to finish with ~2.5M–3.0M raw points under the 3:10 FF Target Time -> 1.5× Lv. 3 Time Bonus pushes you past the ~4.0M S-Rank threshold (~4M needed across Circles 1–5).',
-      'Circle 2 Onward: Immediately buy Score Bonus (6 BP) + Aerial Attack Improvement (4 BP) alongside Technical Combos (4 BP) and keep all 3 active permanently (repurchase every 2 Circles).',
+      'Circle 1 First Buy: Spend 4 BP on Technical Combos (you cannot afford the 6-BP Score Bonus yet).',
+      'Circle 1: Build long combos across all three waves and finish in under 3:10. Aim for about 2.7–3 million points before the 1.5× Lv. 3 Time Bonus to reach about 4 million or more. That’s a useful S-rank target for the first five Circles.',
+      'Circle 2 Onward: Buy Score Bonus (6 BP), Aerial Attack Improvement (4 BP), and Technical Combos (4 BP) together, and keep all 3 running by rebuying them every 2 Circles.',
     ],
   },
   standardClearBlueprint: {
@@ -892,10 +908,10 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       'Odin — Dancing Steel + Gigaflare',
     ],
     steps: [
-      'Free 0-BP Boons (Circle 1): Turn on Timely Evasion, Timely Focus, and Timely Assistance immediately (last all 20 Circles for 0 BP!). Leave Timely Strikes OFF so it never wastes Zantetsuken below Lv. 5.',
-      'EP Upgrade Path: Put 2–3 ranks into Eikonic Ability Potency first, then 2–3 into Defense -> max Eikonic Ability Potency & Defense -> add 1–2 ranks of Boon Potency -> spend leftover EP on Max HP (skip Attack Potency since abilities + Tidal Torrent carry your damage).',
-      'Wave Formula: Open Wave 1 with Tsunami and Wave 2 with Ultimate Demise to clear packs instantly. On Wave 3 elites and Boss Circles (5, 10, 15, 20), keep safe distance spamming Serpent’s Cry Tidal Torrent + Diamond Dust to stagger fast, then dump Judgment Bolt + Gigaflare + Lv. 5 Zantetsuken.',
-      'Hoard BP Until Circle 15–20: Save nearly all BP across Circles 1–14. From Circle 15 onward, buy Limit Break Potency (5 BP — survives fatal hits at 1 HP and auto-triggers Limit Break regen!), then spend your remaining 65–75+ BP bank on Circle 20 (Odin) to activate every offensive/survival boon at once (do not mash Tidal Torrent nonstop into Odin’s partial blocks, and respect his one-shot Zantetsuken!).',
+      'In Circle 1, turn on Timely Evasion, Timely Focus, and Timely Assistance. They cost 0 Boon Points (BP) and last all 20 Circles. Leave Timely Strikes off so it doesn’t spend Zantetsuken below Lv. 5.',
+      'Spend Enhancement Points (EP) on 2–3 ranks of Eikonic Ability Potency first, then 2–3 ranks of Defense. Max out both, add 1–2 ranks of Boon Potency, and spend what’s left on Maximum HP. Skip Attack Potency; your abilities and Tidal Torrent do enough damage.',
+      'Start Wave 1 with Tsunami and Wave 2 with Ultimate Demise to clear each group. Against the tough enemies in Wave 3 and the bosses in Circles 5, 10, 15, and 20, stay back and use Tidal Torrent and Diamond Dust to stagger them. Follow with Judgment Bolt, Gigaflare, and Lv. 5 Zantetsuken.',
+      'Save most of your BP through Circle 14. Starting at Circle 15, buy Limit Break Potency (5 BP), which saves you at 1 HP and starts Limit Break if a hit would kill you. Spend your remaining 65–75+ BP on attack and survival Boons in Circle 20. Stop firing Tidal Torrent while Odin blocks, and dodge Zantetsuken; it can knock you out in one hit.',
     ],
   },
   epPriorities: [
@@ -983,7 +999,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       boon: 'Limit Break Potency',
       costBp: 5,
       duration: '1 Circle',
-      effect: '+15% LB stats, +50% LB HP regen, AND auto-activates Limit Break at 1 HP on a fatal blow!',
+      effect: '+15% Limit Break stats, +50% Limit Break healing, and fatal hits leave you at 1 HP while triggering Limit Break automatically.',
     },
     {
       tier: 'Standard Clear / Survival',
@@ -998,7 +1014,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
     { boon: 'HP Regain Potential', type: 'Survival', duration: '2 Circles', costBp: 4, effect: 'Raises HP Regain potential after damage to 40% and restores the Regain gauge by 3% every 3s.' },
     { boon: 'Precision Dodge HP Regain', type: 'Survival', duration: '2 Circles', costBp: 3, effect: 'Restores at least 2% Max HP to the HP Regain gauge per Precision Dodge (scales with attack power).' },
     { boon: 'Post-battle HP Recovery', type: 'Survival', duration: '1 Circle', costBp: 5, effect: 'Restores +10% Max HP upon clearing a Circle.' },
-    { boon: 'Limit Break Potency', type: 'Survival', duration: '1 Circle', costBp: 5, effect: 'Limit Break stat boosts +15%, LB HP regen +50%, and fatal hits leave Clive at 1 HP while auto-activating Limit Break.' },
+    { boon: 'Limit Break Potency', type: 'Survival', duration: '1 Circle', costBp: 5, effect: 'Limit Break stat boosts +15%, Limit Break healing +50%, and fatal hits leave Clive at 1 HP while activating Limit Break automatically.' },
     { boon: 'Damage Boost', type: 'Attack', duration: '2 Circles', costBp: 4, effect: 'Increases all HP damage and Will damage dealt by +5%.' },
     { boon: 'Counter Potency', type: 'Attack', duration: '2 Circles', costBp: 4, effect: 'Heatwave, Rook’s Gambit, Raging Fists, and Titanic Block deal +10% HP/Will damage and grant +30% score on successful counters.' },
     { boon: 'Recast Timer Reduction', type: 'Attack', duration: '2 Circles', costBp: 5, effect: 'Reduces Eikonic Ability cooldowns by 10%.' },
@@ -1021,12 +1037,12 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
     { boon: 'Timely Assistance', type: 'Timely', duration: 'Permanent', costBp: 0, effect: 'Torgal attacks and heals automatically without manual D-Pad inputs; lowers battle performance score.' },
   ],
   pointFarmingRotation: [
-    'Open every Circle immediately with Abyssal Tear (20s CD) so Lv. 4 Vent charges passively while you fight Wave 1.',
+    'Open every Circle right away with Abyssal Tear (20-second cooldown) so Lv. 4 Vent charges in the background while you fight Wave 1.',
     'Use basic & aerial sword combos (with Technical Combos + Aerial Attack Improvement) to push the Technical Meter to 2.0×+ before spending big abilities.',
     'Drop Aerial Blast at 2.0×+ and push groups into the whirlwind, letting it tick full multi-hits before finishing survivors with Thunderstorm, Deluge, Satellite, Impulse, Windup, Ice Age, or Mesmerize.',
     'Unleash Lv. 4 Vent on Wave 2 groups for massive points (often wipes fodder solo!), then keep Will-o’-the-Wykes active on FF Mode so stray hits do not drop your Technical Meter.',
     'Against single staggerable elites, shred Will with Leviathan’s Torrent, then farm stagger hits with Deluge + Aerial Blast + Limit Break combos (use Rift Slip to extend stagger time while Stagger Score Bonus is active).',
-    'Avoid Odin/nuke builds on Circles 1–14; slot Gigaflare, Tsunami, or Ultimate Demise from Circles 15+ strictly at 2.5×–3.0× Technical Multiplier (400K–500K pts per crowd; Gigaflare’s time-slow stacks huge points with Stagger Score Bonus).',
+    'Skip instant-kill Odin builds on Circles 1–14; bring Gigaflare, Tsunami, or Ultimate Demise from Circle 15 onward and only cast them at a 2.5×–3.0× Technical Multiplier (400K–500K points per crowd; Gigaflare’s time-slow earns huge points with Stagger Score Bonus).',
   ],
   bossCircles: [
     { circle: 5, boss: 'Infernal Ifrit', reward: 'Radiant Flametongue' },
@@ -1216,12 +1232,12 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
   ],
   epAndBpStrategy: [
     'Standard Clear (Occasio Calva Trophy / Opportunity): Prioritize Eikonic Ability Potency and Attack Potency with EP, plus Damage Boost (4 BP), Stagger Score Bonus (4 BP), Recast Timer Reduction (5 BP), Limit Break Potency (5 BP), and Post-Battle HP Recovery (5 BP). Use Cross Swell -> Ignition + Lightning Rod -> Dancing Steel -> Lv. 5 Zantetsuken to melt waves fast.',
-    'All-S-Rank FF Mode Run (Circle 21): Circle 1 starts with only 5 BP (Score Bonus costs 6 BP) — buy Technical Combos (4 BP) on C1 and hit ~2.5M–3.0M raw (~4.0M+ after 1.5× Lv. 3 Time Bonus). DO NOT buy Attack/Ability Potency early — killing enemies too fast starves your Technical Gauge! Max Boon Potency (Rank 2, 4,500 EP) and Boon Duration (Rank 1, 1,000 EP) first, then Max HP & Defense.',
+    'All-S-Rank Final Fantasy Mode Run (Circle 21): Circle 1 starts with only 5 BP (Score Bonus costs 6 BP) — buy Technical Combos (4 BP) on Circle 1 and aim for ~2.5M–3.0M raw points (~4.0M+ after the 1.5× Lv. 3 Time Bonus). Do NOT buy Attack or Ability Potency early because killing enemies too quickly starves your Technical Gauge. Max Boon Potency (Rank 2, 4,500 EP) and Boon Duration (Rank 1, 1,000 EP) first, then Max HP and Defense.',
     'From Circle 2 onward, keep Score Bonus (6 BP), Technical Combos (4 BP), and Aerial Attack Improvement (4 BP) active permanently (repurchase every 2 Circles), spending spare BP on Stagger Score Bonus (4 BP, 200% stagger cap!) -> Eikonic Ability Score Bonus (5 BP) -> Technical Fenrir (4 BP) -> Magic Burst Cooldown (4 BP).',
     'Build the Technical Multiplier to 2.0×–3.0× with basic aerial combos, Abyssal Tear (Lv. 4 Vent), Aerial Blast, Thunderstorm, Deluge, and Satellite before unleashing big finishers; finish inside Target Time for the 1.5× Lv. 3 Time Bonus (+3 BP).',
   ],
   timelyBoonsNote:
-    '0-BP Timely Boons (Timely Evasion, Timely Focus, Timely Strikes, Timely Assistance) NEVER disable the Occasio Calva Trophy or Opportunity drop! They only reduce your battle performance score (preventing S-Ranks for Circle 21).',
+    'The four free Timely Boons (Evasion, Focus, Strikes, and Assistance) never block the Occasio Calva trophy or the Opportunity drop. They do lower your score, so turn them off if you’re aiming for the S ranks that unlock Circle 21.',
   circle21SecretBoss: {
     unlockCondition:
       'Achieve an S-Rank on ALL 20 Circles in a single Final Fantasy Mode Kairos Gate run.',
@@ -1307,7 +1323,7 @@ export const MEDALS_OF_VALOR: MedalOfValorEntry[] = [
     bossName: 'Titan / Titan Lost',
     spoilerSafeName: 'Earth Eikon & Enraged Earth Eikon',
     stage: 'Drake’s Fang (#43 Into the Darkness)',
-    tip: '20-minute multi-phase gauntlet where Phase 3 floating melee arcs are the chief run-ender; spam Fireball through the Phase 2 boulder tunnel and hit every Cinematic Clash/Evasion prompt.',
+    tip: 'Long 20-minute multi-phase battle where Phase 3’s wide floating sweeps are the main threat. Fire Fireball nonstop through the Phase 2 boulder tunnel and hit every Cinematic Clash and Evasion prompt.',
   },
   {
     id: 'medal-11',

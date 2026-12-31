@@ -98,7 +98,7 @@ const STEP_KIND_META: Record<
   main: { label: 'Main Story', badgeClass: 'xvi-badge-neutral' },
   boss: { label: 'Boss & Eikon', badgeClass: 'xvi-badge-ember' },
   cutoff: { label: 'Route Watchpoint', badgeClass: 'xvi-badge-ember' },
-  side: { label: 'Side Wave & Hunts', badgeClass: 'xvi-badge-gold' },
+  side: { label: 'Side Quests', badgeClass: 'xvi-badge-gold' },
   dlc: { label: 'DLC Chronicle', badgeClass: 'xvi-badge-aether' },
   'ng-plus': { label: 'NG+ FF Mode', badgeClass: 'xvi-badge-aether' },
 };
@@ -410,6 +410,7 @@ export function StoryWalkthroughView({
   };
 
   const stepsToRender = focusPosition ? [focusPosition.step] : visibleSteps;
+  const pastMainStory = currentAct.act > 4;
   const actDoneCount = actSteps.reduce((sum, step) => sum + (isChecked(step.id) ? 1 : 0), 0);
   const actIndex = availableActs.indexOf(currentAct);
   const prevAct = availableActs[actIndex - 1];
@@ -865,6 +866,7 @@ export function StoryWalkthroughView({
                   onToggleScope={toggleScope}
                   onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
                   compact
+                  hideEndgameScopes={!pastMainStory}
                   caption="Walkthrough directions, Boss Quick-Cards, cutoff/crafting warnings, shop unlocks, and permanent missables always remain visible."
                 />
               )}
@@ -1103,7 +1105,11 @@ export function StoryWalkthroughView({
                           <span
                             className={`rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider ${kindMeta.badgeClass}`}
                           >
-                            {isPreTimeskipPonr ? 'Point of No Return' : kindMeta.label}
+                            {isPreTimeskipPonr
+                              ? 'Point of No Return'
+                              : step.kind === 'side' && allHunts.length > 0
+                                ? 'Side Quests & Hunts'
+                                : kindMeta.label}
                           </span>
                           {step.missable && (
                             <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
@@ -1265,7 +1271,7 @@ export function StoryWalkthroughView({
                               aria-hidden="true"
                             />
                             <span className="font-crest uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                              Full {preTimeskipQuests.length}-Quest Pre-Timeskip Realm Ledger (
+                              Full {preTimeskipQuests.length}-Quest Pre-Timeskip Realm Checklist (
                               {preTimeskipDoneCount}/{preTimeskipQuests.length} complete)
                             </span>
                           </span>
@@ -1651,7 +1657,11 @@ export function StoryWalkthroughView({
                                       />
                                     </summary>
                                     <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
-                                      <HuntEntryBody mark={mark} idLookup={idLookup} />
+                                      <HuntEntryBody
+                                        mark={mark}
+                                        idLookup={idLookup}
+                                        showFinalFantasyMode={pastMainStory}
+                                      />
                                     </div>
                                   </details>
                                 </div>
@@ -1705,7 +1715,11 @@ export function StoryWalkthroughView({
                                       />
                                     </summary>
                                     <div className="border-t border-[var(--border-subtle)] px-1 pb-2.5 pt-2">
-                                      <TrialEntryBody trial={trial} idLookup={idLookup} />
+                                      <TrialEntryBody
+                                        trial={trial}
+                                        idLookup={idLookup}
+                                        showFinalFantasyMode={pastMainStory}
+                                      />
                                     </div>
                                   </details>
                                 </div>
@@ -1865,7 +1879,11 @@ export function StoryWalkthroughView({
                                 />
                               </summary>
                               <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                                <GearEntryBody gear={gear} idLookup={idLookup} />
+                                <GearEntryBody
+                                  gear={gear}
+                                  idLookup={idLookup}
+                                  showFinalFantasyMode={pastMainStory}
+                                />
                               </div>
                             </details>
                           ))}
@@ -2028,8 +2046,8 @@ export function StoryWalkthroughView({
             <>
               <ScratchpadBox
                 noteKey={actNoteKey}
-                label={`${currentAct.shortLabel} Marginal Notes`}
-                placeholder={`Record reminders for ${currentAct.shortLabel} (missing chests, Eikon setups, crafting materials)…`}
+                label={`${currentAct.shortLabel} Notes`}
+                placeholder={`Write down reminders for ${currentAct.shortLabel} (missed chests, favorite abilities, or items to keep)…`}
               />
 
               <nav

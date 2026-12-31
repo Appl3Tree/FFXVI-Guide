@@ -50,7 +50,7 @@ export function SyncConflictModal() {
       onClose={() => {}}
       closeDisabled={true}
       title="Choose How to Combine Your Progress"
-      subtitle="We found different codex progress on this device and in your cloud save. Pick how you want to continue."
+      subtitle="Your progress on this device differs from your cloud save. Choose which progress to keep, or combine the two."
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-4">
@@ -126,9 +126,9 @@ export function SyncConflictModal() {
           <div className="callout-gold space-y-1 p-3 text-xs text-[var(--text-primary)]">
             {conflict.differingNoteKeys.length > 0 && (
               <p>
-                • {conflict.differingNoteKeys.length} differing marginal{' '}
-                {conflict.differingNoteKeys.length === 1 ? 'note' : 'notes'} (Merge keeps both
-                versions cleanly).
+                • {conflict.differingNoteKeys.length} different{' '}
+                {conflict.differingNoteKeys.length === 1 ? 'note' : 'notes'}. Combining progress
+                keeps both versions.
               </p>
             )}
             {conflict.differingCutoffIds.length > 0 && (
@@ -149,7 +149,7 @@ export function SyncConflictModal() {
           >
             <GitMerge className="h-4 w-4" aria-hidden="true" />
             <span>
-              {busyChoice === 'merge' ? 'Merging…' : 'Merge Both (Recommended)'}
+              {busyChoice === 'merge' ? 'Combining…' : 'Combine Both (Recommended)'}
             </span>
           </button>
           <button

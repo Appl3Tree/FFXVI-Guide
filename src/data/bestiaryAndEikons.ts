@@ -65,7 +65,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     telegraphs:
       'Hugo chains heavy haymakers into Voice of the Land ground ripples, Upheaval shockwave rings, and the multi-stage Torment barrage. Titan / Titan Lost spans four massive Eikon phases culminating in floating melee arcs and boulder-tunnel sprints.',
     staggerAndCounterTips:
-      'Farm Rook’s Gambit counters off Hugo’s punch chains and Deadly Leap over Voice of the Land. Against Titan, spam Fireball through the boulder tunnel, release Brimstone in the red sweet spot to tank Stone’s Throw or burst stagger, and watch every Cinematic Clash / Evasion prompt closely (color-coded in FF Mode!).',
+      'Counter Hugo’s punches with Rook’s Gambit and use Deadly Leap to jump over Voice of the Land. Against Titan, keep firing Fireball through the boulder tunnel. Release Brimstone in the red zone to block Stone’s Throw or deal damage during stagger, and watch for the Cinematic Clash and Evasion prompts.',
     tags: ['base'],
   },
   {
@@ -185,7 +185,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     telegraphs:
       'Coeurl-family beast using twin whisker whips, lunging bites, and crackling electrical arcs across the stone yard.',
     staggerAndCounterTips:
-      'Short duel immediately after the five-year timeskip. Test Ramuh’s Blind Justice + Pile Drive here, stay patient on its double-swipe whip cadence, and finish cleanly with Deadly Takedown -> Limit Break.',
+      'Try Ramuh’s Blind Justice and Pile Drive here. Dodge both whip swipes, then use Deadly Takedown when its Will Gauge is halfway down. Save Limit Break for the full stagger.',
     tags: ['base'],
   },
   {
@@ -253,7 +253,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     questOrLocation: 'The Sagespire — Landing Boss Chamber (Echoes of the Fallen DLC)',
     keyDrops: 'Aqueous Humours ×3 (DO NOT SELL — mandatory for Omega Weapon!)',
     telegraphs:
-      'Deadly Ahriman-class sovereign using All Eyes clone lasers, Aka Manah electrified drop lanes, and Roulette (massive spinning floor AoE that instant-kills inside the lit wedge; 2nd Roulette adds 4 sweeping clones + homing orbs). Hard HP lock: MUST cast Roulette twice before it can die!',
+      'Watch the clones’ lasers during All Eyes and the lanes that light up during Aka Manah. The lit wedge during Roulette kills you instantly; the second Roulette adds 4 sweeping clones and homing orbs. You can only finish Angra Mainyu after it casts Roulette twice.',
     staggerAndCounterTips:
       'Rook’s Gambit excels here — counter its frequent close-range Bite for massive Will damage. After every Roulette finishes, Angra Mainyu slumps to the ground (+5% damage taken) — Lunge in immediately for a free Lightning Rod + Dancing Steel setup, holding your kill finisher past the 2nd Roulette.',
     tags: ['dlc'],
@@ -459,7 +459,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     category: 'Enemy Archetype',
     realm: 'Global',
     questOrLocation: 'Stillwind, Whispering Waters (Carrot) & Mysidia (Master Tonberry, Tonberry King)',
-    keyDrops: 'Carrot → Morbol Flower (Stillwind Morbol drops NO items!); Master Tonberry → Fool’s Gold; Tonberry King → Notched Tang',
+    keyDrops: 'Carrot drops a Morbol Flower. The Stillwind Morbol drops no items. Master Tonberry drops Fool’s Gold; Tonberry King drops a Notched Tang.',
     telegraphs:
       'Morbols sweep Bad Breath cones and tentacle slams. Mysidian Tonberries sharpen red-glowing Chef’s Knives for lethal lunges; Tonberry King teleports into Reaper Combo and Everyone’s Grudge adds.',
     staggerAndCounterTips:
@@ -488,7 +488,7 @@ export const EIKON_CODEX: EikonCodexEntry[] = [
     ],
     ultimate: 'Limit Break (Semi-Primed Surge — 3,000 AP)',
     apToMaster: 8260,
-    unlockNote: 'Core abilities available from Prologue; Limit Break, Will-o’-the-Wykes, and Ignition unlock after #22 Buried Memories.',
+    unlockNote: 'Clive starts with his basic moves. Limit Break first becomes usable during the Infernal Shadow fight in #22 Buried Memories. Will-o’-the-Wykes and Ignition become available after the quest.',
     comboNote:
       'Will-o’-the-Wykes is mandatory S-tier hit insurance for Medals of Valor, Kairos Gate, and safe Dancing Steel setups; Ignition sweeps packs cleanly into AoE nukes.',
     tags: ['base'],

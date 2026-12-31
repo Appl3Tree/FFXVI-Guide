@@ -122,7 +122,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       `${trial.trialName} · ${trial.location}`,
       'Chronolith',
       trial.tags,
-      `${eikon} ${trial.realm} ${trial.finalBoss} ${trial.rewardAccessory} ${trial.rewardEffect} ${techniqueNames} ${stageAbilities}`,
+      `${eikon} ${trial.realm} ${trial.finalBoss} ${trial.rewardAccessory} ${trial.rewardEffect} ${trial.ffRewardEffect ?? ''} ${techniqueNames} ${stageAbilities}`,
     );
   }
   for (const medal of MEDALS_OF_VALOR) {

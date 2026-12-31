@@ -727,7 +727,7 @@ export function ForgeGearNgPlusView({
             <summary className="flex items-center justify-between gap-2 px-4 py-3 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
               <span className="inline-flex items-center gap-2">
                 <BlackthorneAnvilSwordIcon className="h-4 w-4" />
-                <span>Ultimate Weapon Forge Tree Schematic (Gotterdammerung → Ultima → Original Sin)</span>
+                <span>Crafting Gotterdammerung, Ultima Weapon &amp; Original Sin</span>
               </span>
               <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
             </summary>
@@ -739,7 +739,7 @@ export function ForgeGearNgPlusView({
           <div className="callout-ember flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
             <WaxSealAlertIcon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-ember-strong)]" />
             <p>
-              <strong>Fatal Weapon Sell Traps:</strong> NEVER sell <strong>Ragnarok</strong>,{' '}
+              <strong>Weapons to Keep:</strong> Don’t sell <strong>Ragnarok</strong>,{' '}
               <strong>Fallen Enforcer</strong>, <strong>Tidestrike</strong>, or any{' '}
               <strong>Eikon sword</strong> (Stormcry through Everdark). Forge{' '}
               <strong>Gotterdammerung (3× Orichalcum)</strong> before spending Orichalcum on
@@ -1588,7 +1588,7 @@ export function ForgeGearNgPlusView({
             {/* Active Platform Parity & Key Trophy Traps */}
             <div className="callout-ember space-y-1.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
               <p className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-ember-strong)]">
-                Key Trophy Guards (Supersoaker · Masterclass · Timely Rings)
+                Trophy Tips: Supersoaker, Masterclass &amp; Timely Rings
               </p>
               <p>
                 • <strong>Supersoaker (PS5 English mistranslation):</strong> You must{' '}

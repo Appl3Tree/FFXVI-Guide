@@ -12,7 +12,7 @@ interface ScratchpadBoxProps {
 export function ScratchpadBox({
   noteKey,
   label,
-  placeholder = 'Inked marginalia: track Orichalcum counts, remaining Pre-Timeskip quests, Eikon loadouts, or Kairos Circle notes…',
+  placeholder = 'Write down reminders for quests, crafting materials, or favorite Eikon abilities…',
 }: ScratchpadBoxProps) {
   const { state, setNote, authGeneration, getAuthGeneration } = useGuideProgress();
   const savedText = state.notes[noteKey] ?? '';

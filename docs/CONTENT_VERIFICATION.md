@@ -141,3 +141,22 @@ Live GameFAQs guide indexes for PS5 (`300958`), PC (`300959`), and Xbox Series X
 | `act7-01`–`act7-04` NG+ / Kairos / AP | `Lost_Nemo10 /final-fantasy-mode`, `/kairos-gate`; `PowerPyx` | Added FF Mode conversion checklist (`+3` shop gear, Reforged/Reinforced drops, Flawless mats, Valuable scaling, `×3` Mark Gil / `×400` quest EXP), PowerPyx Standard-Clear Kairos setup, and Trophy vs. Prestige boundary. | Compared & upgraded (browser QA pending) |
 | **Chronoliths & Kairos (`chronolithsAndKairos.ts`, `ChronolithsKairosView.tsx`, `entryBodies.tsx`)** | `Lost_Nemo10 /chronolith-trials`, `/kairos-gate`; `PowerPyx`; `GameRant` | Added Stage 1–3 Action & FF Mode wave-by-wave enemy lineups across all 8 Chronoliths + Trial #7 Odin Timely Strikes unequip warning; added complete **25-Boon Catalog**, PowerPyx Standard-Clear Blueprint, and exact Wave 1–3 Action vs. FF Mode enemy counts & Lv. 3 Target Times for Circles 1–20 (+ Circle 21). | Compared & upgraded (browser QA pending) |
 | **Side Quests, Hunts, Rolls, Bestiary & Forge (`sideQuests.ts`, `notoriousMarks.ts`, `wallAndRolls.ts`, `fullBestiaryAndShops.ts`, `fullInventory.ts`, `forgeAndTrophies.ts`, `actMeta.ts`)** | `Lost_Nemo10`, `Monistic_Turtle`, `PowerPyx`, `RPG Site`, `Gamer Escape`, `Jegged`, `TrueAchievements` | Added `SIDE_QUEST_FF_REWARD_RULES` + Patch 1.31 AP buff note; added per-mark `baseExp` & `baseAp` + FF Mode `×3` Gil / `×2` AP display across all 32 Marks; resolved all 11 factual/conflict items above and separated Kairos Radiant cosmetic skins from NG+ Reforged chain ingredients. | Compared & upgraded (browser QA pending) |
+
+---
+
+## Unknown / Unverified Data
+
+Items below are intentionally omitted or left unpinned in player-facing copy rather than guessed, with the exact verification blocker recorded:
+
+1. **Exact Numerical Boss & Enemy HP Pools (`bestiaryAndEikons.ts`, `fullBestiaryAndShops.ts`, `notoriousMarks.ts`):**
+   - **What is omitted:** Numerical HP totals are omitted cleanly across Bestiary, Boss Quick-Cards, and Hunt Board cards (no `"HP unverified"` or placeholder text is rendered).
+   - **Why it could not be verified:** *Final Fantasy XVI* does not display enemy or boss maximum HP numbers in the in-game UI, Thousand Tomes bestiary, or Arete Stone, and authoritative guides (`Lost_Nemo10`, `Monistic_Turtle`, `PowerPyx`, `Gamer Escape`, `Jegged`) do not publish corroborated per-level / per-mode HP tables across all 638 foes.
+2. **Exact Common-Material Drop Percentages (`fullBestiaryAndShops.ts`):**
+   - **What is omitted:** Non-guaranteed common field drops (e.g., `Wyrrite`, `Sharp Fang`, `Bloody Hide`, `Steelsilk`, `Magicked Ash`, `Goblin Coin`, `Black Blood`) list confirmed item pools without fabricated `%` drop rates, whereas guaranteed boss, mark, and quest quantities (`×1`, `×2`, `×3`, etc.) are stated explicitly.
+   - **Why it could not be verified:** The surveyed authoritative sources (`Lost_Nemo10`, `Monistic_Turtle`, `PowerPyx`, `Gamer Escape`, `Jegged`) record enemy drop pools rather than exact per-encounter percentage drop rates for standard field enemies.
+3. **`Night Terrors` (Amber Merchant) & `Betrayal` (Boklad Markets) Initial Gil Prices (`wallAndRolls.ts`, `fullBestiaryAndShops.ts`, `storyWalkthrough.ts`):**
+   - **What is omitted:** The temporary Amber merchant price for *Night Terrors* and the Boklad Markets price for *Betrayal* prompt the player to check the shop counter directly (while keeping the corroborated `20,000 Gil` Charon's Toll migration price for *Night Terrors*).
+   - **Why it could not be verified:** Primary sources disagree directly — `Lost_Nemo10 /shops` lists `40,000 Gil` for *Night Terrors* in Amber while `Lost_Nemo10 /curiosities` and `RPG Site` list `20,000 Gil`; for *Betrayal* in Boklad Markets, `Lost_Nemo10`, `Game8`, and `Jegged` list `20,000 Gil` while `RPG Site` and `Gamer Guides` list `40,000 Gil`.
+4. **Exact Per-Circle Kairos Gate S-Rank Point Cutoffs (`chronolithsAndKairos.ts`):**
+   - **What is omitted:** Circle 1–5 S-Rank guidance uses an approximate `~4.0M+` post-multiplier score target (`~2.7M–3.0M` raw before the `1.5×` Lv. 3 Time Bonus) rather than claiming exact integer point cutoffs for each individual Circle 1–20.
+   - **Why it could not be verified:** The game does not display exact S-Rank score thresholds in-game, and the surveyed Kairos Gate guides (`Lost_Nemo10 /kairos-gate`, `Jegged`, `PowerPyx`, `GameRant`) report tested score bands rather than exact internal thresholds.

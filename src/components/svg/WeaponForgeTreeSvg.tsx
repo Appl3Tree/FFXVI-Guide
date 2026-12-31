@@ -47,10 +47,10 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
             Blacksmith’s Blues I–IV Draft:
           </text>
           <text x="28" y="103" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
-            • 1× Ragnarok (BB IV — NEVER SELL)
+            • 1× Ragnarok (Blacksmith’s Blues IV)
           </text>
           <text x="28" y="121" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
-            • 3× Orichalcum (S-Hunts / Duty / Mgmt II)
+            • 3× Orichalcum (S-rank hunts or quests)
           </text>
           <text x="28" y="139" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 2× Darksteel (Thanatos + Prince of Death)
@@ -78,7 +78,7 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
             7. Everdark Reforged (565 / 565)
           </text>
           <text x="320" y="158" fill="var(--text-muted)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
-            + 1× Utterance of Creation (NG+ FF Start)
+            + 1× Utterance of Creation (NG+ start)
           </text>
 
           {/* Arrow -> Ultima Weapon */}
@@ -118,7 +118,7 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
             ORIGINAL SIN (750 / 750)
           </text>
           <text x="908" y="84" fill="var(--text-primary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12.5" fontWeight="700">
-            True BiS (Rising Tide + FF Mode):
+            Strongest Sword (The Rising Tide):
           </text>
           <text x="908" y="103" fill="var(--text-secondary)" fontFamily="EB Garamond, Georgia, serif" fontSize="12">
             • 1× Ultima Weapon
@@ -130,7 +130,7 @@ export const WeaponForgeTreeSvg = memo(function WeaponForgeTreeSvg() {
             • 1× Flawless Water Shard
           </text>
           <text x="908" y="158" fill="var(--accent-ember-strong)" fontFamily="EB Garamond, Georgia, serif" fontSize="12" fontWeight="600">
-            • 1× Opportunity (Kairos FF C20)
+            • 1× Opportunity (Kairos Gate Circle 20)
           </text>
 
           {/* Bottom Strip: DLC Parallel Weapons */}

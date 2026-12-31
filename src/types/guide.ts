@@ -192,6 +192,7 @@ export interface ChronolithStageLoadout {
   actionWaves?: string;
   ffWaves?: string;
   bossNote?: string;
+  ffBossNote?: string;
 }
 
 export interface ChronolithAdditionalBonus {
@@ -211,6 +212,7 @@ export interface ChronolithTrialEntry {
   finalBoss: string;
   rewardAccessory: string;
   rewardEffect: string;
+  ffRewardEffect?: string;
   isDlc?: boolean;
   tips: string;
   trapWarning?: string;

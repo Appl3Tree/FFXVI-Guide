@@ -43,15 +43,21 @@ requireCues(
   actText(2),
   /18\s+Pre-Timeskip/i,
   /#26\s+The\s+Crystals'\s+Curse/i,
+  /won't cost you any wall collectibles or trophies/i,
+  /Charon's\s+Toll/i,
+);
+requireCues(
+  'Pre-timeskip rewards overview',
+  guide.VALISTHEA_PRIMER_GUIDE.timeskip.bullets.join(' '),
   /0\s+Renown/i,
   /0\s+Trophies/i,
-  /Charon's\s+Toll/i,
 );
 
 const preQuests = guide.SIDE_QUESTS.filter((q) => q.missable);
 check(preQuests.length === 18, `Expected exactly 18 missable pre-timeskip quests, got ${preQuests.length}`);
 for (const q of preQuests) {
-  requireCues(`Missable quest ${q.id}`, `${q.rewards} ${q.cutoffNote ?? ''}`, /0\s+Renown/i, /#26/i);
+  requireCues(`Missable quest ${q.id}`, q.cutoffNote, /#26/i);
+  check(!/\b[1-9]\d*\s+Renown\b/i.test(q.rewards), `Missable quest ${q.id} must not award Renown`);
 }
 
 // 2. Crafting Traps: Ragnarok, Darksteel (2), Primitive Battlehorn (1), Orichalcum priority (6 Base / 8 Rising Tide)
@@ -133,7 +139,7 @@ requireCues(
   /Opportunity/i,
   /Original\s+Sin/i,
   /ZERO\s+mid-run/i,
-  /Timely\s+Boons.*NEVER/i,
+  /Timely\s+Boons.*never block/i,
   /Forget\s+all\s+upgrades/i,
   /1,280\s+AP/i,
   /Ravenwit\s+Walls/i,

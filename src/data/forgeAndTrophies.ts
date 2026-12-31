@@ -290,7 +290,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     baseStats: 'Auto-Evade, Slow-Mo Dodge, Auto-Combo, Auto-Heal, Auto-Torgal',
     source: 'Automatically granted during #4 Sunrise, Sunset and #9 Fanning Embers.',
     notes:
-      '100% TROPHY-SAFE! Equipping Timely Rings NEVER disables ANY of the 69 Trophies / Achievements — including Fantasy, Finally (FF Mode), OMG, Thou Brakest the Head, or You’re Not the Boss of Me (only disabled in Ultimaniac Arcade leaderboards).',
+      'Timely Rings never disable any of the 69 trophies or achievements — you can earn every single one while using them.',
     tags: ['base'],
   },
   {
@@ -658,7 +658,7 @@ export const LIMITED_MATERIALS_AND_SHOPS: MaterialShopEntry[] = [
     id: 'mat-14',
     name: 'Charon’s Toll (The Hideaway)',
     kind: 'Crafting Hub / Merchant',
-    supplyOrRealm: 'The Hideaway (primary hub merchant + roll fallback)',
+    supplyOrRealm: 'The Hideaway (also sells music rolls from closed shops)',
     sourcesOrStock: 'Sells The Wages of Warcraft (15k), On Fortune and the Heavens (5.5k), The Golden Testament (5k), Channeler’s Whispers (20k), unlimited common mats (from #44), Tonics/Elixirs, Clear-Save v1.21/v1.31 Rolls, and Eikonoklasm.',
     warningOrTip: 'ZERO MISSABLE SHOP ROLLS: Any Orchestrion Roll from a closed town merchant (Lostwing, Eastpool, Moore, Amber) automatically migrates to Charon’s Toll!',
     tags: ['base', 'dlc'],
@@ -742,21 +742,21 @@ export const PLATFORM_EDITION_MATRIX: PlatformEditionRow[] = [
     label: 'PC (Steam)',
     totalTrophies: 69,
     breakdown: '50 Base (incl. The Chronicler) + 6 Echoes + 13 Rising Tide = 69',
-    platformNotes: 'Exact 1:1 achievement parity with PS5 — includes The Chronicler meta-achievement and unified Patch 1.31+ balance.',
+    platformNotes: 'Steam has the same achievements as PlayStation 5, including The Chronicler, and the same combat balance from update 1.31 onward.',
   },
   {
     platform: 'epic',
     label: 'PC (Epic Games Store)',
     totalTrophies: 69,
     breakdown: '50 Base (incl. The Chronicler Platinum) + 6 Echoes + 13 Rising Tide = 69',
-    platformNotes: 'Full 69-achievement parity with PS5 and Steam including Epic Platinum tier for The Chronicler.',
+    platformNotes: 'Epic has the same 69 achievements as PlayStation 5 and Steam. The Chronicler is the Platinum achievement.',
   },
   {
     platform: 'xbox',
     label: 'Xbox Series X|S (Play Anywhere)',
     totalTrophies: 69,
     breakdown: '50 Base (incl. The Chronicler) + 6 Echoes + 13 Rising Tide = 69 (1,095G)',
-    platformNotes: 'Supports Xbox Play Anywhere cross-save between Xbox Series X|S and Windows PC; full 69-achievement parity.',
+    platformNotes: 'Xbox has the same 69 achievements. Xbox Play Anywhere lets you switch between Xbox Series X|S and Windows PC with the same save.',
   },
 ];
 
@@ -892,7 +892,7 @@ export const FFXVI_ACHIEVEMENTS: AchievementEntry[] = [
     grade: 'Gold',
     conditionSafe: 'Complete the Base Game main story at Origin (#68 Of Gods and Men).',
     conditionReal: 'Defeat Ultimalius in Origin and complete the Base Game.',
-    guideTip: 'Create your Clear Save File afterward to unlock NG+ Final Fantasy Mode and Kairos Gate.',
+    guideTip: 'Save your Clear Game Data afterward to unlock New Game+ Final Fantasy Mode (and bonus Arete Stone challenges once you finish The Rising Tide).',
     tags: ['base'],
   },
   {
@@ -1072,7 +1072,7 @@ export const FFXVI_ACHIEVEMENTS: AchievementEntry[] = [
     pack: 'Base Game',
     grade: 'Gold',
     conditionSafe: 'Upgrade all Base Game feats and abilities to their maximum (118,400 AP).',
-    guideTip: 'Farm Waloed Akashic Hyenas east of Ravenwit Walls (1,280 AP/run w/ Wages of Warcraft +1). PATCH 1.31 FIX: If it fails to pop with DLC installed, Hold Touch Pad ("Forget all upgrades") then press L3 ("Learn all recommended abilities")!',
+    guideTip: 'Farm the 5 Akashic Hyenas east of Ravenwit Walls in Waloed (1,280 AP per run with The Wages of Warcraft +1). Patch 1.31 fix: if the trophy does not unlock with DLC installed, hold Touch Pad (“Forget all upgrades”) and press L3 (“Learn all recommended abilities”).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -1367,8 +1367,8 @@ export const FFXVI_ACHIEVEMENTS: AchievementEntry[] = [
     name: 'Supersoaker',
     pack: 'The Rising Tide',
     grade: 'Bronze',
-    conditionSafe: 'DEFEAT (not merely strike!) 3+ enemies with Tidal attacks during one unlimited-ammo Quick Refill (♾️) window.',
-    guideTip: 'PS5 ENGLISH MISTRANSLATION WARNING! The PS5 English trophy text erroneously says "Strike three or more enemies", whereas the original Japanese & Xbox/TrueAchievements text confirm the real requirement is DEFEATING 3+ enemies before the ♾️ Quick Refill timer expires! Master Serpent’s Cry first for a longer ♾️ window, weaken a pack of 4+ low-level Rosarian wolves/goblins, trigger Quick Refill (Feat -> Feat inside white ring), and kill 3+ with Tidal Torrent/Stream!',
+    conditionSafe: 'Defeat at least 3 enemies with Tidal attacks during a single Quick Refill.',
+    guideTip: 'PS5 English mistranslation warning: the trophy text says “strike,” but you must defeat at least 3 enemies during one Quick Refill. Master Serpent’s Cry to make Quick Refill last longer, weaken 4+ low-level wolves or goblins in Rosaria, press the Feat button again inside the white ring to trigger Quick Refill, and finish 3+ with Tidal Torrent or Tidal Stream before the unlimited ammo runs out.',
     tags: ['dlc'],
   },
   {
@@ -1388,7 +1388,7 @@ export const FFXVI_ACHIEVEMENTS: AchievementEntry[] = [
     grade: 'Bronze',
     conditionSafe: 'Acquire and master all Water Eikon and 9th Eikon abilities (32,500 AP).',
     conditionReal: 'Acquire and master all Leviathan (11,900 AP) and Ultima (20,600 AP) abilities.',
-    guideTip: 'Requires 32,500 AP total — you can temporarily Reset ("Forget All") Base Eikon AP just to pop this trophy immediately, or farm 26 runs at Waloed Akashic Hyenas!',
+    guideTip: 'Requires 32,500 AP total — you can temporarily reset (“Forget All”) your Base Eikon AP to unlock this trophy right away, or farm 26 quick runs on the Akashic Hyenas east of Ravenwit Walls.',
     tags: ['dlc', 'postgame'],
   },
   {

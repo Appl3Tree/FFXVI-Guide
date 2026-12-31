@@ -363,13 +363,13 @@ export function ChronolithsKairosView({
               <div className="grid gap-2.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:grid-cols-2">
                 <p>
                   <strong className="font-semibold text-[var(--text-primary)]">
-                    Locked Auto-Mastered Kits:{' '}
+                    Preset Abilities:{' '}
                   </strong>
                   {CHRONOLITH_SHARED_RULES.abilityRule}
                 </p>
                 <p>
                   <strong className="font-semibold text-[var(--text-primary)]">
-                    Zero Consumables:{' '}
+                    Healing:{' '}
                   </strong>
                   {CHRONOLITH_SHARED_RULES.healingRule}
                 </p>
@@ -506,7 +506,7 @@ export function ChronolithsKairosView({
                 <span>Arete Stone · 20-Circle Endgame Gauntlet + Secret Circle 21</span>
               </p>
               <h3 className="mt-0.5 font-grimoire text-2xl font-bold text-[var(--text-primary)]">
-                Kairos Gate Rules, Circle 1 S-Rank Blueprint &amp; Circles 1–21 Ledger
+                Kairos Gate: Rules, S-Rank Tips &amp; Circle Guide
               </h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 <SpoilerText text={KAIROS_GATE_GUIDE.unlockCondition} />
@@ -607,7 +607,7 @@ export function ChronolithsKairosView({
             <div className="grid gap-4 lg:grid-cols-2">
               <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-2.5">
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                  EP Enhancement Priority (FF Mode All-S-Rank)
+                  Which Enhancements to Buy for S Ranks
                 </h4>
                 <ol className="space-y-2.5 text-xs leading-relaxed">
                   {KAIROS_GATE_GUIDE.epPriorities.map((ep) => (
@@ -636,15 +636,15 @@ export function ChronolithsKairosView({
 
               <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-2.5">
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
-                  BP Boon Priority Ledger
+                  Which Boons to Buy First
                 </h4>
                 <div className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                         <th scope="col" className="px-2.5 py-2">Boon</th>
-                        <th scope="col" className="px-2.5 py-2">Cost / Dur.</th>
-                        <th scope="col" className="px-2.5 py-2">Role &amp; S-Rank Effect</th>
+                        <th scope="col" className="px-2.5 py-2">Cost / Duration</th>
+                        <th scope="col" className="px-2.5 py-2">Effect</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -688,7 +688,7 @@ export function ChronolithsKairosView({
               <div className="flex items-center gap-2">
                 <KairosGateSigilIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                  Wave-by-Wave Technical Point-Farming Rotation (2.0×–3.0× Multiplier)
+                  How to Build a 2.0×–3.0× Score Multiplier
                 </h4>
               </div>
               <ol className="space-y-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -791,7 +791,7 @@ export function ChronolithsKairosView({
                   <thead>
                     <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                       <th scope="col" className="px-3 py-2">Circle</th>
-                      <th scope="col" className="px-3 py-2">Lv. 3 Time (Action / FF)</th>
+                      <th scope="col" className="px-3 py-2">Lv. 3 Time (Action / Final Fantasy)</th>
                       <th scope="col" className="px-3 py-2">Enemy Waves by Mode</th>
                       <th scope="col" className="px-3 py-2">First-Time Reward (Repeat)</th>
                     </tr>
@@ -1040,8 +1040,8 @@ export function ChronolithsKairosView({
 
       <ScratchpadBox
         noteKey="trials-notes"
-        label="Trials & Kairos Marginal Notes"
-        placeholder="Note your Kairos Gate Eikon loadout, Boon rotation, or next Medal of Valor stage…"
+        label="Trials & Endgame Notes"
+        placeholder="Write down your favorite abilities, which Boons to buy, or which Medal of Valor to try next…"
       />
     </div>
   );

@@ -11,8 +11,8 @@ export const SCOPE_OPTIONS: readonly ScopeOption[] = [
   { id: 'base', label: 'Base Game', shortLabel: 'Base' },
   { id: 'missable', label: 'Expiring / Traps', shortLabel: 'Missable' },
   { id: 'dlc', label: 'DLCs (Echoes & Tide)', shortLabel: 'DLC' },
-  { id: 'postgame', label: 'Postgame & Kairos', shortLabel: 'Postgame' },
-  { id: 'ng-plus', label: 'NG+ FF Mode', shortLabel: 'NG+ FF' },
+  { id: 'postgame', label: 'Postgame & Endgame', shortLabel: 'Postgame' },
+  { id: 'ng-plus', label: 'New Game+ Mode', shortLabel: 'NG+' },
   { id: 'platform-specific', label: 'Platform / Bonus', shortLabel: 'Bonus' },
 ];
 

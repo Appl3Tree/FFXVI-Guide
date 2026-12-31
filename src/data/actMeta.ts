@@ -29,10 +29,10 @@ export const VALISTHEA_PRIMER_GUIDE: Record<
     summary:
       'Final Fantasy XVI has ZERO elemental damage weaknesses or resistances — fire spells never deal extra damage to ice foes. Every encounter revolves around breaking the yellow Will Gauge, pulling 50% Partial Staggers with Garuda, and multiplying stagger burst.',
     bullets: [
-      '50% Partial Stagger: The moment an enemy’s Will Gauge hits halfway, yank them down with Garuda’s Deadly Embrace (Deadly Takedown) for a long free setup window.',
-      'Stagger Multiplier: Full Stagger ramps damage up to 1.5x (or 2.0x with Echoes of the Fallen’s Assailment Bit!). Open every stagger with Shiva’s Diamond Dust to cap the multiplier almost instantly.',
-      'High-Value Counters: Heatwave (-66% CD on projectiles), Rook’s Gambit (-50% CD on evade), Raging Fists (-50% CD on block), Titanic Block (Limit Break gain), and Cold Snap Permafrost (boss freeze) shred Will Gauges safely.',
-      'Timely Rings (Evasion, Focus, Strikes, Healing, Assistance) NEVER disable ANY of the 69 Trophies / Achievements, including Final Fantasy Mode!',
+      '50% Partial Stagger: As soon as an enemy’s Will Gauge reaches halfway, pull them down with Garuda’s Deadly Embrace (Deadly Takedown) for a long free attack window.',
+      'Stagger Multiplier: Full Stagger builds your damage multiplier up to 1.5x (or 2.0x with the Assailment Bit from Echoes of the Fallen). Open every stagger with Shiva’s Diamond Dust to reach the cap almost immediately.',
+      'High-Value Counters: Heatwave (-66% cooldown on projectiles), Rook’s Gambit (-50% cooldown on evade), Raging Fists (-50% cooldown on block), Titanic Block (builds Limit Break), and Cold Snap Permafrost (freezes bosses) all drain Will Gauges safely.',
+      'Timely Rings (Evasion, Focus, Strikes, Healing, Assistance) NEVER disable any of the 69 Trophies or Achievements, including Final Fantasy Mode.',
     ],
     warning:
       'Never waste cooldowns right before scripted boss HP phase transitions (e.g., Odin or Omega Phase 2 Pantokrator) — build Lv. 5 Zantetsuken with Lightning Rod + Dancing Steel and unleash everything inside real stagger windows.',
@@ -40,17 +40,17 @@ export const VALISTHEA_PRIMER_GUIDE: Record<
   timeskip: {
     id: 'timeskip',
     label: 'Pre-Timeskip & Stage Replay',
-    headline: 'The #26 Pivotal Moment (18 Expiring Quests) & Arete Stone Safety Net',
+    headline: 'The #26 Timeskip Cutoff (18 Expiring Quests) & Arete Stone Safety Net',
     summary:
       'Exactly ONE Point of No Return exists in Final Fantasy XVI: departing for Drake’s Head in Main Quest #26 The Crystals’ Curse triggers a five-year timeskip that permanently locks 18 early side quests.',
     bullets: [
       'All 18 Pre-Timeskip Quests (6 Old Hideaway + 5 Rosaria + 7 Sanbreque) expire permanently after #26 The Crystals’ Curse — clear sq-01 through sq-18 beforehand for a complete 87/87 Quest Log.',
-      'Zero Trophy Panic: None of those 18 expiring quests grant Renown, Wall of Memories Curiosities, Orchestrion Rolls, or Trophies.',
+      'You need all 18 for a complete quest log. Skipping them costs 0 Renown, 0 Curiosities, 0 Orchestrion Rolls, and 0 trophies.',
       'Zero Missable Shop Rolls: Whenever a regional town closes mid-story (Lostwing, Eastpool, Moore, Amber), its Orchestrion Roll automatically migrates to Charon’s Toll in The Hideaway.',
       'Arete Stone Stage Replay lets you revisit completed story dungeons anytime for missed chests, Fallen Bits, AP farming, or Medals of Valor.',
     ],
     warning:
-      'To unlock BOTH DLCs (Echoes of the Fallen & The Rising Tide), you MUST reach #67 Back to Their Origin AND complete both Where There’s a Will (req. Phoenix, Heal Thyself) and Priceless (req. Where There’s a Will + reading ‘Concern for Jill’).',
+      'To unlock both expansions (Echoes of the Fallen and The Rising Tide), reach #67 Back to Their Origin and finish both Where There’s a Will (requires Phoenix, Heal Thyself) and Priceless (requires Where There’s a Will and reading ‘Concern for Jill’).',
   },
   crafting: {
     id: 'crafting',
@@ -60,7 +60,7 @@ export const VALISTHEA_PRIMER_GUIDE: Record<
       'A handful of legendary crafting materials and swords exist in strictly limited quantities per playthrough — selling even one can lock Gotterdammerung, Omega Weapon, Ultima Weapon, or Original Sin until another full run.',
     bullets: [
       'NEVER SELL: Ragnarok (1/run), Darksteel (2/run — Thanatos & Prince of Death), Primitive Battlehorn (1/run — Gobermouch), Electrum (1/run — Severian), or ANY Eikon sword (Stormcry through Everdark + Tidestrike).',
-      'Orichalcum Budget: 6 in Base Game (4 S-Rank Marks: Atlas, Svarog, Gorgimera, Behemoth King + 2 Side Quests: Duty Undying II, Under New Management II) + 2 in Rising Tide (Reign of Pain, Lost in the Woods) = 8 total. Forge Gotterdammerung (3×) BEFORE Tonberry Knife (2×) or Ouroboros armor (2×)!',
+      'Orichalcum Budget: 6 Base / 8 with The Rising Tide (4 S-Rank Marks: Atlas, Svarog, Gorgimera, Behemoth King + 2 Base Side Quests: Duty Undying II, Under New Management II + 2 Mysidia Side Quests: Reign of Pain, Lost in the Woods). Always forge Gotterdammerung (3×) BEFORE Tonberry Knife (2×) or Ouroboros armor (2×).',
       'Echoes of the Fallen Trap: Keep Fallen Enforcer, Omega Nodule, Living Tissue, and Aqueous Humours — upgrading Fallen armor consumes 2 of each, leaving exact counts for Omega Weapon.',
       'Rising Tide Trap: Tonberry King’s Notched Tang (2×) and Thalaos’s Aqueous Membrane (2×) split 1/1 between Tonberry Knife and Eludium Armor with zero surplus.',
     ],
@@ -190,7 +190,7 @@ export const STORY_ACT_META: StoryActMeta[] = [
     realms: 'Rosaria (Rosalith, Stillwind, Phoenix Gate)',
     questSpan: 'Main Quests #1–#6',
     summary:
-      'Master Precision Dodge, Magic Burst, and Will-Gauge fundamentals across Rosalith and Stillwind before the fateful night at Phoenix Gate (optional skip in NG+ FF Mode).',
+      'Train with Murdoch in Rosalith, put what you learned to use in Stillwind, then follow the story to Phoenix Gate.',
     stepCount: 4,
     stepIds: ['act1-01', 'act1-02', 'act1-03', 'act1-04'],
     hasCutoff: false,
@@ -204,9 +204,9 @@ export const STORY_ACT_META: StoryActMeta[] = [
     realms: 'Old Hideaway, Rosaria & Sanbreque',
     questSpan: 'Main Quests #7–#26 (Cutoff)',
     summary:
-      'Claim Garuda and Limit Break, collect early chest Orchestrion Rolls, sweep ALL 18 permanently expiring Pre-Timeskip Side Quests before #26 The Crystals’ Curse, and shatter Drake’s Head.',
+      'Explore Old Cid’s Hideaway, Rosaria, and Sanbreque, unlock new combat powers, grab early chest music rolls, and clear all 18 permanently expiring Pre-Timeskip Side Quests before #26 The Crystals’ Curse.',
     cutoffWarning:
-      'HARD POINT OF NO RETURN BEFORE #26 THE CRYSTALS’ CURSE: Complete ALL 18 Pre-Timeskip Side Quests (sq-01 through sq-18) before departing for Drake’s Head!',
+      'POINT OF NO RETURN BEFORE #26 THE CRYSTALS’ CURSE: Complete all 18 Pre-Timeskip Side Quests before departing for Drake’s Head.',
     stepCount: 8,
     stepIds: [
       'act2-01',
@@ -225,13 +225,13 @@ export const STORY_ACT_META: StoryActMeta[] = [
     actCode: 'Tome III · Post-Timeskip',
     shortLabel: 'Act II',
     safeTitle: 'Act II — New Hideaway, Iron Kingdom, Dhalmekia & Twinside',
-    realTitle: 'Act II — New Hideaway, Titan Lost, Bahamut & Chronoliths',
+    realTitle: 'Act II — The New Hideaway, Titan Lost & Bahamut',
     realms: 'The Hideaway, Rosaria, Iron Kingdom, Dhalmekia & Sanbreque',
     questSpan: 'Main Quests #27–#52',
     summary:
-      'Unlock the Hunt Board, Ambrosia Chocobo, Patron’s Whisper Renown, and Blacksmith’s Blues; conquer Drake’s Breath, Drake’s Fang, and Twinside; unlock Chronolith Trials and S-Rank Marks Atlas & Svarog.',
+      'Get to know the new Hideaway, then follow the story through Drake’s Breath, Drake’s Fang, and Twinside. The steps below show where to find quests and optional challenges as they open.',
     cutoffWarning:
-      'CRAFTING TRAP GUARD: Never sell Electrum (Severian), Orichalcum (Atlas/Svarog), or any unique boss/mark crafting material!',
+      'Keep rare crafting materials such as Electrum and Orichalcum. If you’re not sure you can get another copy, don’t sell it.',
     stepCount: 9,
     stepIds: [
       'act3-01',
@@ -255,9 +255,9 @@ export const STORY_ACT_META: StoryActMeta[] = [
     realms: 'Waloed, The Hideaway & Origin',
     questSpan: 'Main Quests #53–#68',
     summary:
-      'Claim Shiva and Odin, sweep all 6 Signboards, 22 Base Curiosities, 32 Notorious Marks, and 2,850 Renown, forge Gotterdammerung, satisfy the #67 DLC prerequisites, and conquer Origin.',
+      'Claim Shiva and Odin, finish all 6 Signboards, 22 Base Curiosities, 32 Notorious Marks, and 2,850 Renown, forge Gotterdammerung, unlock both expansions at #67, and finish the story at Origin.',
     cutoffWarning:
-      'ENDGAME & PRE-NG+ CHECKLIST: Forge Gotterdammerung BEFORE selling mats, unlock both DLCs via Where There’s a Will + Priceless, and collect every 1-per-run accessory before starting NG+!',
+      'Save your rare materials for Gotterdammerung. Finish Where There’s a Will and Priceless to open both expansions, and keep accessories you can only get once.',
     stepCount: 9,
     stepIds: [
       'act4-01',
@@ -306,16 +306,16 @@ export const STORY_ACT_META: StoryActMeta[] = [
   },
   {
     act: 7,
-    actCode: 'Tome VII · NG+ & Kairos',
-    shortLabel: 'NG+ & Kairos',
-    safeTitle: 'NG+ Final Fantasy Mode, Kairos Gate & 100% Mastery',
+    actCode: 'Tome VII · Endgame',
+    shortLabel: 'Endgame',
+    safeTitle: 'Endgame — After the Main Story',
     realTitle: 'NG+ Final Fantasy Mode, Ultima Weapon, Original Sin & The Shadow Within',
     realms: 'Global & Arete Stone (Kairos Gate)',
-    questSpan: 'NG+ FF Mode (Lv. 110) + Kairos Gate 20–21 Circles',
+    questSpan: 'NG+ Final Fantasy Mode (Lv. 110) + Kairos Gate (20–21 Circles)',
     summary:
-      'Conquer Final Fantasy Mode with +1 accessories, complete the 7-sword Eikon Reforged chain for Ultima Weapon (700/700), clear FF Kairos Gate for Original Sin (750/750) & Circle 21, and finish all 150,900 AP & 69 Trophies.',
+      'Beat Final Fantasy Mode with +1 accessories, reforge all 7 Eikon swords in order for Ultima Weapon (700/700), clear Final Fantasy Mode Kairos Gate for Original Sin (750/750) and Circle 21, and complete all 150,900 AP and 69 Trophies.',
     cutoffWarning:
-      'FF MODE FORGE & KAIROS GUARD: Reforge every Eikon sword in sequence (Stormcry -> Everdark Reforged) + Tidestrike Reforged; Kairos Gate allows ZERO mid-run saves across 20 Circles!',
+      'NG+ FORGE & KAIROS WARNING: Reforge every Eikon sword in sequence (Stormcry -> Everdark Reforged) plus Tidestrike Reforged. Kairos Gate allows ZERO mid-run saves across all 20 Circles.',
     stepCount: 4,
     stepIds: ['act7-01', 'act7-02', 'act7-03', 'act7-04'],
     hasCutoff: true,

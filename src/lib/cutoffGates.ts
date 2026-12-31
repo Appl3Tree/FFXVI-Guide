@@ -19,7 +19,7 @@ interface DepartureCheckpoint {
 const CHECKPOINTS: Readonly<Record<string, DepartureCheckpoint>> = {
   'act1-04': {
     title: 'Before You Leave the Prologue',
-    note: 'There are no expiring quests here. Use Stage Replay for missed dungeon pickups.',
+    note: 'No quests expire here. Check for any pickups you still want on the way out.',
     recovery: 'recoverable-replay',
   },
   'act2-07': {
@@ -27,7 +27,7 @@ const CHECKPOINTS: Readonly<Record<string, DepartureCheckpoint>> = {
     note: 'The 18 early side quests and Old Hideaway itself expire permanently at #26 The Crystals’ Curse. Dungeon stage coffers can be replayed at the Arete Stone, and rolls from closed town merchants migrate to Charon’s Toll.',
     safeLabel: 'Safe to Advance — All 18 Expiring Quests Recorded',
     untrackedWarning:
-      'Untracked Coffer Check: Confirm you opened the wooden chest beside Kenneth in the Old Hideaway Ale Hall (spawned by Food for Thought) for Badge of Mettle — completing the quest unlocks the chest without looting it, and Old Hideaway vanishes after #26.',
+      'After Food for Thought, open the wooden chest beside Kenneth in the old Hideaway’s Ale Hall for the Badge of Mettle. The quest opens the chest but doesn’t give you its contents, and you can’t return after #26.',
     recovery: 'permanent',
   },
   'act3-09': {
@@ -37,8 +37,8 @@ const CHECKPOINTS: Readonly<Record<string, DepartureCheckpoint>> = {
     includesCurrentStep: true,
   },
   'act4-08': {
-    title: 'Before You Leave Act III — Origin and NG+',
-    note: 'Reload the Clear Save to finish open quests after Origin. Before starting NG+, collect any one-per-run accessories you want to fuse; the checklist cannot verify your inventory.',
+    title: 'Before You Leave for Origin',
+    note: 'You can come back to finish open quests after the finale. Check your gear and keep any accessories you can only get once.',
     recovery: 'recoverable-postgame',
   },
   'act5-04': {
@@ -176,7 +176,7 @@ export function computePreCutoffGate(
   return {
     title: checkpoint.title,
     note: checkpoint.note,
-    safeLabel: checkpoint.safeLabel ?? 'Safe to Advance — 0 open tracked items',
+    safeLabel: checkpoint.safeLabel ?? 'Everything on This Checklist Is Done',
     untrackedWarning: checkpoint.untrackedWarning,
     recovery: checkpoint.recovery,
     totalAudited,

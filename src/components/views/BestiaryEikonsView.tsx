@@ -270,7 +270,7 @@ export function BestiaryEikonsView({
   const tabs: readonly { id: BestiaryTab; label: string }[] = [
     { id: 'bestiary', label: `Combat Bestiary (${COMBAT_ENEMIES.length})` },
     { id: 'full-bestiary', label: `Full Bestiary (${FULL_BESTIARY.length})` },
-    { id: 'eikons', label: `Eikon Codex (${EIKON_CODEX.length}) & AP Farming` },
+    { id: 'eikons', label: `Eikons (${EIKON_CODEX.length}) & AP Farming` },
   ];
 
   return (
@@ -281,12 +281,12 @@ export function BestiaryEikonsView({
             <h2 className="inline-flex flex-wrap items-center gap-2 font-crest text-xl font-bold tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
               <ValistheaKnotGlyph className="h-4 w-7 shrink-0" />
               <BestiaryEikonCrestIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
-              <span>Combat Bestiary &amp; Eikon Codex</span>
+              <span>Bestiary &amp; Eikons</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-              Open-by-default boss tells, Will-Gauge stagger &amp; counter plans, Patch 1.31 Eikon
-              cooldowns, and <span className="xvi-num">{apTotals.total.toLocaleString()} AP</span>{' '}
-              mastery routing
+              Find boss attacks and counters, Eikonic Ability cooldowns, and ways to earn the{' '}
+              <span className="xvi-num">{apTotals.total.toLocaleString()} AP</span> needed to master
+              every ability.
             </p>
           </div>
           <span className="xvi-badge-ember px-2.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
