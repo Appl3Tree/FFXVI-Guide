@@ -20,6 +20,8 @@ const guide = await loadGuide([
   'data/progressIds',
   'data/progressLabels',
   'lib/storage',
+  'lib/cutoffGates',
+  'lib/companionMirror',
 ]);
 
 function uniqueIds(label, list) {
@@ -197,6 +199,8 @@ const rankCounts = { S: 0, A: 0, B: 0, C: 0 };
 for (const m of marks) {
   rankCounts[m.rank] += 1;
   check(m.ffLevel > m.baseLevel, `Hunt ${m.id}: ffLevel (${m.ffLevel}) must exceed baseLevel (${m.baseLevel})`);
+  check(Number.isInteger(m.baseExp) && m.baseExp > 0, `Hunt ${m.id}: missing base EXP reward`);
+  check(Number.isInteger(m.baseAp) && m.baseAp > 0, `Hunt ${m.id}: missing base AP reward`);
 }
 equal(rankCounts, { S: 5, A: 13, B: 9, C: 5 }, 'Notorious Marks rank distribution');
 check(marks.find((m) => m.id === 'hunt-04')?.baseGil === 8500, 'Dozmare unbuffed base Gil must be 8500');
@@ -235,6 +239,11 @@ for (const trial of trials) {
     trial.timeBonuses?.length === 10,
     `Trial ${trial.id}: expected 10 timeBonuses, got ${trial.timeBonuses?.length}`,
   );
+  for (const stage of trial.stageLoadouts ?? []) {
+    if (stage.stage <= 3) {
+      check(Boolean(stage.actionWaves && stage.ffWaves), `Trial ${trial.id}: missing wave lineup for stage ${stage.stage}`);
+    }
+  }
 }
 
 const medals = guide.MEDALS_OF_VALOR;
@@ -426,17 +435,26 @@ for (const r of orchRolls) {
 
 let stepsWithPickups = 0;
 let totalStagePickups = 0;
+const pickupProgress = {};
 for (const step of allSteps) {
   if (step.stagePickups && step.stagePickups.length > 0) {
     stepsWithPickups += 1;
     totalStagePickups += step.stagePickups.length;
     for (const pickup of step.stagePickups) {
       check(Boolean(pickup.item && pickup.location), `Step ${step.id}: incomplete stagePickup`);
+      const id = guide.getStagePickupId(step.id, pickup);
+      check(!Object.hasOwn(pickupProgress, id), `Step ${step.id}: duplicate pickup ID ${id}`);
+      pickupProgress[id] = true;
     }
   }
 }
 check(stepsWithPickups >= 22, `Expected stagePickups across >=22 walkthrough steps, got ${stepsWithPickups}`);
 check(totalStagePickups >= 140, `Expected >=140 notable stagePickups across STORY_WALKTHROUGH, got ${totalStagePickups}`);
+const savedPickups = guide.sanitizeCheckedPickups(pickupProgress);
+check(
+  Object.keys(savedPickups).length === Object.keys(pickupProgress).length,
+  'Every stage pickup ID must survive the progress sanitizer and its storage limit',
+);
 
 check(
   guide.ALL_TRACKABLE_IDS.length === 340,

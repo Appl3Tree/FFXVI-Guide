@@ -31,11 +31,11 @@ describe('formatPlayerProse & pre-cleaned search index', () => {
 
     expect(
       formatPlayerProse(
-        'defeat Hreidmar (enemy-21 -> Reflection of Lightning gear-44 + Billious Scales) and Timekeeper (enemy-22 -> Flood + Reflection of Ice gear-47 + Timeless Gardbrace).',
+        'defeat Hreidmar (enemy-21 -> Reflection of Lightning gear-44 + Bilious Scales) and Timekeeper (enemy-22 -> Flood + Reflection of Ice gear-47 + Timeless Gardbrace).',
         idLookup,
       ),
     ).toBe(
-      'defeat Hreidmar (Reflection of Lightning + Billious Scales) and Timekeeper (Flood + Reflection of Ice + Timeless Gardbrace).',
+      'defeat Hreidmar (Reflection of Lightning + Bilious Scales) and Timekeeper (Flood + Reflection of Ice + Timeless Gardbrace).',
     );
 
     expect(

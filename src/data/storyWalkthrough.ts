@@ -28,35 +28,70 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#1 A Flame Summoned · #2 To Kill a Dominant · #3 Pride',
         kind: 'main',
         details:
-          'Ride through the opening Phoenix duel (#1) and the Branded squad’s Nysa Defile flashforward (#2), then flash back thirteen years to drill core swordplay with Rodney Murdoch at Rosalith Castle (#3). Practice weaving Magic Burst right after each sword swing and timing Precision Dodge right before impact — mastering those two inputs pays dividends all the way to Kairos Gate.',
+          'Ride through the opening Phoenix duel (#1 — mash Square/Triangle for faster homing beams and evade the glowing flame lunges) and the Branded squad’s linear Nysa Defile flashforward (#2 — zero pickups or combat), then flash back thirteen years to spar with Lord Commander Rodney Murdoch at Rosalith Castle (#3). Right after #3 Pride finishes, Clive automatically receives the Shield Ensign Curiosity and all 4 starter Timely Rings before exploring Rosalith Castle and the Down Gardens.',
         tactics: [
           'Zero elemental weaknesses exist in Final Fantasy XVI — pick abilities for Will Gauge shred, cooldown speed, and combo flow, never element matching.',
-          'Timely Rings become available right after Rosalith and NEVER disable any of the 69 Trophies / Achievements, even in Final Fantasy Mode.',
+          'Rosalith Sparring Drill: Open with Rising Flames (20s CD), weave Magic Burst (Triangle) after every sword swing (Square), practice Precision Dodge (R1) into 3-hit Precision Counter, and note that Aerial 4-hit Combos deal higher damage than grounded combos.',
+          'Timely Rings (Focus, Evasion, Strikes, Healing) unlock immediately at the start of #4 Sunrise, Sunset and NEVER disable any of the 69 Trophies / Achievements, even in Final Fantasy Mode.',
+        ],
+        stagePickups: [
+          { item: 'Shield Ensign (Curiosity)', location: 'Rosalith — Automatically added to inventory upon completing #3 Pride (start of #4 Sunrise, Sunset)', category: 'Accessory / Relic' },
+          { item: 'Potion', location: 'Rosalith — On a barrel beside the tent where a soldier and two NPCs are talking right after regaining control', category: 'Field Pickup' },
+          { item: 'High Potion', location: 'Rosalith — Up the stone castle stairs, then turn left before the door and climb the wooden staircase near the well to the very end', category: 'Field Pickup' },
+          { item: 'Potion', location: 'Rosalith — Down Gardens: walk all the way to the far right of the large wooden castle doors before heading inside', category: 'Field Pickup' },
         ],
         linkedGearIds: ['gear-25'],
       },
       {
         id: 'act1-02',
-        title: 'Stillwind Marsh — Morbol & Gigas Will-Gauge Training (#4–#5)',
+        title: 'Stillwind Marsh — Gigas & Morbol Will-Gauge Training (#4–#5)',
         realm: 'Rosaria',
         questRange: '#4 Sunrise, Sunset · #5 Lost in a Fog',
         kind: 'boss',
         details:
-          'Receive the Timely Rings from your equipment menu and push through Stillwind Marsh to clear the goblin warband, a Giant Gigas (drops Hard Leather Armlets), and a full-sized Morbol. Focus on draining the yellow Will Gauge cleanly for your first 1.5x Stagger burst.',
+          'Select Stillwind on the World Map (completing #4 Sunrise, Sunset) and push through the goblin-infested swamp, looting all 9 ground pickups along the side paths before defeating the village-square Gigas mini-boss (drops Hard Leather Armlets — equip immediately for +10 DEF!) and the Stillwind Morbol boss (no item drop). Focus on breaking the yellow Will Gauge cleanly for your first 1.5x Stagger bursts and Cinematic Strike / Evasion QTEs.',
         tactics: [
-          'Circle tightly behind the Morbol whenever it winds up sweeping Bad Breath cones; punish downed goblins for early progress on Punisher.',
-          'Spend early AP on Magic Burst, Precision Dodge, and Lunge — remember you can Forget/Reset AP for free at any time in the Abilities menu.',
+          'Hold L3 (Animal Instinct) to see the story progression camera vector — explore the opposite side paths and broken houses first so you clear every Stillwind pickup.',
+          'Early AP Priority: Buy Charged Magic (20 AP) + Burning Blade (25 AP) at entry, then Lunge (25 AP), Downthrust (30 AP), Swift Recovery (10 AP), and Stomp (15 AP) after Gigas — Aerial Burning Blade’s wide vertical arc makes parrying easy, and you can reset AP for free anytime.',
+          'Take out ranged Goblin Weavers before Muggers; knock small goblins down with Charged Magic/Burning Blade and press Square nearby for Punishes (Punisher Trophy) and Phoenix Shift + Square/Triangle for Sheeeeeeeeeeeeeeeift.',
+          'Stillwind Morbol drops NO items (Morbol Flower comes exclusively from Hunt #20 Carrot in Act III); circle behind Bad Breath, back out when it rears up for Toxic Burst, and nail its Cinematic Strike (Attack) and Cinematic Evasion (Evade) prompts for free staggers.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-165',
+            name: 'Gigas (Stillwind)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Hard Leather Armlets (+10 DEF vambraces — equip immediately!)',
+            staggerBreak: 'Parry his slow horizontal Swing or <50% HP Big Swing with Aerial Burning Blade (+25% damage & faster CDs), then chain Aerial Combos → Rising Flames on stagger.',
+            killMoveWarning: 'Running Smash (drags club along ground then slams fast) & 7-spin Big Swing below 50% HP — keep dodging wide until Big Swing finishes.',
+          },
           {
             bossId: 'enemy-32',
             name: 'Morbol (Stillwind)',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Morbol Flower (No Steal command in FFXVI)',
-            staggerBreak: 'Stay on its flanks to shred Will Gauge; Magic Burst chains rapidly break 50% and 100% Stagger.',
-            killMoveWarning: 'Bad Breath sweeping cone & Tentacle Slam — circle behind its mouth the moment it rears back.',
+            keyDropOrSteal: 'None — Stillwind Morbol has no item drop (Morbol Flower drops from Hunt #20 Carrot; no Steal command in FFXVI)',
+            staggerBreak: 'Circle its flanks with Magic Burst / Aerial Combos; nail both Cinematic Strike (Blue/Attack) and Cinematic Evasion (Red/Evade) prompts for automatic free staggers in this fight.',
+            killMoveWarning: 'Bad Breath frontal cone (flank behind), Toxic Burst (rears up emitting gas before dropping — back clear!), Tar Spit puddles, and Wild Rage triple-rush into faceplant.',
           },
+        ],
+        stagePickups: [
+          { item: '2 Gil', location: 'Stillwind — Right side near a large rock before crawling underneath the moss-covered white log', category: 'Field Pickup' },
+          { item: 'Strength Tonic', location: 'Stillwind — Through the narrow fence opening into the broken-down house on the right after the first 3 Goblin Muggers', category: 'Field Pickup' },
+          { item: 'Potion', location: 'Stillwind — Inside the broken-down house atop a box right after defeating the group of 7 Goblin Muggers', category: 'Field Pickup' },
+          { item: 'Potion', location: 'Stillwind — Atop a broken-down wagon immediately after kicking down the wooden fence', category: 'Field Pickup' },
+          { item: 'Strength Tonic', location: 'Stillwind — Up the stairs inside the broken-down house to the left of the wagon', category: 'Field Pickup' },
+          { item: 'Potion', location: 'Stillwind — Kick open the wooden fence of the broken-down house after dropping down the ladder and clearing the Muggers & Goblin Weavers', category: 'Field Pickup' },
+          { item: 'Potion', location: 'Stillwind — Kick down the wooden supports holding up the bridge and cross over before the village square', category: 'Field Pickup' },
+          { item: 'Hard Leather Armlets', location: 'Stillwind — Guaranteed drop from the Gigas mini-boss in the village square (equip right away!)', category: 'Boss Drop' },
+          { item: 'High Potion', location: 'Stillwind — Crawl underneath the wooden fences into the battlehorn goblin’s house after Gigas (wooden shelf)', category: 'Field Pickup' },
+          { item: 'Potion', location: 'Stillwind — Through the door inside the house right before chasing the battlehorn goblin across the collapsed rubble toward Morbol', category: 'Field Pickup' },
+        ],
+        areaEncounters: [
+          'Goblin Mugger & Goblin Weaver',
+          'Gigas (Mini-Boss)',
+          'Morbol (Boss)',
         ],
         checkIds: ['ach-16-14', 'ach-16-18'],
         linkedEnemyIds: ['enemy-25', 'enemy-32'],
@@ -69,10 +104,31 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#6 Flight of a Fledgling (Part 1)',
         kind: 'main',
         details:
-          'Accompany the Rosarian retinue to Phoenix Gate, pet young Torgal outside combat whenever prompted (5 pets total unlocks You Can Pet the Dog), and battle through the Imperial knight infiltration across the burning fortress.',
+          'Enter Phoenix Gate (completing #5 Lost in a Fog), survive the opening skirmishes alongside Sir Wade using Firaga (Triangle) and Curaga (Circle) before regaining Clive, then fight through the dining hall and courtyard Imperial ambush culminating in the Knight of the Blinding Dawn dragoon duel. Remember to pet Torgal outside combat once you reunite later in Act I (5 pets total unlocks You Can Pet the Dog).',
         tactics: [
-          'Eliminate ranged Imperial Astrologers first so their Cure casts do not prolong knight skirmishes.',
-          'Equip Phoenix’s Rising Flames on cooldown to keep enemy knights airborne and interrupt their charged thrusts.',
+          'Eliminate ranged Imperial Astrologers first so their Cure casts and blue floor AoEs do not prolong skirmishes; break blocking Imperial Captains with Charged Magic, Burning Blade, or Rising Flames.',
+          'Consider unlocking Taunt (40 AP) to pull scattered fodder together, and upgrade Burning Blade, Charged Magic, and Downthrust early for faster charge times.',
+          'Knight of the Blinding Dawn: Be ready for an opening Cinematic Evasion ambush! Stay back to bait Thrust for easy Aerial Burning Blade parries, dodge backwards off the blue Jump / Double Jump pointers (2nd dive lands faster!), and nail the mid-fight Cinematic Strike for a free stagger.',
+        ],
+        bossQuickCards: [
+          {
+            bossId: 'foe-024',
+            name: 'Knight of the Blinding Dawn',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'None (63 EXP · 75 AP; FF Mode: 10,100 EXP · 150 AP)',
+            staggerBreak: 'Bait long-range Thrust to parry with Aerial Burning Blade → Rising Flames + Aerial Combos; nail the mid-fight Cinematic Strike (Blue/Attack) for a free stagger.',
+            killMoveWarning: 'Starts immediately with a Cinematic Evasion ambush! Track blue ground pointers on Jump / Double Jump (2nd landing is faster) and react fast to the quick 2nd back-end stab of his Combo.',
+          },
+        ],
+        stagePickups: [
+          { item: 'Stoneskin Tonic', location: 'Phoenix Gate — On a barrel immediately through the door straight ahead after regaining control of Clive', category: 'Field Pickup' },
+          { item: 'Potion, High Potion', location: 'Phoenix Gate — Lying on the floor through the door immediately after defeating the dining-hall Imperial troops (2 Legionnaires, Astrologer & Captain)', category: 'Field Pickup' },
+        ],
+        areaEncounters: [
+          'Armored Interloper',
+          'Imperial Legionnaire, Imperial Astrologer & Imperial Captain',
+          'Knight of the Blinding Dawn (Boss)',
         ],
         checkIds: ['ach-16-45'],
       },
@@ -84,9 +140,11 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#6 Flight of a Fledgling (Finale)',
         kind: 'boss',
         details:
-          'Conclude the Prologue in a dramatic aerial duel at Phoenix Gate, unlocking Awoken and transitioning thirteen years forward to Clive’s life as an Imperial Branded soldier. Note: New Game+ Final Fantasy Mode lets you skip Main Quests #1–#6 directly to #7 A Chance Encounter.',
+          'Conclude the Prologue in the scripted aerial Eikon clash at Phoenix Gate, unlocking Awoken and transitioning thirteen years forward to Clive’s life as an Imperial Branded soldier. Note: New Game+ Final Fantasy Mode lets you skip Main Quests #1–#6 directly to #7 A Chance Encounter.',
         tactics: [
-          'Hold steady lateral strafing while firing rapid beams, use Precision Dodge on sweeping flame jets, and press Circle whenever prompted for Flames of Rebirth recovery.',
+          'Phoenix Phase Script: Align the white reticle with the Left Stick and MASH Square/Triangle (faster than holding!) — beams scale up as the battle progresses. During the fall, dodge Lunge after 4 wall-jumps, then again after 3 wall-jumps.',
+          'Pillar Arena: Immediately target and destroy collapsing Falling Pillars before they crush Phoenix, nail both Cinematic Evasions and the Cinematic Strike, and dodge glowing Lunges (first immediately, then after 5 pillar hops, then from the rear pillar, then after 1 post-Awakening hop).',
+          'Mandatory Final DPS Check: When “Damnation in…” counts down from 5 to 0, mash attack nonstop to empty its remaining HP before Hellfire triggers an instant KO.',
         ],
         checkIds: ['ach-16-02'],
       },
@@ -118,8 +176,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Survive the battlefield skirmish and defeat Tiamat to arrive at Old Cid’s Hideaway. Meet Blackthorne’s Forge, Charon’s Toll, Harpocrates, and the Orchestrion (use it once for Where the Heart Is), then IMMEDIATELY clear the first 2 Pre-Timeskip expiring quests: Make Do and Mend (sq-01) and Food for Thought (sq-02 — prerequisite for sq-04 and unlocks the Badge of Mettle chest!).',
         tactics: [
-          'If you own either DLC, open System -> Redeemable Items right now to claim Buster Sword / Curtana (160/160 ATK/STG) and bonus Orchestrion Rolls.',
-          'Check Harpocrates regularly as new lore entries arrive to build smoothly toward Knowledge Level 5 (The More You Know).',
+          'Old Hideaway Arrival Order: Visit Cid’s solar -> take Continental Rum from Goetz to Blackthorne and craft Iron Belt +1 (12 Iron Filings) -> speak to the Curmudgeon & Tarja -> pick up the supply bag beside the Arete Stone (Potion ×2 + Hall of Virtue unlock) -> clear Food for Thought (sq-02 -> loot Badge of Mettle wooden chest beside Kenneth!) and Make Do and Mend (sq-01) BEFORE shopping so you can afford Broadsword + Iron Bracers and reinforce to +2.',
+          'Tiamat Tip: Breaking Tiamat’s frontal guard inflicts a brief +10% bonus damage window; save Scarlet Cyclone for stagger because his Will Gauge drains rapidly.',
+          'If you own either DLC, open System -> Redeemable Items right now to claim Buster Sword / Curtana (160/160 ATK/STG) and bonus Orchestrion Rolls, and check Harpocrates regularly toward Knowledge Level 5 (The More You Know).',
         ],
         bossQuickCards: [
           {
@@ -185,10 +244,11 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#9 Fanning Embers · #10 Louder than Words · #11 The Dead of Night',
         kind: 'boss',
         details:
-          'Push through The Greatwood, defeating Fafnir (+20% head damage) and Midnight Raven (Medal of Valor #1 — easiest Stage Replay target for You’re Not the Boss of Me!). In Lostwing, climb the stairs and ladders into the rafters of The Hanged Man tavern to loot the Histoire Orchestrion Roll chest before taking on Chirada and Suparna.',
+          'Push through The Greatwood, defeating Dragon Aevis (Dragon Talon), Fafnir (+20% head damage), and Midnight Raven (Medal of Valor #1 — easiest Stage Replay target for You’re Not the Boss of Me!). Next, defeat Chirada solo on the approach to Lostwing (drops Cleric’s Medallion BEFORE Lostwing opens!), then climb the stairs and ladders into the rafters of The Hanged Man tavern to loot the Histoire Orchestrion Roll chest and activate the optional Caer Norvent River Gate Obelisk in Norvent Valley.',
         tactics: [
-          'Practice Precision Sics with Torgal (press Sic right at the end of a 4-hit sword combo) to knock out A Fine Hound early.',
-          'Buy the Idylls of the Empire Orchestrion Roll in Lostwing if you have spare Gil (if not, it safely migrates to Charon’s Toll later).',
+          'Ordered Greatwood Detours: Dragon Aevis (Dragon Talon) -> drop off cliff & follow side dead-end before the narrow wall gap for Magicked Ash -> Fafnir -> river side path (2 Vampire Thorns -> 3 Worgens for Sharp Fang ×2 & Potion) -> Dragon Aevis + Worgens clearing -> Meteorite wooden chest BEFORE crawling under the rubble to Midnight Raven.',
+          'Practice Precision Sics with Torgal (press Sic/Ravage right after a 4-hit combo or Charged Shot) to knock out A Fine Hound early, and pet Torgal 5× here for You Can Pet the Dog!',
+          'After Lostwing opens, loop back past the Caer Norvent cutscene trigger in Norvent Valley across the bridge to loot Wyrrite ×5 and activate the easily overlooked Caer Norvent River Gate Obelisk (and buy Idylls of the Empire Roll whenever convenient — it migrates safely to Charon’s Toll if Lostwing closes later).',
         ],
         bossQuickCards: [
           {
@@ -208,6 +268,15 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
             keyDropOrSteal: 'Badge of Might (+7 ATK), Meteorite, Steelsilk ×30 (Medal of Valor #1)',
             staggerBreak: 'Precision Dodge his leaping Assassinate opener for immediate Precision Strike Will shred.',
             killMoveWarning: 'Smoke-step feints into rapid 3-hit Futon/Katon/Raiton flurries — wait for blade glint before dodging.',
+          },
+          {
+            bossId: 'foe-443',
+            name: 'Chirada (Lostwing Solo)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Cleric’s Medallion (+20% Potion healing), Wyrrite ×10, Magicked Ash ×10, Sharp Fang ×15',
+            staggerBreak: 'Parry her high-speed Charge with Aerial Burning Blade → Scarlet Cyclone + Rising Flames; low HP drops in one stagger.',
+            killMoveWarning: 'Projected Wind Shot rectangle (sidestep or Heatwave) & 3-point triangular Wind Gusts tornadoes.',
           },
         ],
         shopUnlocks: [
@@ -229,9 +298,10 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Meteorite', location: 'The Greatwood — Wooden Chest after the Dragon Aevis and Worgens battle, before crawling underneath the rubble', category: 'Rare Material' },
           { item: 'Gnarled Scale ×2, Wyrrite ×40', location: 'The Greatwood — Guaranteed drop from Fafnir mini-boss', category: 'Boss Drop' },
           { item: 'Badge of Might, Meteorite, Steelsilk ×30', location: 'The Greatwood — Guaranteed drop from Midnight Raven boss', category: 'Boss Drop' },
-          { item: 'Black Blood, Bloody Hide ×5', location: 'Sanbreque — Lostwing field coffers', category: 'Valuable Coffer' },
-          { item: 'Histoire Orchestrion Roll, Black Blood', location: 'Sanbreque — Lostwing rafters chest above The Hanged Man tavern', category: 'Orchestrion Roll' },
-          { item: 'Meteorite, Wyrrite ×5', location: 'Sanbreque — Norvent Valley & Caer Norvent River Gate field coffers', category: 'Rare Material' },
+          { item: 'Cleric’s Medallion, Wyrrite ×10, Magicked Ash ×10, Sharp Fang ×15', location: 'Lostwing Approach — Guaranteed drop from the solo Chirada mini-boss (before entering Lostwing)', category: 'Boss Drop' },
+          { item: 'Black Blood, Bloody Hide ×5', location: 'Sanbreque — Lostwing field coffers (down exterior 2nd-floor tavern stairs left corner + dead end above Cutter’s Gate)', category: 'Valuable Coffer', progressId: 'pickup:act2-02:ea0c7134' },
+          { item: 'Histoire Orchestrion Roll, Black Blood', location: 'Sanbreque — Lostwing rafters chest above The Hanged Man tavern (2nd-floor left ladders)', category: 'Orchestrion Roll', progressId: 'pickup:act2-02:c5da5830' },
+          { item: 'Meteorite, Wyrrite ×5', location: 'Sanbreque — Norvent Valley water-edge glowing white chest (Meteorite) & Caer Norvent River Gate wooden chest left of the bridge past the optional Obelisk (Wyrrite ×5)', category: 'Rare Material', progressId: 'pickup:act2-02:5baef218' },
         ],
         areaEncounters: [
           'Worgen',
@@ -241,6 +311,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           'Royal Sigfreyr',
           'Fafnir',
           'Midnight Raven',
+          'Chirada (Solo)',
         ],
         recoveryStatus: 'recoverable-migration',
         recoveryNote: 'Greatwood coffers are recoverable via Stage Replay; Lostwing’s shop roll migrates to Charon’s Toll.',
@@ -257,6 +328,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Storm Caer Norvent to defeat Benedikta Harman (Medal #2; unlocks Garuda & With Great Power!), then survive the towering Eikon clash against Garuda in The Eye of the Tempest (Medal #3; drops Wind Shard for Stormcry!).',
         tactics: [
+          'Chirada & Suparna: Focus one sister first, weave between Suparna’s wide Wind Shot lane gaps (or reflect with Heatwave), and brace for Inheritance empowering the survivor with Perfect Storm multi-wave gusts. Afterward, loot the left bedroom Meteorite chest, then the Armory Heatwave chest right ahead before climbing the Green Tower.',
           'Equip Heatwave before Caer Norvent: reflecting Benedikta’s wind projectiles cuts Heatwave’s cooldown by 66% and earns Packing Heat cleanly. Wait for her white claw glint + audio chime before lunges; at ~50% HP she shifts into winged Garuda-aspect where Tornado locks the center arena.',
           'As soon as Garuda’s Deadly Embrace unlocks, ALWAYS yank partially staggered (50% Will Gauge) heavy enemies down for Deadly Takedown — it remains one of the best mechanics all game!',
         ],
@@ -321,7 +393,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Defeat The Knight of the Dying Sun at The Kingsfall (Medal #4), return to Old Hideaway to clear Moving Heaven and Earth (sq-03) and A Place for Everyone (sq-04, requires sq-02), then pick up What a Bird Wants (sq-05) at the Trans-Rosarian Aqueduct. In Martha’s Rest, grab the Forevermore Orchestrion Roll chest in the shadowed northeastern alleyway!',
         tactics: [
-          'Craft Stormcry at Blackthorne’s Forge right away (135/135) and craft/upgrade 5 total items early to pop Dressed to the Fives.',
+          'Inspect The Hideaway Orchestrion right after Garuda to claim the automatic The Sound of Silence Orchestrion Roll (roll-74), craft Stormcry (135/135) at Blackthorne’s Forge, and reinforce/craft 5 total items early to pop Dressed to the Fives.',
           'Against The Knight of the Dying Sun, pause a split-second on Mirage Dive until his lance flashes white before hitting R1 or Rook’s Gambit.',
         ],
         bossQuickCards: [
@@ -400,12 +472,22 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#20 Holding On · #21 Back in the Day · #22 Buried Memories',
         kind: 'boss',
         details:
-          'Receive Invictus (165/165) in Eastpool and sweep Martha’s Rest & Greensheaves for False Friends (sq-06), Crystalline Lifeline (sq-07), and Beast Against Beast (sq-08). Descend into Phoenix Gate’s Apodytery to overcome Infernal Eikon and Infernal Shadow (Medal #5), unlocking Acceptance, Fire Shard (Flametongue), and Limit Break (L3+R3)!',
+          'Receive Invictus (165/165) in Eastpool and sweep Martha’s Rest & Greensheaves for False Friends (sq-06), Crystalline Lifeline (sq-07), and Beast Against Beast (sq-08). Descend into Phoenix Gate Ruins to defeat the mandatory Iron Giant boss (Fallen Iron ×2, Meteorite ×2), clear the Lich and three-pillar bridge puzzle, and overcome Infernal Eikon and Infernal Shadow (Medal #5) in the Apodytery — unlocking Acceptance, Fire Shard (Flametongue), and Limit Break (L3+R3)!',
         tactics: [
-          'Infernal Eikon & Infernal Shadow both have low Will Gauges: save Rising Flames + Wicked Wheel for stagger bursts, reflect Scorched Earth and Fira orbs with Heatwave, and sidestep untelegraphed Flame Toss mortar barrages with Phoenix Shift.',
-          'Once Limit Break unlocks, invest in Will-o’-the-Wykes (1,700 AP) as soon as possible for 4-hit damage immunity.',
+          'Iron Giant Atomic Ray Check: Below ~50% HP it triggers Readying Atomic Ray... (purple gauge). Stay behind/airborne hitting its +20% head with Aerial Burning Blade -> Aerial Combo -> Stomp loops (use Deadly Embrace for height over floor flames) to cancel it for +10% bonus damage!',
+          'Three-Pillar Bridge Route (after Iron Giant & Lich): Enter the right door (clear Wraiths -> activate glowing blue pillar), return to center and enter the left door (clear Specters -> activate 2nd pillar), then return center and activate the middle pillar to extend the bridge to the Apodytery mural. Upgrade Heatwave (620 AP) before approaching the mural!',
+          'Infernal Eikon & Infernal Shadow both have low Will Gauges: save Rising Flames + Wicked Wheel for stagger bursts, reflect Scorched Earth and Fira orbs with Heatwave, and sidestep untelegraphed Flame Toss mortar barrages with Phoenix Shift. Once Limit Break unlocks, invest in Will-o’-the-Wykes (1,700 AP) as soon as possible.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-617',
+            name: 'Iron Giant (Phoenix Gate Ruins)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Fallen Iron ×2 (save for endgame Defender +2!), Meteorite ×2, Wyrrite ×60',
+            staggerBreak: 'Head takes +20% DMG. Parry Downward Slash or counter with Rook’s Gambit; canceling Readying Atomic Ray grants +10% bonus damage briefly.',
+            killMoveWarning: 'Readying Atomic Ray... (<50% HP purple-gauge DPS check) deals near-fatal arena-wide blast if not broken — stay behind/airborne with Aerial Combo + Stomp loops on its head!',
+          },
           {
             bossId: 'enemy-02',
             name: 'Infernal Eikon & Infernal Shadow',
@@ -433,6 +515,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'The Favor of Wind (Gouge)', location: 'Phoenix Gate Ruins — Glowing White Chest after defeating the 1st Fallen Guardian', category: 'Accessory / Relic' },
           { item: 'The Will of Wind (Rook’s Gambit)', location: 'Phoenix Gate Ruins — Glowing White Chest after defeating the Fallen Bugs and Bombs', category: 'Accessory / Relic' },
           { item: '1,200 Gil', location: 'Phoenix Gate Ruins — Glowing White Chest immediately after riding the elevator up past the Bombs hallway', category: 'Stage Coffer' },
+          { item: 'Fallen Iron ×2, Meteorite ×2, Wyrrite ×60', location: 'Phoenix Gate Ruins — Guaranteed drop from the Iron Giant boss (save Fallen Iron for Defender +2!)', category: 'Boss Drop' },
           { item: 'The Favor of Wind (Wicked Wheel)', location: 'Phoenix Gate Ruins — Glowing White Chest at the bottom of the elevator after defeating the Iron Giant', category: 'Accessory / Relic' },
         ],
         areaEncounters: [
@@ -459,6 +542,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           'Forge Flametongue (180/180), progress through Northreach and Moore, and sweep the final wave of 10 Pre-Timeskip expiring quests across Old Hideaway (sq-09, sq-10), Lostwing (sq-11, sq-12), Martha’s Rest (sq-13), Northreach (sq-14, sq-15, sq-16), Royal Meadows (sq-17), and Moore (sq-18).',
         tactics: [
           'Watch your map icons closely in #24 Righting Wrongs (after talking to Cid & Otto) and #25 The Dame (before AND after talking to Isabelle) — All Bark (sq-17) and Playthings (sq-18) appear only after meeting Isabelle!',
+          'Sanbreque First-Sweep Coffer Route: Grab Griffin’s Head Braid on The Old Road (north from Lostwing) -> Advent -> Leuret’s Knot -> Dragon’s Aery -> Kestrel’s Beak Braid at Eastwatch -> 3 coffers inside Northreach -> Westwatch -> duplicate Demontamer’s Sash at Baywatch -> Moore -> Royal Meadows -> Unnamed Chapel.',
           'You can now knock out Never Coming Down (Gouge + Wicked Wheel + Rook’s Gambit midair) on any tall Gigas or Minotaur.',
         ],
         shopUnlocks: [
@@ -536,7 +620,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         kind: 'cutoff',
         missable: true,
         details:
-          'STOP BEFORE DEPARTING FOR DRAKE’S HEAD! Completing #26 The Crystals’ Curse advances Valisthea by five years and permanently erases ALL 18 Pre-Timeskip Side Quests (sq-01 through sq-18). Double-check that every single one of those 18 quests is checked off if you want a 100% Quest Log. Reminder: 0 Renown, 0 Curiosities, and 0 Trophies are lost if you skipped any, and town Orchestrion Rolls migrate safely to Charon’s Toll.',
+          'STOP BEFORE ENTERING DRAKE’S HEAD ON THE WORLD MAP! Stepping inside Drake’s Head locks you into #26 The Crystals’ Curse, and completing it advances Valisthea by five years and permanently erases ALL 18 Pre-Timeskip Side Quests (sq-01 through sq-18). Double-check that every single one of those 18 quests is checked off if you want a 100% Quest Log. Reminder: 0 Renown, 0 Curiosities, and 0 Trophies are lost if you skipped any, and town Orchestrion Rolls migrate safely to Charon’s Toll.',
         tactics: [
           'Verify 6 Old Hideaway (sq-01..sq-04, sq-09, sq-10) + 5 Rosaria (sq-05..sq-08, sq-13) + 7 Sanbreque (sq-11, sq-12, sq-14..sq-18) = 18/18 complete, AND confirm you looted the Badge of Mettle chest beside Kenneth in the Old Hideaway Ale Hall.',
           'Stock up on Potions, High Potions, and Strength Tonics at Charon’s Toll before marching on Oriflamme.',
@@ -553,12 +637,22 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#26 The Crystals’ Curse',
         kind: 'boss',
         details:
-          'Infiltrate Oriflamme and Drake’s Head, win The Favor of the Inferno (Ignition) from the Imperial Cannonier mini-boss, kick down the wooden planks after the Akashic Champion for the Coral Sword (185/185) chest, and defeat Typhon and Typhon the Transgressor (Medal #6) to earn Lawless, inherit Ramuh’s Blind Justice, and trigger the pivotal five-year timeskip.',
+          'Infiltrate Oriflamme and Drake’s Head: drop down the first left ladder for 800 Gil, defeat the Imperial Cannonier (The Favor of the Inferno: Ignition), work through the Glass Mines minecart/lever route to kick down the wooden planks after the Akashic Champion for Coral Sword (185/185), slay the mandatory Akashic Dragon (Meteorite ×2, Black Blood), and defeat Typhon and Typhon the Transgressor (Medal #6) to earn Lawless, inherit Ramuh’s Blind Justice, and trigger the pivotal five-year timeskip.',
         tactics: [
-          'Phase 1 Typhon swings are deliberately delayed — hold your dodge half a beat longer than normal.',
-          'In Phase 2 (Ifrit), stay mid-range during Demon Wall so Wildfire threads the safe cutouts cleanly; chain 4-hit melee combos into Fireball Burst + Backdraft during every stagger.',
+          'Glass Mines Route: Right of central minecart = Meteorite chest -> left dead end after large Akashic pack = 2 Gil + Bloody Hide -> beside upright minecart = 60 Gil + Sharp Fang ×7 -> right side path BEFORE pulling gate lever = Potion + Wyrrite ×10 chest -> pull lever, defeat Akashic Champion, kick wooden planks -> Coral Sword chest!',
+          'Akashic Dragon (<30% HP Dragon Dance Lock): Fight unlocked on its body or Stomp Aerial Combos on its +20% head; Heatwave counters fireballs and multi-hits its collapsed body during stagger! It cannot finish before casting Dragon Dance (6 fireballs -> horizontal/vertical Fire Beams -> Dragon Dive -> ~5s free collapse window).',
+          'Typhon: Phase 1 swings are deliberately delayed — hold your dodge half a beat longer. In Phase 2 (Ifrit), stay mid-range during Demon Wall so Wildfire threads the safe cutouts cleanly; chain 4-hit melee combos into Fireball Burst + Backdraft during every stagger.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-439',
+            name: 'Akashic Dragon (Drake’s Head)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Meteorite ×2, Black Blood, Bloody Hide ×10',
+            staggerBreak: 'Head takes +20% DMG (fight unlocked on body or Aerial Combo + Stomp on head). Heatwave reflects fireballs and hits ~6× per wave against its staggered body!',
+            killMoveWarning: 'Cauterize zig-zag flame sweep (<50% HP: hug one side then cross behind) & <30% HP Dragon Dance lock (6 fireballs → H/V beams → Dragon Dive → ~5s collapse window).',
+          },
           {
             bossId: 'enemy-03',
             name: 'Typhon & Typhon the Transgressor',
@@ -578,13 +672,14 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: '60 Gil, Sharp Fang ×7', location: 'Drake’s Head — Wooden Chest beside an upright minecart near crystal-shard boxes', category: 'Stage Coffer' },
           { item: 'Wyrrite ×10', location: 'Drake’s Head — Wooden Chest down the right-hand side path before pulling the gate lever', category: 'Stage Coffer' },
           { item: 'Coral Sword', location: 'Drake’s Head — Wooden Chest after pulling the gate lever, defeating the Akashic Champion, kicking down the wooden planks, and following the path to the end', category: 'Weapon', recoveryStatus: 'recoverable-replay' },
-          { item: 'Steelsilk ×10, Bloody Hide ×10, Magicked Ash ×10', location: 'Drake’s Head — Steel Chest up the stairs right after kicking down the iron gate with Cid', category: 'Stage Coffer' },
+          { item: 'Meteorite ×2, Black Blood, Bloody Hide ×10', location: 'Drake’s Head — Guaranteed drop from the Akashic Dragon boss in Path of the Goddess', category: 'Boss Drop' },
+          { item: 'Steelsilk ×10, Bloody Hide ×10, Magicked Ash ×10', location: 'Drake’s Head — Steel Chest up the stairs right after defeating Akashic Dragon and opening the Inner Sanctum gate', category: 'Stage Coffer', progressId: 'pickup:act2-08:4ef432a6' },
         ],
         areaEncounters: [
           'Imperial Legionnaire, Astrologer, Captain & War Wyrm',
           'Akashic Legionnaire, Captain, War Wyrm & Miner',
           'Wraith, Specter, Revenant & Lich',
-          'Imperial Cannonier & Akashic Champion',
+          'Imperial Cannonier, Akashic Champion & Akashic Dragon',
           'Typhon & Typhon the Transgressor',
         ],
         recoveryStatus: 'recoverable-replay',
@@ -620,8 +715,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Defeat the Republican War Panther (Medal #7; drops Lightning Shard for Levinbolt), claim The Oath Curiosity (cur-01) automatically, and settle into the New Hideaway. Visit Charon’s Toll immediately to buy The Wages of Warcraft (+20% AP, 15k), On Fortune and the Heavens (+15% EXP, 5.5k), and The Golden Testament (+35% Gil, 5k) — keeping AP/EXP rings on all campaign slashes endgame grinding!',
         tactics: [
-          'Check Desiree’s Patron’s Whisper regularly as Renown climbs — Tier 3 (85 Renown) awards the phenomenal Berserker Ring!',
-          'Practice Patch 1.31 Blind Justice (2× orbs + Feat detonate) and Lightning Rod to wrap up I Am the Thunder and Rod to Redemption early.',
+          'New Hideaway Arrival Checklist: Receive The Oath (Wall Curiosity cur-01) & Phoenix Feather automatically -> inspect Orchestrion on Main Deck for Our Terms (roll-02) -> loot chests below Vivian’s room (The Mess), upstairs in The Haven, and on Clive’s Chambers balcony -> read ‘The Republic’s Play’ -> re-check Orchestrion for Sorrow’s Faded Form.',
+          'Wages of Warcraft Tip: It ONLY boosts normal field/dungeon encounters (small right-side XP/AP ticker), NOT Bosses, Notorious Marks, or event results screens — swap it for a combat ring during bosses! Also check Desiree’s Patron’s Whisper (Tier 3 / 85 Renown = Berserker Ring).',
+          'Practice Patch 1.31 Blind Justice (faster lock-on + Feat detonate) and Lightning Rod to wrap up I Am the Thunder and Rod to Redemption early.',
         ],
         bossQuickCards: [
           {
@@ -669,6 +765,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Slay Notorious Mark #1 Ahriman (hunt-01) along the river path during #31 Release (optional to bypass, but killing it immediately clears Hunt #1!), activate Nektar’s Hunt Board back at The Hideaway, then knock out #2 Aruna (hunt-02) and #3 Belphegor (hunt-03). Immediately complete The White-Winged Wonder (sq-19) in Martha’s Rest to unlock Ambrosia riding (When You Ride Alone + cur-09) and Cormac’s The Fruits of Her Labors (sq-51 -> cur-10) in The Hideaway!',
         tactics: [
+          'Early Hunt Pins & Cues: #1 Ahriman = SE Sorrowise toward Riddock’s Jump (Heatwave floating purple orbs, dodge Doom AoE); #2 Aruna = western Claireview clearing south of Northreach (Deadly Embrace airborne + Heatwave wind cutters); #3 Belphegor = southern dead-end overlook of The Broken Hilt SW of Eastpool (flank breath sweeps, punish +20% head).',
           'Claim Caulk and Bawl (sq-50) in The Hideaway for Badge of Might +1 (+12 ATK) and check Clive’s Reading Table often to build toward 10 letters (The Pen Is Mightier).',
           'Master Garuda (12,875 AP — cheapest Base Eikon) or Phoenix (13,425 AP) whenever you want to pop Yes, Eikon.',
         ],
@@ -711,19 +808,38 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#32 Bloodlines · #33 Black Light Burns · #34 Black or White · #35 Here Be Monsters · #36 Fire and Ice',
         kind: 'boss',
         details:
-          'Start August’s Blacksmith’s Blues (sq-20) at #35 Here Be Monsters and slay Mark #4 Dozmare (hunt-04, Scarletite) to unlock Drakeslayer’s Gear drafts. Sail to the Iron Kingdom, loot Mythril Wristlets & The Grace of the Inferno (Will-o’-the-Wykes) inside Drake’s Breath, and defeat Liquid Flame (Medal #8) for Legacy. CRAFTING TRAP RULE: From here onward, NEVER sell unique boss or Notorious Mark drops!',
+          'Start August’s Blacksmith’s Blues (sq-20) at #35 Here Be Monsters and slay Mark #4 Dozmare (hunt-04, Scarletite) at Caer Norvent River Gate to unlock Drakeslayer’s Gear drafts. Sail to the Iron Kingdom, storm Drake’s Breath through mandatory mini-bosses Akashic Morbol (Meteorite ×2) and Flame Lizard (Gnarled Scale), loot Mythril Wristlets, 1,200 Gil & The Grace of the Inferno (Will-o’-the-Wykes), and defeat Liquid Flame (Medal #8) for Legacy. CRAFTING TRAP RULE: From here onward, NEVER sell unique boss or Notorious Mark drops!',
         tactics: [
-          'Cancel your scripted opening Limit Break (L3+R3) against Liquid Flame to preserve gauge for its first 1.5x Stagger, and stay off the outer lava ring (ticks damage and breaks Medal #8).',
-          'Re-lock immediately after each beast morph (Coeurl/Wyvern) so camera swings never blindside you, and dodge Eleventh Hour’s expanding shockwaves cleanly.',
+          'Drake’s Breath Coffer Order: Wooden bridges (Magicked Ash ×3) -> Akashic Minotaur + Worgens -> stairs Aerial Blast chest -> Akashic Morbol -> Salamander -> right uphill Bloody Hide ×3 -> gate Steelsilk/Bloody Hide chest -> Red Mousse -> Mythril Wristlets chest -> Flame Lizard -> Oratory Commander/3 Crusaders -> balcony 1,200 Gil chest -> 2nd Fanatic -> Will-o’-the-Wykes chest -> Liquid Flame!',
+          'Cancel your scripted opening Limit Break (L3+R3) against Liquid Flame (+20% head DMG) to preserve gauge for its first 1.5x Stagger, and stay off the outer lava ring (ticks damage and breaks Medal #8).',
+          'Re-lock immediately after each Liquid Flame morph (Coeurl/Wyvern) so camera swings never blindside you, and dodge Eleventh Hour’s expanding shockwaves cleanly.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-304',
+            name: 'Akashic Morbol (Drake’s Breath)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Meteorite ×2, Magicked Ash ×18',
+            staggerBreak: 'Lunge and dodge LEFT through opening Worse Breath (procs Berserker Ring!) → dump Judgment Bolt / Thunderstorm / Rising Flames.',
+            killMoveWarning: 'Worse Breath right-to-left sweep, multi-sprout Tentacle Burrow, Acid Rain tar pools, and 3-rush Wild Rage into Giant Leap.',
+          },
+          {
+            bossId: 'foe-436',
+            name: 'Flame Lizard (Drake’s Breath)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Gnarled Scale, Sharp Fang ×18',
+            staggerBreak: 'Head takes +20% DMG — counter Headbutt with Rook’s Gambit and keep stagger burst aimed squarely at its head.',
+            killMoveWarning: 'Incense powers up combos & makes Body Slam bounce 3×; Firewater sweeps both ways; Overdrive chains beams → launch claw → explosive slam.',
+          },
           {
             bossId: 'enemy-13',
             name: 'Liquid Flame',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Liquid Flame material (for Platinum Sword & Platinum Belt; Medal of Valor #8)',
-            staggerBreak: 'Cancel your scripted opening Limit Break to save it for the first full Stagger; counter fireballs with Heatwave.',
+            keyDropOrSteal: 'Liquid Flame material ×2 (for Platinum Sword & Platinum Belt; Medal of Valor #8)',
+            staggerBreak: 'Head takes +20% DMG; cancel your scripted opening Limit Break to save it for the first full Stagger; counter fireballs with Heatwave.',
             killMoveWarning: 'Outer lava rim deals constant tick damage (breaks Medal #8!), plus Phase 3 Eleventh Hour spinning laser-and-dash barrage.',
           },
         ],
@@ -731,7 +847,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           merchantWave(
             'Bloodlines',
             'During #32 Bloodlines (Amber — temporary vendor)',
-            'Wait on Night Terrors Orchestrion Roll — it costs 40,000 Gil in Amber, then migrates to Charon’s Toll at #52 for half price (20,000 Gil)!',
+            'Check the in-game price of Night Terrors in Amber: sources report 20,000 or 40,000 Gil. If you skip it here, Charon’s Toll stocks the roll for 20,000 Gil after Amber closes.',
           ),
           merchantWave(
             'Black Light Burns',
@@ -761,12 +877,14 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Steelsilk ×10, Bloody Hide ×10', location: 'Drake’s Breath — Wooden Chest after defeating the Salamander before passing under the gate', category: 'Stage Coffer' },
           { item: 'Mythril Wristlets', location: 'Drake’s Breath — Wooden Chest after defeating the Red Mousse', category: 'Armor' },
           { item: '1,200 Gil', location: 'Drake’s Breath — Wooden Chest in the Oratory after defeating the Ironblood Commander & 3 Crusaders', category: 'Stage Coffer' },
+          { item: 'Meteorite ×2, Magicked Ash ×18', location: 'Drake’s Breath — Guaranteed drop from the Akashic Morbol mini-boss', category: 'Boss Drop' },
+          { item: 'Gnarled Scale, Sharp Fang ×18', location: 'Drake’s Breath — Guaranteed drop from the Flame Lizard mini-boss', category: 'Boss Drop' },
+          { item: 'Potion ×13, High Potion ×5, Magicked Ash ×3, Steelsilk ×6, Wyrrite ×5, Sharp Fang ×4, Bloody Hide ×3', location: 'Drake’s Breath — All 24 remaining ground consumables & materials across the mountain bridges, Salamander uphill fork, Red Mousse rocks, and Oratory hallways', category: 'Field Pickup' },
           { item: 'The Grace of the Inferno (Will-o’-the-Wykes)', location: 'Drake’s Breath — Wooden Chest after defeating the 2nd Ironblood Fanatic and Ironblood troops', category: 'Accessory / Relic' },
         ],
         areaEncounters: [
-          'Akashic Minotaur',
-          'Salamander',
-          'Red Mousse',
+          'Akashic Minotaur & Akashic Morbol',
+          'Salamander, Red Mousse & Flame Lizard',
           'Ironblood Crusader, Commander & Fanatic',
           'Liquid Flame',
         ],
@@ -783,12 +901,22 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#37 After the Storm · #38 Capital Punishment',
         kind: 'boss',
         details:
-          'Clear Marks #5 Sekhret (hunt-05) and #6 Severian (hunt-06 — drops the ONLY Electrum in Base Game; do NOT sell!). Complete The Root of the Problem (sq-21, Potion Potency I) and Cut from the Cloth (sq-23 — mandatory early link for Priceless & both DLCs!). Storm Rosalith Castle to defeat Hugo Kupka (Medal #9), claiming Twilight Rose, Earth Shard (Grindstone), and Titan’s Titanic Block.',
+          'Clear Marks #5 Sekhret (hunt-05, NW Greensheaves) and #6 Severian (hunt-06, northern Sorrowise — drops the ONLY Electrum in Base Game; do NOT sell!). Complete The Root of the Problem (sq-21, Potion Potency I) and Cut from the Cloth (sq-23 — picks Jill’s cosmetic endgame Handkerchief fabric; NOT required for Priceless or either DLC). Storm Rosalith Castle through the mandatory Coeurl boss, the jail-cell escape, and the Fenrir courtyard battle against Stone Gaoler & Stone Headsmans before defeating Hugo Kupka (Medal #9) for Twilight Rose, Earth Shard (Grindstone), and Titan’s Titanic Block.',
         tactics: [
+          'Rosalith Street & Courtyard Order: Snipe Stone Scepters first so Protect does not bounce melee strikes -> defeat Stone Headsman (Poison Mist / Smokescreen) -> climb ladder for 100 Gil chest -> top of castle stairs Pile Drive chest + High Potion -> Coeurl (save Judgment Bolt for Electrocharge purple gauge!) -> loot jail cell + upper room + courtyard stairs Potions -> Fenrir courtyard fight (focus Stone Gaoler’s fast 4-hit Execution first, then sweep troops & Headsmans) -> loot stairs High Potion + Potion right before the throne room.',
           'Farm Rook’s Gambit counters against Hugo’s heavy punches and Deadly Leap over Voice of the Land ground ripples.',
           'Once Titan unlocks, learn Raging Fists (1,720 AP) immediately — its -50% counter cooldown shreds Will Gauges across the rest of Act II.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-220',
+            name: 'Coeurl (Rosalith Castle Gate)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Coeurl Whisker, Sharp Fang ×20, Magicked Ash ×20',
+            staggerBreak: 'Rook’s Gambit counters shred its small Will Gauge; save Judgment Bolt to break Electrocharge... (+10% bonus damage briefly after canceling!).',
+            killMoveWarning: 'Electrocharge... purple gauge triggers Electric Burst if unbroken — use Magic Bursts (not Charged Shots, whose recoil can push you into lightning circles!).',
+          },
           {
             bossId: 'enemy-04',
             name: 'Hugo Kupka',
@@ -809,7 +937,15 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         ],
         stagePickups: [
           { item: '100 Gil, Steelsilk ×10', location: 'Rosalith — Wooden Chest up the ladder after defeating the Stone Headsman and Scimitars', category: 'Stage Coffer' },
-          { item: 'The Will of Lightning (Pile Drive)', location: 'Rosalith — Wooden Chest at the top of the stairs before approaching the castle', category: 'Accessory / Relic' },
+          { item: 'The Will of Lightning (Pile Drive)', location: 'Rosalith — Wooden Chest at the top of the stairs before approaching the castle (High Potion sits right beside it on a box)', category: 'Accessory / Relic', progressId: 'pickup:act3-04:e56cc646' },
+          { item: 'Coeurl Whisker, Sharp Fang ×20, Magicked Ash ×20', location: 'Rosalith — Guaranteed drop from the Coeurl boss outside the castle gate', category: 'Boss Drop' },
+          { item: 'Potion ×10, High Potion ×4, Wyrrite ×1, Bloody Hide ×3, Steelsilk ×3', location: 'Rosalith — Street pickups, underground jail cells (Potion), room above cells (Potion + High Potion), courtyard stairs (Potion), and right-side stairs before the throne room (High Potion + Potion)', category: 'Field Pickup' },
+        ],
+        areaEncounters: [
+          'Stone Scimitar, Stone Scepter, Stone Commandant & Republican Battlehound',
+          'Stone Headsman & Stone Gaoler (Courtyard Fenrir Wave)',
+          'Coeurl (Boss)',
+          'Hugo Kupka',
         ],
         checkIds: ['hunt-05', 'hunt-06', 'sq-21', 'sq-23', 'roll-35', 'roll-36', 'ach-16-07', 'ach-16-24', 'ach-16-25'],
         linkedEnemyIds: ['enemy-04'],
@@ -826,7 +962,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Forge Grindstone (225/225), hunt down Mark #7 Flan Prince (hunt-07, Gelatinous Mass for Drakeslayer’s Bracelets) at Hawk’s Cry Cliff, and push across The Velkroy Desert to Dalimil Inn. Slay Mark #8 Fastitocalon (hunt-08, 2× Scarletite) in the northeastern desert and complete Hot Water in Dalimil for an extra Scarletite.',
         tactics: [
-          'Flan Prince’s spell volleys are easy Heatwave Counter fodder; against Fastitocalon, stay locked on its head (+20% damage) so strikes never bounce off its armored shell.',
+          'Hunt Pins & Cues: #7 Flan Prince (Lv. 38, north corner of Hawk’s Cry Cliff) — Heatwave Firaga & Dark Energy, unlock & sprint sideways on Thundaga, dodge forward under Hands Down. #8 Fastitocalon (NE Velkroy Desert past Bandit’s Bed) — shell repels strikes, so stay locked on its +20% head and counter its spinning charge with Raging Fists/Titanic Block.',
+          'Velkroy Sweep Route: Clear NW quadrant into Ceratina (Mythril Belt steel chest by houses) -> optional NE Northern Velkroy sandstorm (Salamander + inactive Hand of Titan) -> NE Bandit’s Bed (Fastitocalon) -> Dalimil Inn (3 coffers incl. Wyrrite ×15) -> Doeznov Terraces (2 coffers incl. Sharp Fang ×15). Fight desert Bloodfang packs (60 AP) and 7-scorpion packs (~100 AP w/ Wages of Warcraft)!',
           'Visit Dalimil’s Traveling Trader for The Breath of Lightning (Lightning Rod) and regional Orchestrion Rolls.',
         ],
         shopUnlocks: [
@@ -854,6 +991,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Mythril Belt', location: 'Dhalmekia — Ceratina', category: 'Armor' },
           { item: 'Goblin Coin ×2', location: 'Dhalmekia — Dalimil Inn', category: 'Valuable Coffer' },
           { item: 'Goblin Coin', location: 'Dhalmekia — Dalimil Inn', category: 'Valuable Coffer' },
+          { item: 'Wyrrite ×15 (Dalimil Inn) & Sharp Fang ×15 (Doeznov Terraces)', location: 'Dhalmekia — Additional field coffers in Dalimil Inn and Doeznov Terraces', category: 'Field Pickup' },
           { item: 'Goblin Coin, Sharp Fang ×15, Bloody Hide ×15', location: 'Dhalmekia — Doeznov Terraces', category: 'Valuable Coffer' },
         ],
         checkIds: ['hunt-07', 'hunt-08', 'sq-53', 'sq-54', 'sq-55', 'sq-56', 'roll-15', 'roll-28', 'roll-29', 'roll-37'],
@@ -871,18 +1009,28 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Descend into Drake’s Fang, looting The Favor of Lightning (Lightning Rod) and The Favor of Earth (Upheaval) coffers and winning The Favor of Lightning (Thunderstorm) from the Undertaker mini-boss at the Castle Dazbog entrance, then conquer the colossal multi-phase Eikon showdown against Titan and Titan Lost (Medal #10) to earn From Stone to Sand!',
         tactics: [
-          'Phase 1 Titan: punish heavy slams with Brimstone and 4-hit combos -> Backdraft. Phase 2 boulder tunnel: hold/spam Fireball continuously (no jumping required) to clear rocks.',
-          'Phase 3 floating arcs: delay your dodges on wide sweeps and nail every Cinematic Clash and Cinematic Evasion QTE cleanly.',
+          'Drake’s Fang & Castle Dazbog Route: Pull lever -> Mesmerizers room (left room chest, right room Potion) -> large Orc pack -> lever -> Lightning Rod chest -> stairwell -> Orcish Warlord (+20% head, Heatwave 4 homing red shots -> Meteorite ×3) -> Undertaker (+20% head, dodge behind opening Spirits Within laser, jump + Deadly Embrace over Exhume stun -> Thunderstorm ring!) -> Castle Dazbog right-side 100 Gil chest -> stairs left dead-end 1,600 Gil chest -> Lich & Revenants -> right door Kupka’s bedroom Upheaval steel chest.',
+          'Titan Multi-Phase Eikon Script: Phase 1 (ground duel) — punish heavy slams with red-sweet-spot Brimstone and 4-hit combos -> Backdraft. Phase 2 (boulder tunnel) — spam Fireball CONTINUOUSLY without jumping to shatter falling boulders cleanly.',
+          'Phase 3 & 4 (Titan Lost aerial/falling + final Titan clash): delay your dodges slightly on wide floating sweeps, punish every exposed crystal limb, and nail all Cinematic Clash / Evasion QTEs cleanly.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-501',
+            name: 'Undertaker (Castle Dazbog Entrance)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'The Favor of Lightning (Thunderstorm), Sharp Fang ×18, Magicked Ash ×18',
+            staggerBreak: 'Head takes +20% DMG; Lunge behind its opening Spirits Within sweeping laser for Aerial Combo + Stomp loops, and farm Raging Fists counters.',
+            killMoveWarning: 'Exhume slams both hands down with ground stun + delayed blue blasts — jump and float with Deadly Embrace right before impact!',
+          },
           {
             bossId: 'enemy-04',
             name: 'Titan & Titan Lost',
             spoilerSafeName: 'Earth Eikon Gauntlet (4 Phases)',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Earthen Fury material (Medal of Valor #10)',
-            staggerBreak: 'Release Brimstone in the red sweet spot to tank Stone’s Throw or accelerate stagger; spam Fireball nonstop in the boulder tunnel.',
+            keyDropOrSteal: 'Earthen Fury material ×2, Wyrrite ×40 (Medal of Valor #10)',
+            staggerBreak: 'Release Brimstone in the red sweet spot to tank Stone’s Throw or accelerate stagger; spam Fireball continuously in the boulder tunnel.',
             killMoveWarning: 'Color-coded Cinematic Clash / Evasion QTEs in Final Fantasy Mode (Blue=Attack, Red=Dodge, Orange=Mash Attack) & floating wide sweeps.',
           },
         ],
@@ -913,8 +1061,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Sweep Dhalmekian Marks #9 Soul Stingers (hunt-09), #10 Grimalkin (hunt-10, Grimalkin Hide), and #11 Nine of Knives (hunt-11), plus your first S-Rank Mark #12 Atlas in Cressida (hunt-12 — drops Orichalcum #1/6! DO NOT SELL!). After finishing #47 Letting Off Steam III and talking to Mid twice, clear Payback (sq-24 -> cur-11 Cid’s Goblet), Blacksmith’s Blues II (sq-59 -> Excalibur!), and Weird Science (sq-22 -> Mark #13 Bomb King hunt-13 + Treated Potion Satchel).',
         tactics: [
+          'Exact Hunt Pins: #9 Soul Stingers = eastern Fields of Corava near Empty Hovel east of Dravozd (wipe fast before <50% red Apipuncture dives); #10 Grimalkin = The Cattery south of The Sickle (sweep Wild Nakks first); #11 Nine of Knives = central Jaw south of Dalimil (dodge Smokescreen & Undermine); #12 Atlas = easternmost ruin clearing of Cressida east of Eastpool (prepare full potions — Lv. 45!); #13 Bomb King = The Crock crater SE of Dragon’s Aery (Heatwave fireballs, burst Witan mini-bombs).',
           'Also clear Quinten’s For Great Justice (sq-25) in Lostwing now so Part II unlocks cleanly in Act III.',
-          'Against Lv. 45 Atlas, abuse Raging Fists and Titanic Block on his slow, wide sword arcs — defeating him unlocks Think, Mark! (10+ Marks cleared).',
+          'Against Lv. 45 Atlas, abuse Raging Fists and Titanic Block on his slow, wide 3-hit sword arcs and <50% Golden Section beam-sword sweeps — defeating him unlocks Think, Mark! (10+ Marks cleared).',
         ],
         shopUnlocks: [
           merchantWave(
@@ -969,19 +1118,29 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Grab the Sand and Stone Orchestrion Roll chest in the western alley of Boklad Markets (plus Ancient Sword in Steps of the Forgotten), then assault Twinside. Defeat the White Dragon, Necrophobe, and Bahamut (Medal #11) to claim Twin Flames, Light Shard (Brightburn), and Bahamut’s Wings of Light / Gigaflare!',
         tactics: [
-          'White Dragon: its head takes +20% damage; it locks around ~30% HP until casting Dragon Dance (<50% HP), then collapses ~5 seconds afterward for a free stagger burst window.',
-          'Bahamut Phase 4 (orbital duel — the only phase checked for Medal #11): loop 3-hit combos -> Backdraft and watch sweeping Megaflare beam timings closely. Master Gigaflare (11,980 AP) right afterward — its 60s CD and time-slow carry every stagger rotation into NG+.',
+          'White Dragon: head takes +20% DMG (fight unlocked on body); locks around ~30% HP until casting Dragon Dance (<50% HP), where Heatwaving its Homing Lasers also clears Heavenly Host ice balls — then collapses ~5s for a free stagger burst!',
+          'Necrophobe Mandatory Death Check: Save Judgment Bolt for Phase 2 (~60% HP Elemental Dissonance); below ~40% HP it casts Dark energies swirl... (purple gauge — instant-KO Death if unbroken!). Drop Windup and Heatwave its Firaga orbs to cancel it cleanly and win The Favor of Earth (Windup)!',
+          'Bahamut: In the Phoenix segment, orbit screen edges nonstop during Megaflare and shatter all 6 Light Orbs before Gigaflare; as Ifrit, Wildfire inside Phoenix’s barrier for Teraflare! Phase 4 (orbital duel — only phase checked for Medal #11): loop 3-hit combos -> Backdraft. Master Gigaflare (11,980 AP) right afterward.',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-507',
+            name: 'Necrophobe (Crystalline Dominion)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'The Favor of Earth (Windup — +10% DMG), Wyrrite ×20, Magicked Ash ×20',
+            staggerBreak: 'Heatwave Fire / Firaga projectiles; hold Judgment Bolt past its ~60% HP Elemental Dissonance cap, then parry Flying Charge into Judgment Bolt for instant partial stagger.',
+            killMoveWarning: 'Dark energies swirl... (<40% HP purple gauge) casts instant-KO Death if unbroken — burst it with Windup + Heatwave counters on Firaga!',
+          },
           {
             bossId: 'enemy-05',
             name: 'Bahamut',
             spoilerSafeName: 'Crystalline Dominion Light Eikon',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Light Shard (Brightburn + Wings of Light / Gigaflare; Medal of Valor #11 — Phase 4 only)',
-            staggerBreak: 'In Phoenix phases, multi-lock wings with Volley; in Orbital Phase 4 close with Lightspeed and loop 3-hit combos → Fireball Burst + Backdraft.',
-            killMoveWarning: 'Gigaflare sweep beams, Megaflare orbital rain rings, and Flare Star homing salvos — keep Brimstone ready for tricky sweeps.',
+            keyDropOrSteal: 'Light Shard (Brightburn + Wings of Light / Gigaflare), Meteorite ×5 (Medal of Valor #11 — Phase 4 only)',
+            staggerBreak: 'In Phoenix phases, multi-lock wings/orbs with Volley; in Orbital Phase 4 close with Lightspeed and loop 3-hit combos → Fireball Burst + Backdraft.',
+            killMoveWarning: 'Phoenix 6-orb Gigaflare check, Ifrit Teraflare (Wildfire into Phoenix’s barrier!), and Phase 4 sweeping beams & Megaflare rain.',
           },
         ],
         shopUnlocks: [
@@ -1010,6 +1169,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'The Breath of Lightning (Judgment Bolt), Magicked Ash ×15', location: 'The Crystalline Dominion — Wooden Chest after defeating the Lich and climbing to the next area', category: 'Accessory / Relic' },
           { item: 'Black Blood, Bloody Hide ×10', location: 'The Crystalline Dominion — Wooden Chest on the right side after defeating the Specters and Revenants and climbing the short wall', category: 'Valuable Coffer' },
           { item: 'Whitewyrm Bone ×3', location: 'The Crystalline Dominion — Guaranteed drop from the White Dragon boss', category: 'Boss Drop' },
+          { item: 'The Favor of Earth (Windup), Wyrrite ×20, Magicked Ash ×20', location: 'The Crystalline Dominion — Guaranteed drop from the Necrophobe boss', category: 'Boss Drop' },
+          { item: 'Potion ×10, High Potion ×4, Magicked Ash ×6, Sharp Fang ×4, Wyrrite ×6, Bloody Hide ×5', location: 'The Crystalline Dominion — All 19 remaining ground consumables & materials across the rooftops, sewer pier, Lich ledge, Undertaker gate, and pre-Bahamut wall hole', category: 'Field Pickup' },
         ],
         areaEncounters: [
           'Dragoon Lancer & Dragoon Knight',
@@ -1031,16 +1192,16 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#52 Things Fall Apart',
         kind: 'side',
         details:
-          'Return to The Hideaway after Twinside to unlock Chronolith Trials across Valisthea and finish Goetz’s An Eye for an Eye (sq-65 -> cur-12 Continental Censer). Clear the first 5 Chronoliths (trial-01..trial-05) for Trial Run + Favor of Light (Gigaflare), plus Marks #14 Ten of Clubs (hunt-14), #15 Mageth Brothers (hunt-15), and Lv. 50 S-Rank #16 Svarog in Mornebrume (hunt-16 — Orichalcum #2/6!).',
+          'Return to The Hideaway after Twinside: Chronolith Trials across Valisthea officially activate starting at #52 Things Fall Apart! Finish Goetz’s An Eye for an Eye (sq-65 -> cur-12 Continental Censer), sweep the first 5 Chronoliths (trial-01..trial-05) for Trial Run + The Favor of Light (Gigaflare), and clear Marks #14 Ten of Clubs (hunt-14, Vamare), #15 Mageth Brothers (hunt-15, Quietsands), and Lv. 50 S-Rank #16 Svarog in Mornebrume (hunt-16 — Orichalcum #2/6; loot the Ring of the Marksman chest along the approach path!).',
         tactics: [
-          'If Lv. 50 Svarog hits too hard right now, come back with Shiva’s Cold Snap & Diamond Dust after #61 Through the Maelstrom!',
-          'Equip The Favor of Light (Gigaflare) from The Hand of Mimas (trial-05) — one of the best DPS rings in the game.',
+          'Efficient First-5 Chronolith Route (activated at #52): 1) Martha’s Rest -> Greensheaves (Hand of Hyperion) -> 2) Lostwing -> Norvent Valley (Hand of Iapetus) -> 3) Northreach -> Cape Orsiere (Hand of Mimas — equip Favor of Light Gigaflare immediately!) -> 4) Dalimil -> Northern Velkroy (Hand of Titan) -> 5) Laetny’s Cleft -> Drakos Deep (Hand of Dione).',
+          'If Lv. 50 Svarog hits too hard right now, grab the Ring of the Marksman chest on Mornebrume’s approach path and return with Shiva’s Cold Snap & Diamond Dust after #61 Through the Maelstrom!',
         ],
         shopUnlocks: [
           merchantWave(
             'Things Fall Apart',
             'During #52 Things Fall Apart (Charon, Lostwing, Martha’s Rest, Northreach, Dalimil & Boklad)',
-            'Pick up Last Elixir (20,000 Gil at Charon) only before tough S-Rank marks or DLC bosses; Night Terrors Roll is now half-price (20,000 Gil) at Charon.',
+            'Pick up Last Elixir (20,000 Gil at Charon) only before tough S-Rank marks or DLC bosses; Amber’s Night Terrors Roll is now stocked at Charon’s Toll for 20,000 Gil if you did not buy it earlier.',
             ['Last Elixir'],
           ),
         ],
@@ -1117,6 +1278,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Complete Sub-Quests #53–#55 (claiming Guardians Scarf cur-02 automatically from #54 The Flames of War), reach Tabor, clear Mark #17 The Pack (hunt-17), and finish For Great Justice II (sq-71 -> cur-03 Hanged Man Signboard, Signboard 1/6!) which unlocks Mark #18 Holy Trumpitour (hunt-18) in Lostwing’s Cellar Passage. Clear Rekindling the Flame (sq-26) and Trading Places (sq-27), then sail to Kanver and defeat Sleipnir (Medal #12).',
         tactics: [
+          'Kanver Route & Early AP Farm: Opening bridge spawns 3 weak Lv. 20 Orcish Fodders (80 AP each = 240 AP!) and the main plaza wave yields 584 AP (700 AP w/ Wages of Warcraft) — great mid-game Stage Replay AP spot! After Orcish Fodders + Gandfreyrs, open the door for the left-side Steelsilk/Bloody Hide/Sharp Fang chest -> Orcish Mesmerizers plaza right-side 2,000 Gil chest -> Orcish Warlord -> right-side Flare Breath chest.',
           'Reminder: Once For Great Justice II concludes, Lostwing’s shop closes and its Orchestrion Roll migrates to Charon’s Toll automatically.',
           'Against Sleipnir, unequip Berserker Ring if aiming for a no-hit Medal and rotate the camera upward during Dead Man’s Bier.',
         ],
@@ -1145,7 +1307,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Goblin Coin ×2', location: 'Dhalmekia — Tabor', category: 'Valuable Coffer' },
           { item: 'Goblin Coin', location: 'Dhalmekia — Tabor', category: 'Valuable Coffer' },
           { item: 'Steelsilk ×10, Bloody Hide ×10, Sharp Fang ×10', location: 'The Free Cities of Kanver — Wooden Chest on the left after opening the door past the 7 Orcish Fodders and 3 Akashic Gandfreyrs', category: 'Stage Coffer' },
+          { item: '2,000 Gil', location: 'The Free Cities of Kanver — Wooden Chest on the right side after defeating the 2 Orcish Mesmerizers and 5 Akashic Osfreyrs', category: 'Stage Coffer' },
           { item: 'The Favor of Light (Flare Breath)', location: 'The Free Cities of Kanver — Wooden Chest on the right past the gate after defeating the Orcish Warlord', category: 'Accessory / Relic' },
+          { item: 'Potion ×6, High Potion ×1, Wyrrite ×2, Steelsilk ×3, Bloody Hide ×3, Sharp Fang ×1, Magicked Ash ×1', location: 'The Free Cities of Kanver — All 11 remaining ground consumables & materials across the bridge, plaza, side stairs, and pre-Sleipnir stairway', category: 'Field Pickup' },
         ],
         checkIds: [
           'cur-02',
@@ -1177,6 +1341,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           'Slay Mark #19 Dread Comet (hunt-19, Comet Feather), finish Blacksmith’s Blues III (sq-72 -> Ouroboros armor draft; hold Orichalcum for Gotterdammerung first!), clear Please Sir, Can I Have Some Morbol (sq-73 -> Mark #20 Carrot hunt-20 & Max Consumable Potency!), and finish Tears of Mercy (sq-31) — THEN SPEAK TO TARJA IN THE INFIRMARY for Medicine Chest (cur-13)! Sail through Naldia Narrow to duel Barnabas (Medal #13), earning The Promise and Shiva’s Cold Snap & Diamond Dust!',
         tactics: [
           'Do not forget to talk directly to Tarja after Tears of Mercy — many players overlook Medicine Chest (cur-13) on their way to For the Hoard!',
+          'Barnabas I (Naldia Narrow) IS SCRIPTED: You are NOT supposed to defeat him — push roughly ~25% HP to trigger Readying Iron Flash..., then survive the uncancelable 5→0 countdown into Iron Flash (will NOT Game Over; surviving hitless earns Medal #13!).',
+          'Naldia Ship Pickup Order: Upper end after 1st Royal wave (Sharp Fang ×2) -> side cabin door (Potion + opposite-side Meteorite chest) -> upper deck clear (top end Steelsilk ×4, lower end Bloody Hide ×4) -> lower deck cabin (Potion, corner Earthen Fury chest, High Potion by ladder) -> bottom Wyrrite ×3.',
           'Master Diamond Dust and practice Cold Snap Permafrost immediately to pop Oh, Snap! and Cold-blooded.',
         ],
         bossQuickCards: [
@@ -1186,9 +1352,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
             spoilerSafeName: 'King of Waloed (Naldia Narrow)',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Unlocks Shiva’s Cold Snap & Diamond Dust (Medal of Valor #13)',
-            staggerBreak: 'Bait fast dash-slashes with Raging Fists / Precision Dodge; do not dump cooldowns right before scripted HP cuts.',
-            killMoveWarning: 'Blinding Steel frontal cleave & Gungnir residual shockwaves — sprint directly behind him on Blinding Steel.',
+            keyDropOrSteal: 'The Will of Light (Impulse), Meteorite ×2, Steelsilk ×100, Bloody Hide ×100 + Shiva’s Cold Snap / Diamond Dust (Medal of Valor #13)',
+            staggerBreak: 'SCRIPTED DUEL: Deal ~25% HP to force Readying Iron Flash... — parry single Slash/Stab openers (or 2nd hits of combos afterward) to finish cleanly.',
+            killMoveWarning: 'Readying Iron Flash... → Iron Flash CANNOT be canceled or dodged fatally — it scripts the cutscene transition (no Game Over; taking zero hits before it awards Medal #13!).',
           },
         ],
         shopUnlocks: [
@@ -1203,6 +1369,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Goblin Coin', location: 'Dhalmekia — Dravozd', category: 'Valuable Coffer' },
           { item: 'Meteorite', location: 'The Naldia Narrow — Wooden Chest on the opposite side of the upper-end ship room after the first Royal troop wave', category: 'Rare Material' },
           { item: 'The Breath of Earth (Earthen Fury)', location: 'The Naldia Narrow — Wooden Chest in the corner just before descending the ship ladder', category: 'Accessory / Relic' },
+          { item: 'Potion ×2, High Potion ×1, Sharp Fang ×2, Steelsilk ×4, Bloody Hide ×4, Wyrrite ×3', location: 'The Naldia Narrow — Remaining 7 ground pickups across the bow, upper deck, lower cabin, and ladder base', category: 'Field Pickup' },
+          { item: 'The Will of Light (Impulse), Meteorite ×2, Steelsilk ×100, Bloody Hide ×100', location: 'The Naldia Narrow — Scripted battle reward after Barnabas’s Iron Flash', category: 'Boss Drop' },
         ],
         checkIds: [
           'hunt-19',
@@ -1233,7 +1401,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Forge Icebrand (300/300), then clear this huge quest wave: Blacksmith’s Blues IV (sq-75 -> Ragnarok + Gotterdammerung Draft — NEVER SELL RAGNAROK! Also unlocks S-Rank Gorgimera!), Even Weirder Science (sq-76 -> Max Satchel + With Two Ds Trophy!), Rekindling the Flame II (sq-77 -> cur-04), Trading Places II (sq-78 -> cur-05), and Part I of Lines in the Sand (sq-28), Duty Undying (sq-29), Under New Management (sq-30), and Phoenix, Heal Thyself (sq-32 — DLC prerequisite!). After finishing Blacksmith’s Blues IV, slay S-Rank Mark #21 Gorgimera (hunt-21 — Orichalcum #3/6!).',
         tactics: [
-          'Against Gorgimera, step clear of its opening Delta Attack marker, dash INSIDE Dragon’s Voice (donut AoE), and back out of Ram’s Voice (point-blank AoE).',
+          'Gorgimera Route (Unlocked after Infirmary scene + Blacksmith’s Blues IV): Fast-travel to The Watcher (Dhalmekia) and ride directly west into the open Velkroy clearing. Step clear of its opening Delta Attack marker, dash INSIDE Dragon’s Voice (donut AoE), and back out of Ram’s Voice (point-blank AoE).',
           'Keep Ragnarok untouched in your inventory until Thanatos, Prince of Death, and Gobermouch drop your remaining Gotterdammerung mats.',
         ],
         shopUnlocks: [
@@ -1293,21 +1461,40 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: '#63 Footfalls in Ash · #64 The Last King',
         kind: 'boss',
         details:
-          'Land on Waloed’s Shadow Coast, detour into The Angry Gap’s eastern chasm for the Masamune (310/310) chest AND Shiva’s Hand of Rhea Chronolith (trial-06), and slay S-Rank Mark #22 Pandemonium (hunt-22, Stained Loincloth) in Wolfdarr. Ascend Reverie to conquer Barnabas / Odin (Medal #14), earning A Vessel Complete, Dark Shard (Everdark), and Odin’s Arm of Darkness!',
+          'Land on Waloed’s Shadow Coast, detour into The Angry Gap’s eastern chasm for the Masamune (310/310) chest AND Shiva’s Hand of Rhea Chronolith (trial-06), and slay S-Rank Mark #22 Pandemonium (hunt-22, Stained Loincloth) in Wolfdarr (grab Regal Armguards near the castle!). Ascend Reverie through Purple Bavarois, Soultaker (+20% head), and the mandatory back-to-back Control Node & Aurum Giant bosses (shared Fallen Iron ×2, Wyrrite ×75) before conquering Barnabas / Odin (Medal #14) for A Vessel Complete, Dark Shard (Everdark), and Odin’s Arm of Darkness!',
         tactics: [
-          'Barnabas / Odin HP Phase Locks: Scripted transitions (Gungnir, Lord of the Underworld) cut burst short — hold big ultimates until right after transitions! Sprint directly behind him on Blinding Steel, and dodge Gungnir’s impact then step back from the residual shockwaves.',
-          'Target Soultaker’s head (+20% damage) on the way up Reverie. Once Odin unlocks, practice Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken to knock out Every Damn Sinew and easily break 50,000+ stagger damage (It’s Over 50,000)!',
+          'Reverie Pre-Boss Order: Purple Bavarois -> Ice Age white chest -> Soultaker (head +20% DMG -> Meteorite ×5) -> climb ramp -> 3 Fallen Hunters -> Mesmerize white chest -> back-to-back Control Node (break Charging Cells... purple gauge) & Aurum Giant (Heatwave Shield Waves) -> Barnabas / Odin!',
+          'Barnabas / Odin HP Phase Locks: Scripted transitions cut burst short — sprint directly behind him on Blinding Steel, place Lightning Rod in front for Great Divide & The All-wielder (dodge sideways rapidly!), break Gathering Darkness... before Ultimate Zantetsuken, and wait out Woden Worhte Weos -> Circle of Malius.',
+          'Once Odin unlocks, practice Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken to knock out Every Damn Sinew and easily break 50,000+ stagger damage (It’s Over 50,000)!',
         ],
         bossQuickCards: [
+          {
+            bossId: 'foe-602',
+            name: 'Control Node (Reverie)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'No separate loot; collect the shared spoils after Aurum Giant.',
+            staggerBreak: 'Dodge the opening Hurl, then use Impulse and Diamond Dust to work down the Will Gauge. Save a damage ability for the purple Charging Cells… gauge.',
+            killMoveWarning: 'Interrupt Charging Cells… before High Voltage. Jump the ground shockwaves while closing in to hit the node.',
+          },
+          {
+            bossId: 'foe-618',
+            name: 'Aurum Giant (Reverie)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Fallen Iron ×2, Wyrrite ×75 (one shared reward for both fights).',
+            staggerBreak: 'Counter Shield Wave or the downward slash shockwave with Heatwave, bait sword swings into Permafrost, and focus the head (+20% damage) during stagger.',
+            killMoveWarning: 'Dodge through the Golden Section sweep, then move clear of the ground bursts. Keep moving during Aetherial Assault Cannon to avoid the falling light beams.',
+          },
           {
             bossId: 'enemy-07',
             name: 'Barnabas Tharmr & Odin (Reverie)',
             spoilerSafeName: 'King of Waloed & Dark Eikon (Reverie)',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Dark Shard (Everdark), The Will of Light (Impulse) (Medal of Valor #14)',
-            staggerBreak: 'Cold Snap Permafrost locks down his dash-slashes; hold ultimates past HP phase locks (Gungnir / Lord of the Underworld).',
-            killMoveWarning: 'Blinding Steel, Great Divide full-arena slashes, Circle of Malius & Gathering Darkness DPS check (Will Gauge resets after).',
+            keyDropOrSteal: 'Dark Shard (Everdark) (Medal of Valor #14)',
+            staggerBreak: 'Cold Snap Permafrost locks down his dash-slashes; place Lightning Rod before Great Divide & The All-wielder for huge passive damage.',
+            killMoveWarning: 'Blinding Steel, Great Divide / The All-wielder tracking beam, Circle of Malius & Gathering Darkness DPS check (Will Gauge resets after).',
           },
         ],
         stagePickups: [
@@ -1322,11 +1509,13 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'The Favor of Ice (Ice Age)', location: 'Reverie — Glowing White Chest in the room after defeating the Purple Bavarois', category: 'Accessory / Relic' },
           { item: 'Meteorite ×5', location: 'Reverie — Guaranteed drop from the Soultaker mini-boss (head takes +20% damage)', category: 'Boss Drop' },
           { item: 'The Will of Ice (Mesmerize)', location: 'Reverie — Glowing White Chest at the edge of the platform after the elevator and 3 Fallen Hunters', category: 'Accessory / Relic' },
+          { item: 'Fallen Iron ×2, Wyrrite ×75', location: 'Reverie — Shared guaranteed drop from Control Node & Aurum Giant back-to-back bosses', category: 'Boss Drop' },
+          { item: 'Potion ×6, High Potion ×3, Magicked Ash ×15, Steelsilk ×8, Sharp Fang ×5, Wyrrite ×9, Bloody Hide ×4', location: 'Reverie — Remaining 17 ground pickups across the elevator landings, Bavarois room, Soultaker climb, and pre-Barnabas ramp', category: 'Field Pickup' },
         ],
         areaEncounters: [
-          'Purple Bavarois',
-          'Soultaker (head +20% DMG)',
-          'Fallen Hunter',
+          'Fallen Hunter, Fallen Bug, Defense Node, Purobolos & Fallen Guardian',
+          'Purple Bavarois & Soultaker (head +20% DMG)',
+          'Control Node & Aurum Giant (Back-to-Back Bosses)',
           'Barnabas Tharmr & Odin',
         ],
         checkIds: [
@@ -1351,9 +1540,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Forge Everdark (315/315), loot the Indomitable Orchestrion Roll chest in Eistla, and note the 5 Akashic Hyenas east of Ravenwit Walls (fastest AP farm in FFXVI!). Conquer Odin’s Hand of Enceladus (trial-07 -> completes all 7 Base Chronoliths for cur-22 The Circle of Malius!), slay Marks #23 Gobermouch (hunt-23 — ONLY Primitive Battlehorn!), #24 Agni (hunt-24), #25 Bygul (hunt-25), #26 Thanatos (hunt-26 — Darksteel #1/2!), and #27 Terminus (hunt-27). Assault Drake’s Spine to defeat Ultima (Medal #15) for Ashes to Ashes and The Pull of Darkness (Dancing Steel)!',
         tactics: [
+          'Great Southern Gate Treasure Map & Hand of Enceladus Route: Hug east wall (Amber) -> SW broken bridge (Meteorite) -> behind carriage (Magicked Ash ×20) -> west wall deceased traveling merchant (Treasure Map!) -> upper-left towers (Wyrrite ×20) -> unlock Titan’s Wake central hill One Man’s Treasure (100,000 Gil!). In Vidargraes, detour into eastern Badbach Conservatory graveyard (Steelsilk ×20) and forested Akashic Lindwurm clearing (Hand of Enceladus — UNEQUIP Ring of Timely Strikes before Trial #7!).',
           'Behemoth Phase & 1 HP Lock: Head takes +20% damage, and its Will Gauge carries across Phase 1 -> Phase 2 (~60% HP) — pull it down at 50% in P1 then drop Judgment Bolt immediately in P2 to instant-stagger! Hard HP Lock: Behemoth stays at 1 HP and CANNOT die until it casts Meteor (~10–15% HP) and Extinction self-destructs.',
           'Ultima: use Garuda’s Deadly Leap to clear Neutron Flare ground waves cleanly. Equip The Pull of Darkness (Dancing Steel) immediately and NEVER sell it (1/run; fuse +1 in NG+!).',
-          'Grab the Treasure Map in Great Southern Gate (Waloed) to unlock the 100,000-Gil "One Man’s Treasure" valuable in Titan’s Wake (Dhalmekia) — funds Orchestrion Rolls and Eureka effortlessly!',
         ],
         bossQuickCards: [
           {
@@ -1400,8 +1589,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         stagePickups: [
           { item: 'Amber', location: 'Waloed — Great Southern Gate', category: 'Valuable Coffer' },
           { item: 'Meteorite', location: 'Waloed — Great Southern Gate', category: 'Rare Material' },
-          { item: 'Treasure Map', location: 'Waloed — Great Southern Gate (unlocks One Man’s Treasure in Titan’s Wake)', category: 'Accessory / Relic' },
-          { item: 'One Man’s Treasure', location: 'Dhalmekia — Titan’s Wake (100,000 Gil valuable revealed by Treasure Map)', category: 'Accessory / Relic' },
+          { item: 'Treasure Map', location: 'Waloed — Great Southern Gate, beside the deceased traveling merchant along the western wall (unlocks One Man’s Treasure in Titan’s Wake)', category: 'Accessory / Relic', progressId: 'pickup:act4-05:472130a0' },
+          { item: 'One Man’s Treasure', location: 'Dhalmekia — Titan’s Wake central looping hill by the abandoned tent & Hill Gigas (100,000 Gil valuable revealed by Treasure Map)', category: 'Accessory / Relic', progressId: 'pickup:act4-05:b3905ca0' },
+          { item: 'Magicked Ash ×20, Wyrrite ×20 (×2)', location: 'Waloed — Great Southern Gate (carriage left of bridge & NW wooden towers) and Ravenwit Walls gate entrance', category: 'Field Pickup' },
           { item: 'Amber', location: 'Waloed — Ravenwit Walls', category: 'Valuable Coffer' },
           { item: 'Empty Shard, Goblin Coin, Magicked Ash ×30', location: 'Waloed — Ravenwit Walls', category: 'Valuable Coffer' },
           { item: 'Amber', location: 'Waloed — Neverturn', category: 'Valuable Coffer' },
@@ -1452,7 +1642,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Speak with Jill to unlock the entire endgame side-quest wave! Complete the final 3 Signboards: Lines in the Sand II (sq-83 -> cur-06), Duty Undying II (sq-84 -> cur-07 + Orichalcum #4/6), and Under New Management II (sq-85 -> cur-08 + Orichalcum #5/6 -> And They Opened Up My Mind!). Then complete Where There’s a Will (sq-82 -> cur-19), Priceless (sq-33 -> cur-20 + Shiva’s Kiss — unlocks BOTH DLCs!), An Inconvenient Truth (sq-34 -> cur-15) & A Tail to Tell (sq-86 -> cur-16 + Bahamut’s Mercy), More Than Words (sq-36 -> cur-14), Three’s Company (sq-37 -> cur-21), and Aiming High (sq-38 -> cur-17) + Trial and Error (sq-81) + Silver Linings (sq-87 -> cur-18) to pop For the Hoard (22/22 Base Curiosities)!',
         tactics: [
-          'Check Clive’s Reading Table right after finishing An Inconvenient Truth (for ‘Making Amends’) and Where There’s a Will (for ‘Concern for Jill’).',
+          'Strict Reading Table → NPC → Destination Chains: 1) Talk to Jill -> unlock Signboards II & hub quests. 2) Read ‘In Search of a Lost Tome’ -> Vivian -> Harpocrates -> Garnick (An Inconvenient Truth -> Scholar’s Bonnet) -> THEN read ‘Making Amends’ -> Harpocrates -> Rikmal’s Roost (A Tail to Tell -> Stolas Quill + Bahamut’s Mercy!). 3) Read ‘In a Mood’ -> Torgal on decks -> Port Isolde boat -> Mist (More Than Words -> Charred Sparring Sword). 4) Complete Where There’s a Will (Joshua -> Tabor -> Titan’s Wake -> Hero’s Bluffs -> Rusted Battlehelm) -> THEN read ‘Concern for Jill’ -> Mann’s Hill -> Frederica -> Royal Meadows (Priceless -> Snow Daisy Garland + Shiva’s Kiss — unlocks BOTH DLCs; Cut from the Cloth is NOT required!).',
           'While sweeping these quests, step into any remaining darkened local map pockets to finish all 68 zones for Here Be Rosfields.',
         ],
         stagePickups: [
@@ -1533,8 +1723,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Complete Nobody’s Tool (sq-35 -> Mark #29 Kuza Beast hunt-29) and clear the final 4 Marks: #28 Gizamaluk (hunt-28), S-Rank #30 Behemoth King (hunt-30 — Orichalcum #6/6!), #31 Knight of the Splendent Heart (hunt-31), and #32 Prince of Death (hunt-32 — Darksteel #2/2!) for Hunter, Hunted! Return to Blackthorne’s Forge to craft Gotterdammerung (375/375 -> Half Past Twilight!), claim all 16 Patron’s Whisper tiers up to 2,850 Renown (Genji Gloves + Careful Whisper!), and buy four 10,000-Gil rounds at Tub & Crown for Eureka.',
         tactics: [
-          'CRAFTING PRIORITY: Always forge Gotterdammerung (3× Orichalcum) BEFORE Ouroboros / Sons of Ouroboros (2× Orichalcum) or DLC Tonberry Knife (2× Orichalcum).',
-          'With all 6 Base Orichalcum collected, you can safely forge Gotterdammerung (3) + Ouroboros (1) + Sons of Ouroboros (1) with 1 Orichalcum left over!',
+          'Final 5 Mark Pins (all unlocked at #67): #28 Gizamaluk = Garnick (W Vidargraes, after An Inconvenient Truth); #29 Kuza Beast = Balmung Dark courtyard (during Nobody’s Tool); #30 Behemoth King = northern Vidargraes plain (after Nobody’s Tool — Orichalcum #6/6!); #31 Knight of the Splendent Heart = Penitent’s Gate, NE Royal Meadows above Northreach (after Under New Management II); #32 Prince of Death = Western Royal Meadows (Sanbreque), northeast of Westwatch just before Cape Orsiere — exit Northreach north and head west toward the drowned tower (Darksteel #2/2!).',
+          'Gotterdammerung 3-Material Forge Checklist: Ragnarok (1/1 from Blacksmith’s Blues IV) + Orichalcum ×3 (Base has 6 total) + Darksteel ×2 (Thanatos + Prince of Death) + Primitive Battlehorn ×1 (Gobermouch) — ALWAYS craft Gotterdammerung BEFORE Ouroboros/Sons (2× Orichalcum) or DLC Tonberry Knife (2× Orichalcum)!',
         ],
         shopUnlocks: [
           merchantWave(
@@ -1581,7 +1771,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Verify TWO critical milestones before launching Origin (and later before launching NG+ Final Fantasy Mode): (1) Confirm BOTH Echoes of the Fallen (purple marker on Charon) and The Rising Tide (‘Unmarked’ letter on Reading Table) are unlocked via #67 + Where There’s a Will + Priceless; (2) Confirm you hold EVERY 1-per-playthrough accessory (Genji Gloves, The Pull of Darkness, Shiva’s Kiss, Bahamut’s Mercy, all 7 Chronolith rings, plus shop copies of Wages of Warcraft & On Fortune and the Heavens) so you can fuse +1 upgrades in NG+!',
         tactics: [
-          'Recommended Complete Edition pacing: Beat #68 Of Gods and Men first to create a Clear Save File (which enables the 9th Eikon and Kairos Gate immediately after Rising Tide!), then reload that Clear Save to play Act V (Echoes) and Act VI (Rising Tide) before starting Act VII (NG+ Final Fantasy Mode).',
+          'Unlock Timing vs. Recommended Pacing: BOTH DLCs become playable immediately during #67 Back to Their Origin once Where There’s a Will and Priceless are finished (Cut from the Cloth is NOT required). Playing #68 Of Gods and Men first for a Clear Save File is purely a pacing recommendation — it unlocks the Clear-Save Orchestrion Rolls at Charon and lets the 9th Eikon + Kairos Gate trigger right after Rising Tide without backtracking.',
         ],
         recoveryStatus: 'permanent-crafting-run',
         recoveryNote: 'DLC prerequisites are recoverable anytime on a Clear Save; missing 1-per-run accessories before NG+ delays +1 fusion to a third playthrough.',
@@ -1598,7 +1788,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Depart from the World Map for Origin and conquer the four-phase final confrontation against Ultimalius (Medal #16) to earn Falling Star! When prompted after the credits, save your Clear Game Data into a dedicated slot — reloading this Clear Save puts you back right before Origin with full world access, Clear-Save Orchestrion Rolls at Charon’s Toll, and DLC readiness.',
         tactics: [
-          'Equip Gotterdammerung (or Omega Weapon if playing DLCs before Origin), Genji Gloves, Berserker Ring / Favor of Light, and open every Clive stagger with Diamond Dust -> Judgment Bolt -> Limit Break -> Gigaflare -> Lv. 5 Zantetsuken.',
+          'Origin 4-Phase Boss Ladder (all 4 must be hitless for Medal #16): Phase 1 Ultima Prime (pure cinematic QTE gauntlet) -> Phase 2 Ultima (human form — short HP bar, Diamond Dust + LR/Dancing Steel melts fast) -> Phase 3 Ultima Risen (Ifrit Risen aerial duel — Wildfire twice out of The Rapture, break Unlocking Purgatorium... purple gauge for an auto-stagger!) -> Phase 4 Ultimalius (cycles all 7 Eikon signatures; unlock-run from Titan Cataclysm & Flames of Creation, stagger cleanly through Boreal Rhapsody & Magic Fire).',
+          'Equip Gotterdammerung (or Omega Weapon if playing DLCs before Origin), Genji Gloves, Berserker Ring / Favor of Light; reload your Clear Save afterward to buy all 7 Clear-Save Orchestrion Rolls at Charon’s Toll.',
         ],
         bossQuickCards: [
           {
@@ -1651,14 +1842,25 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Reload your Clear Save (or start at #67 after Where There’s a Will + Priceless), redeem Away (1987) Roll & Buster Sword in System -> Redeemable Items, and speak to Charon to trigger A Crystal Darkly. Track the dusk-crystal smugglers from Port Isolde through Auldhyl Docks and Sorrowise, survive the magic-suppressed Domovikha melee brawl in The Dim, and enter The Sagespire (The Only Way Is Up; Lv. cap rises to 55 / 105!).',
         tactics: [
-          'Magic, Eikonic Abilities, and Burning Blade are sealed inside The Dim — lean on basic 4-hit combos, Precision Counters, Punishes on downed goblins, and Torgal.',
+          'Mandatory Opening Route: Speak with Charon -> Joshua grants Dusk Crystal Curiosity -> Port Isolde -> Auldhyl Docks drawbridge (Shard Sharps ambush, wipe Cure mages first) -> Sorrowise dusk crystals (Akashic Bighorn + Thorns + Megalocrabs) -> The Dim (Domovikha pack).',
+          'THE DIM HARD SEAL RULE: Magic, Eikonic Abilities/Feats, Burning Blade, powered Lunge, and powered Downthrust are completely disabled — lean on basic 4-hit combos, Precision Counters, Punishes on downed goblins, and Torgal.',
+        ],
+        stagePickups: [
+          { item: 'Dusk Crystal (Curiosity)', location: 'The Hideaway — Received automatically after speaking with Joshua during A Crystal Darkly', category: 'Accessory / Relic' },
+          { item: 'Steelsilk ×20, Bloody Hide ×20', location: 'Auldhyl Docks — Mandatory drawbridge Shard Sharps battle', category: 'Boss Drop' },
+          { item: 'Meteorite, Magicked Ash ×36', location: 'Sorrowise — Mandatory Akashic Bighorn, Thorns & Megalocrabs battle', category: 'Boss Drop' },
+        ],
+        areaEncounters: [
+          'Shard Sharps (Auldhyl Docks)',
+          'Akashic Bighorn, Thorns & Megalocrabs (Sorrowise)',
+          'Domovikha (The Dim — Magic Sealed)',
         ],
         checkIds: ['roll-75', 'ach-16-51', 'ach-16-52'],
         linkedGearIds: ['gear-16'],
       },
       {
         id: 'act5-02',
-        title: 'Sagespire Lower & Mid Rings — Sigma, Omicron & Fallen Bits 1–3',
+        title: 'Sagespire Entry, Lower & Mid Rings — Sigma, Omicron & Fallen Bits 1–3',
         realm: 'The Sagespire',
         questRange: 'The Sagespire (Floors 1–2)',
         kind: 'boss',
@@ -1689,7 +1891,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           },
         ],
         stagePickups: [
-          { item: 'Escapement Bit, Steelsilk ×100', location: 'The Sagespire — Glowing White Chest after defeating 3 Surveillance Unit MMCs', category: 'Fallen Bit' },
+          { item: 'Escapement Bit, Steelsilk ×100', location: 'The Sagespire — Initial entry/ground section (BEFORE Sigma & the lift to the Lower Ring): Glowing White Chest after defeating 3 Surveillance Unit MMCs', category: 'Fallen Bit', progressId: 'pickup:act5-02:8be98899' },
+          { item: 'Potion ×4, High Potion ×2', location: 'The Sagespire — Ground consumables across the crystal corridor crawl (before Sigma), pre-lift landing, test-tube rooms, Spire Griffon exit, and post-Omicron lift', category: 'Field Pickup' },
           { item: 'Fallen Enforcer, Living Tissue ×3', location: 'The Sagespire — Guaranteed drop from Sigma (DO NOT SELL — 3× split 1/1/1 across Omega Weapon, Fallen Belt +1, and Fallen Bracelets +1: zero surplus!)', category: 'Boss Drop' },
           { item: 'Fallen Belt', location: 'The Sagespire — Glowing White Chest after taking the lift to the Lower Ring, before the Spire Wolfs room', category: 'Armor' },
           { item: 'Nourishment Bit, Wyrrite ×100', location: 'The Sagespire — Glowing White Chest after defeating the Domovikhas, Domovoi, Spire Raptors, and Spire Wyvern', category: 'Fallen Bit' },
@@ -1750,9 +1953,10 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
           { item: 'Fallen Bracelets', location: 'The Sagespire — Glowing White Chest on the side path after defeating the Spire Dragonets', category: 'Armor' },
           { item: 'Disengagement Bit, Bloody Hide ×100', location: 'The Sagespire — Glowing White Chest after defeating the Surveillance Unit MMCs and Prototype Unit EVLs', category: 'Fallen Bit' },
           { item: 'Aqueous Humours ×3', location: 'The Sagespire — Guaranteed drop from Angra Mainyu (DO NOT SELL — 3× split 1/1/1 across Omega Weapon, Fallen Belt +2, and Fallen Bracelets +2: zero surplus!)', category: 'Boss Drop' },
-          { item: 'Assailment Bit', location: 'The Sagespire — Glowing White Chest up the stairs after defeating the Domovikhas and Domovoi (2.0x Stagger cap!)', category: 'Fallen Bit', recoveryStatus: 'recoverable-replay' },
+          { item: 'Assailment Bit', location: 'The Sagespire — Upper Ring: Glowing White Chest directly at the TOP OF THE STAIRS right after Domovikhas & Domovoi (BEFORE Asterios — do NOT confuse with the later Worm Mounts squeeze!)', category: 'Fallen Bit', recoveryStatus: 'recoverable-replay', progressId: 'pickup:act5-03:1c3100a' },
           { item: 'Revivement Bit', location: 'The Sagespire — Guaranteed drop from Asterios (Bit 6/6 -> Bit Fit Trophy!)', category: 'Boss Drop' },
-          { item: 'The Worm Mounts Orchestrion Roll, Goblin Coin', location: 'The Sagespire — Glowing White Chest through the narrow wall opening after the Spire Scorpions, Spire Purobolos, Domovikhas, and Domovoi', category: 'Orchestrion Roll' },
+          { item: 'The Worm Mounts Orchestrion Roll, Goblin Coin', location: 'The Sagespire — After Asterios: squeeze through the narrow wall opening beyond Spire Scorpions, Purobolos, Domovikhas & Domovoi', category: 'Orchestrion Roll', progressId: 'pickup:act5-03:8d4e8eb1' },
+          { item: 'Potion ×5, High Potion ×4', location: 'The Sagespire — Landing & Upper Ring ground consumables (lift hall, blue-pillar retract hall, post-Angra flesh stairs, opposite Assailment chest, pre-drop ledge, and post-2nd Omicron lift)', category: 'Field Pickup' },
         ],
         areaEncounters: [
           'Spire Dragonet & Prototype Unit EVL',
@@ -1775,7 +1979,8 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Conquer the three-phase superboss Omega / Omega Aionios (enemy-19, Medal #17) to claim Omega Nodule and Repercussion. Report back to Charon for the Dusk Shard Curiosity (cur-23) and Eikonoklasm Roll (40k Gil), then forge Omega Weapon (410/410 -> My Reward Is with Me!) BEFORE spending remaining Living Tissue & Aqueous Humours to upgrade Fallen Belt/Bracelets to +2!',
         tactics: [
-          'Omega / Omega Aionios (Face +20% DMG): Phase 1 — dump ALL cooldowns (the P2 cutscene resets every CD). Phase 2 — Permafrost hit #5 (vertical slam) of opening Maximum Overdrive; at ~60–50% HP it casts Pantokrator -> Atomic Ray and RESETS ITS WILL GAUGE, so do NOT burn cooldowns right before 60% HP!',
+          'PHASE 1 OPENER — DUMP ALL COOLDOWNS IMMEDIATELY: The Phase 2 transition cutscene resets every Eikonic cooldown, so unload Judgment Bolt, Gigaflare, Diamond Dust, and Dancing Steel right away!',
+          'Phase 2 Omega Aionios (Face +20% DMG): Permafrost hit #5 (vertical slam) of opening Maximum Overdrive; at ~60–50% HP it casts Pantokrator -> Atomic Ray and RESETS ITS WILL GAUGE, so do NOT burn cooldowns right before 60% HP!',
           'Phase 3 Dimensional Compression (NO Will Gauge / un-staggerable wipe timer): lean heavily on Rift Slip time-slow to weave Lightning Rod + Dancing Steel -> Lv. 5 Zantetsuken cleanly before the arena collapses.',
           'Material Budget (Zero Surplus): Reserve Fallen Enforcer, Omega Nodule (1), Living Tissue (1 of 3), and Aqueous Humours (1 of 3) for Omega Weapon — the remaining Living Tissue ×2 reinforce Fallen Belt +1 & Fallen Bracelets +1, and Aqueous Humours ×2 reinforce Fallen Belt +2 & Fallen Bracelets +2.',
         ],
@@ -1873,14 +2078,17 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
             crafter: 'Haven Foundry — Pavaat (Mysidia)',
             trigger: 'After It’s the Thought that Counts + defeating Perykos (Aqueous Orb)',
             recommendation:
-              'Forge Tidestrike (390/390 Base | 675/675 FF Mode) — in NG+ Final Fantasy Mode NEVER sell Tidestrike Reforged (mandatory for Original Sin)!',
+              'Forge Tidestrike (400/400 Base | 675/675 FF Mode) — in NG+ Final Fantasy Mode NEVER sell Tidestrike Reforged (mandatory for Original Sin)!',
           },
         ],
         stagePickups: [
-          { item: 'Reflection of Fire (Phoenix Shift)', location: 'Mysidia — The Path of Silence', category: 'Reflection' },
-          { item: 'Ageless Odorament', location: 'Mysidia — Haven chest', category: 'Rare Material' },
-          { item: 'Writ in Water Orchestrion Roll, Silver Penning', location: 'Mysidia — Haven chest south of Witanhall', category: 'Orchestrion Roll' },
-          { item: 'Silver Penning, Magicked Ash ×30', location: 'Mysidia — Swiftrum River', category: 'Valuable Coffer' },
+          { item: 'Reflection of Fire (Phoenix Shift)', location: 'Mysidia — The Path of Silence, steel chest on upper-right rock after Wolf Traps & Widowmakers', category: 'Reflection', progressId: 'pickup:act6-01:76affb91' },
+          { item: 'Ageless Odorament', location: 'Mysidia — Haven steel chest near shed in bottom-left corner of village', category: 'Rare Material', progressId: 'pickup:act6-01:4048e6ad' },
+          { item: 'Writ in Water Orchestrion Roll, Silver Penning', location: 'Mysidia — Haven steel chest down narrow path south of Witanhall', category: 'Orchestrion Roll', progressId: 'pickup:act6-01:56a34a21' },
+          { item: 'Ceaseless Rill (Curiosity)', location: 'Mysidia — Received automatically from Shula after entering Witanhall (unlocks Haven quests #1–#2)', category: 'Accessory / Relic' },
+          { item: 'Silver Penning, Magicked Ash ×30', location: 'Mysidia — Swiftrum River camouflaged wooden chest beside the big tree along the east edge (blends into background!)', category: 'Valuable Coffer', progressId: 'pickup:act6-01:8f9a3a3d' },
+          { item: 'Fool’s Gold', location: 'Mysidia — Father’s Fell lower-east path steel chest by the big tree after the Quindim drop', category: 'Rare Material', progressId: 'pickup:act6-02:817da21c' },
+          { item: 'Ageless Oilstone, Sharp Fang ×30', location: 'Mysidia — Tailwind Bay corner steel chest near the Lesser Archelon and exit', category: 'Rare Material', progressId: 'pickup:act6-02:9b8f2c2e' },
         ],
         checkIds: ['sq-39', 'sq-40', 'roll-76', 'roll-77', 'roll-70', 'roll-71', 'ach-16-57', 'ach-16-58', 'ach-16-59'],
         linkedEnemyIds: ['enemy-20'],
@@ -1896,15 +2104,21 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Clear the mid-DLC Mysidia quests: The Uninvited Guest (sq-43 -> Ageless Millet), What Ails You (sq-44 -> Serpent Ring Drafts & Adder Stone revealing 8 Aquamarines!), Bird of Passage (sq-42 -> Ambrosia riding in Mysidia!), and Roles of Honor (sq-41 -> opens Riversmeet bridge!). Push past Riversmeet into Sunken Ruins for Reflection of Light (gear-46) and conquer The Hand of Tethys Chronolith (trial-08 -> Still Breathing + Favor of Water Tsunami!). Craft all 4 Serpent Rings at Pavaat’s Forge and clear Tideslinger + Supersoaker.',
         tactics: [
-          'SUPERSOAKER MISTRANSLATION WARNING: English says "Strike", but you MUST DEFEAT 3+ enemies with Tidal attacks during ONE unlimited-ammo Quick Refill (♾️) window! Master Serpent’s Cry first for a longer ♾️ timer, weaken 4+ low-level Rosarian wolves/goblins, nail Quick Refill, and wipe 3+ immediately.',
-          'Collect all 8 fixed Aquamarines across Conviction, River’s Edge, Father’s Fell (2), Sunken Ruins, Tailwind Bay (glowing Lesser Archelon), and Maiden’s March (2, incl. glowing Quindim).',
+          'SUPERSOAKER MISTRANSLATION WARNING: The PS5 English trophy text erroneously says "Strike", but Japanese/Xbox/TA confirm you MUST DEFEAT 3+ enemies with Tidal attacks during ONE unlimited-ammo Quick Refill (♾️) window! Master Serpent’s Cry first for a longer ♾️ timer, weaken 4+ low-level Rosarian wolves/goblins, nail Quick Refill, and wipe 3+ immediately.',
+          'Kick down the Languor Falls shortcut wall right after clearing The Hand of Tethys Chronolith to connect straight back into Tailwind Bay (next to glowing Aquamarine #5!). Note: In Final Fantasy Mode, extra Aquamarines spawn in Mysidia with no additional recipes beyond the 4 Serpent Rings.',
         ],
         stagePickups: [
-          { item: 'Fool’s Gold', location: 'Mysidia — Father’s Fell steel chest', category: 'Rare Material' },
-          { item: 'Ageless Oilstone, Sharp Fang ×30', location: 'Mysidia — Tailwind Bay', category: 'Rare Material' },
-          { item: 'Reflection of Light (Wings of Light)', location: 'Mysidia — Sunken Ruins', category: 'Reflection' },
-          { item: 'Meteorite, Magicked Ash ×30, Bloody Hide ×30, Steelsilk ×30', location: 'Mysidia — The Gallery', category: 'Rare Material' },
-          { item: 'The Will of Water (Deluge)', location: 'Mysidia — The Gallery', category: 'Accessory / Relic' },
+          { item: 'Aquamarine #1/8', location: 'Mysidia — Conviction (warp to Lost Cloak, glowing blue pickup along right wall just south of Conviction label)', category: 'Rare Material' },
+          { item: 'Aquamarine #2/8', location: 'Mysidia — River’s Edge (exit Haven Low Gate into Cloaktop, head right to south wall)', category: 'Rare Material' },
+          { item: 'Aquamarine #3/8', location: 'Mysidia — Father’s Fell (exit High Gate down the hill, by the right-side rock near Wolf Traps & Widowmakers)', category: 'Rare Material' },
+          { item: 'Aquamarine #4/8', location: 'Mysidia — Sunken Ruins (upper-left behind broken pillars past Riversmeet)', category: 'Rare Material' },
+          { item: 'Reflection of Light (Wings of Light)', location: 'Mysidia — Sunken Ruins floating circular chest east of Aquamarine #4 after Robber Crabs', category: 'Reflection', progressId: 'pickup:act6-02:9c2b9326' },
+          { item: 'Aquamarine #5/8', location: 'Mysidia — Tailwind Bay: defeat the glowing blue Lesser Archelon beside the Ageless Oilstone chest corner', category: 'Boss Drop' },
+          { item: 'Aquamarine #6/8', location: 'Mysidia — Father’s Fell: defeat the Quindim and loot beside the big tree next to the Fool’s Gold steel chest', category: 'Rare Material' },
+          { item: 'Aquamarine #7/8', location: 'Mysidia — Maiden’s March: cross the stone bridge, clear Grey Widows, and loot beside the big rock on the west edge', category: 'Rare Material' },
+          { item: 'Meteorite, Magicked Ash ×30, Bloody Hide ×30, Steelsilk ×30', location: 'Mysidia — The Gallery lower-right chest after taking the left (east-map) fork past Deathstalkers and defeating Temple Coeurl', category: 'Rare Material', progressId: 'pickup:act6-02:d8326f04' },
+          { item: 'Aquamarine #8/8', location: 'Mysidia — Maiden’s March west path: defeat the glowing blue Quindim south of the Robber Crabs', category: 'Boss Drop' },
+          { item: 'The Will of Water (Deluge)', location: 'Mysidia — The Gallery central raised structure steel chest after clearing 5 Deathstalkers', category: 'Accessory / Relic', progressId: 'pickup:act6-02:ae10e8a4' },
         ],
         checkIds: [
           'sq-41',
@@ -1928,11 +2142,12 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         questRange: 'The Rising Tide (Part 3 — Dungeon & DLC Finale)',
         kind: 'boss',
         details:
-          'Storm The Aire of Hours: beat the first Master Tonberry for Fool’s Gold #2, loot Reflection of Wind (gear-43) and Bid Time Return Roll, then defeat Hreidmar (enemy-21 -> Reflection of Lightning gear-44 + Billious Scales) and Timekeeper (enemy-22 -> Flood + Reflection of Ice gear-47 + Timeless Gardbrace). Confront Leviathan (enemy-23, Medal #18) in The Surge to claim Explain That, Water Shard ×2, and Haven Signboard Curiosity (cur-24)!',
+          'Storm The Aire of Hours: beat the first Master Tonberry for Fool’s Gold #2, loot Reflection of Wind (gear-43) and Bid Time Return Roll, then defeat Hreidmar (enemy-21 -> Reflection of Lightning gear-44 + Bilious Scales) and Timekeeper (enemy-22 -> Flood + Reflection of Ice gear-47 + Timeless Gardbrace). Push through The Surge’s two Leviathan Egi encounters and confront Leviathan (enemy-23, Medal #18) to claim Explain That, Water Shard ×2, and Haven Signboard Curiosity (cur-24)!',
         tactics: [
           'Hreidmar (Head +20% DMG): casts Outbreak (~60% HP) -> Toxic Spin — move to the arena edge, dodge LEFT through the first spin, stand beside the first ooze pool until the spiral ends, then dodge left on the return pass.',
           'Timekeeper Phase 2 Flash Freeze Counter Trap: repeated melee triggers a time-freeze counter that CANCELS Diamond Dust and wastes its cooldown — parry Lance Extender first or bait Flash Freeze BEFORE casting Diamond Dust! Phase 3: Frozen in Time -> Frozen Arsenal (sidestep center ice lances, Cold Snap back to center) -> Immortal Order (Cold Snap on unfreeze) -> Final Oath -> Oathkeeper (pop Limit Break to escape if launched by the 2nd running slash; boss slumps incapacitated right after Oathkeeper for the kill stagger).',
-          'TROUBLED WATERS DPS CHECK (Leviathan Phase 3): Fire Spitflare immediately on cooldown (3 uses) + Brimstone (3 uses) and spam pure 4-hit combos -> Backdraft Finish (skip mid-combo Magic Bursts to reach Backdraft faster!). Jump + Aerial Combo over Maelstrom’s explosion & waves, and Wildfire 4–5× bottom-right on Waterspout.',
+          'Phase 3, Troubled Waters: Fire Spitflare immediately, close with Wildfire, use Brimstone, then loop Burst Finish (□□□△△ on PlayStation; XXXYY on Xbox — three attacks straight into two Magic presses). Recast Spitflare and Brimstone as soon as they are ready. If Leviathan pushes you away, use Wildfire to close again. Break the shield before Tsunami or the fight ends.',
+          'Phase 4, Waterspout: As soon as the vortex appears, use Wildfire repeatedly to the left until you reach the edge. Getting caught is fatal regardless of your remaining heals. For Maelstrom, jump and use Aerial Combo as the blast starts so the shockwaves pass beneath you.',
         ],
         bossQuickCards: [
           {
@@ -1940,7 +2155,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
             name: 'Hreidmar',
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
-            keyDropOrSteal: 'Reflection of Lightning (Blind Justice), Billious Scales ×3 (zero surplus across Minwu +1 & Eludium Wristlets)',
+            keyDropOrSteal: 'Reflection of Lightning (Blind Justice), Bilious Scales ×3 (zero surplus across Minwu +1 & Eludium Wristlets)',
             staggerBreak: 'Head takes +20% DMG; target head with Diamond Dust & Abyssal Tear Lv. 4 Vent.',
             killMoveWarning: 'Outbreak (~60% HP) → Toxic Spin coats floor in slowing ooze — move to edge, dodge LEFT through first spin, and hug beside the first puddle.',
           },
@@ -1960,24 +2175,27 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
             weakness: 'None — FFXVI has no elemental weakness system',
             immuneResist: 'None — No elemental immunity/resist system',
             keyDropOrSteal: 'Water Shard ×2 (Eludium Armor & Original Sin; Medal #18; FF Mode kill = Thou Brakest the Head!)',
-            staggerBreak: 'Troubled Waters (Phase 3): fire Spitflare on CD (3×) + Brimstone (3×) + pure 4-hit combos → Backdraft Finish (skip mid-combo Magic Bursts!). Auto-staggers on break.',
-            killMoveWarning: 'Troubled Waters is a tight instant-KO Tsunami DPS check! Jump + Aerial Combo over Maelstrom’s blast/waves; Wildfire 4–5× bottom-right for Waterspout.',
+            staggerBreak: 'Aim for the head (+5% damage). During Troubled Waters use Spitflare → Wildfire → Brimstone, then loop Burst Finish between cooldowns. Breaking the shield staggers Leviathan.',
+            killMoveWarning: 'Break the phase 3 shield before Tsunami. In phase 4, use Wildfire repeatedly to the left as soon as Waterspout appears: heals cannot save you if it catches you.',
           },
         ],
         stagePickups: [
           { item: 'The Will of Water (Cross Swell)', location: 'The Aire of Hours — Wooden Chest up the stairs before fighting the Master Tonberry', category: 'Accessory / Relic' },
           { item: 'Fool’s Gold (#2/2)', location: 'The Aire of Hours — Guaranteed 1st-kill drop from the 1st Master Tonberry (needed for Tonberry Knife)', category: 'Boss Drop' },
           { item: 'Reflection of Wind (Deadly Embrace)', location: 'The Aire of Hours — Wooden Chest after the Wolf Traps and Northern Wolfs, before the Temple Coeurl', category: 'Reflection' },
-          { item: 'Reflection of Lightning (Blind Justice), Billious Scales ×3', location: 'The Aire of Hours — Guaranteed drop from Hreidmar (3× split 1/1/1 across Minwu Waistcloth +1, Minwu Arm Ring +1, and Eludium Wristlets — zero surplus!)', category: 'Boss Drop' },
+          { item: 'Reflection of Lightning (Blind Justice), Bilious Scales ×3', location: 'The Aire of Hours — Guaranteed drop from Hreidmar (3× split 1/1/1 across Minwu Waistcloth +1, Minwu Arm Ring +1, and Eludium Wristlets — zero surplus!)', category: 'Boss Drop', progressId: 'pickup:act6-03:338bcd18' },
           { item: 'The Favor of Water (Abyssal Tear)', location: 'The Aire of Hours — Steel Chest straight ahead after climbing the stairs into the dimly lit hall', category: 'Accessory / Relic' },
           { item: 'Bid Time Return Orchestrion Roll, Silver Penning', location: 'The Aire of Hours — Steel Chest on the altar at the end of the hall after the Tonberry Creepers, Hexers, Grey Widows, and Frost Bombs', category: 'Orchestrion Roll' },
+          { item: 'Potion ×7, High Potion ×4, Wyrrite ×5, Sharp Fang ×5, Magicked Ash ×5', location: 'The Aire of Hours — All 11 ground consumable & material pickups across the river jump, Coeurl rubble, time-frozen entrance, dimly lit hall, and pre-Timekeeper stairs', category: 'Field Pickup' },
           { item: 'Reflection of Ice (Cold Snap), Timeless Gardbrace ×3', location: 'The Aire of Hours — Guaranteed drop from Timekeeper (3× split 1/1/1 across Minwu Waistcloth +2, Minwu Arm Ring +2, and Eludium Belt — zero surplus!)', category: 'Boss Drop' },
+          { item: 'Potion ×1, High Potion ×2, Wyrrite ×5', location: 'The Surge — Pre-Leviathan ground pickups before & after the 2 Leviathan Egis and along the narrow wall ledge past the Eddy wave', category: 'Field Pickup' },
         ],
         areaEncounters: [
           'Master Tonberry (1st-kill Fool’s Gold #2)',
           'Wolf Trap, Northern Wolf & Temple Coeurl',
           'Tonberry Creeper, Hexer, Grey Widow & Frost Bomb',
           'Hreidmar & Timekeeper',
+          'Leviathan Egi ×2 & Leviathan Egi + 6 Eddys (The Surge)',
           'Leviathan',
         ],
         checkIds: ['cur-24', 'roll-72', 'ach-16-60', 'ach-16-61'],
@@ -1994,8 +2212,20 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Buy Safe Haven & Cascade Rolls from Nadena, reinforce Minwu Armor to +2, and finish the final 5 Mysidia side quests: Beyond the Grave (sq-46), Last Licks (sq-45 -> Reflection of Darkness gear-48!), Reign of Pain (sq-47 -> Tonberry King, Notched Tang ×2 & Orichalcum #7!), Lost in the Woods (sq-48 -> Thalaos, Aqueous Membrane ×2 & Orichalcum #8!), and The Water of Life (sq-49 -> First Rain Talisman cur-25, 25/25 Curiosities & The End Can Wait!). Craft Tonberry Knife (350/700 STG) at Haven Foundry, then touch the Hideaway Arete Stone on your Clear Save to awaken the 9th Eikon (Deus Ex) and open Kairos Gate!',
         tactics: [
-          'Zero surplus on Tonberry King & Thalaos drops: 1× Notched Tang + 1× Aqueous Membrane craft Tonberry Knife, and the second copy of each crafts Eludium Belt & Eludium Wristlets after Kairos Gate!',
+          'Arete Stone 9th Eikon & Kairos Unlock Fight (Clear Save required): Interact with the ‘?’ marker above the Arete Stone to awaken Ascension, Proselytize & Dominion, then clear 3 forced waves of Kairos Wraiths, Kairos Revenants, and Kairos Undertaker (use Divine Combos on Waves 1–2 -> Dominion clears the Wraith adds on Wave 3 -> Proselytize/Dominion on Undertaker!) to unlock Kairos Gate.',
+          'Zero surplus on Tonberry King & Thalaos drops: 1× Notched Tang + 1× Aqueous Membrane craft Tonberry Knife, and the second copy of each crafts Eludium Belt (w/ Timeless Gardbrace) & Eludium Wristlets (w/ Bilious Scales) after gathering 4× Eludium in Kairos Gate!',
           'You can optionally run Action Mode Kairos Gate right now for 4× Eludium (to wear Eludium Armor into NG+ FF Mode!) and Occasio Calva.',
+        ],
+        bossQuickCards: [
+          {
+            bossId: 'foe-502',
+            name: 'Kairos Undertaker (9th Eikon Unlock Trial)',
+            weakness: 'None — FFXVI has no elemental weakness system',
+            immuneResist: 'None — No elemental immunity/resist system',
+            keyDropOrSteal: 'Unlocks Kairos Gate & full 9th Eikon skill tree (Deus Ex Trophy!)',
+            staggerBreak: 'Fought solo with Ascension, Proselytize & Dominion: wipe Kairos Wraiths & Revenants with Divine Combos, clear Undertaker’s Wraith adds with Dominion, then loop Proselytize/Dominion into stagger.',
+            killMoveWarning: 'Spirits Within laser & Explosive Punch — remember Ascension attacks do NOT fill the Limit Gauge!',
+          },
         ],
         shopUnlocks: [
           merchantWave(
@@ -2059,6 +2289,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Load your Clear Save into New Game+ -> Final Fantasy Mode (skip Prologue #1–#6 directly to #7 A Chance Encounter) and receive Utterance of Creation automatically! All Mastered Eikons, Levels (cap 110), Gil, and gear carry over. At Blackthorne’s Forge, fuse duplicate accessories into +1 upgrades (buy 2 more Wages of Warcraft across Charon’s Toll & Lostwing so you wear +1 AND Base for +60% AP, plus On Fortune and the Heavens +1!).',
         tactics: [
+          'FF Mode Conversion Checklist: Shop gear starts at +3 · chest/enemy/quest weapons become Reforged & armor Reinforced (incl. Ragnarok Reforged from Blacksmith’s Blues IV) · Meteorite & rare drops become Flawless variants · Valuables scale (Gil Bug → Empty Shard, Black Blood → Amber, Goblin Coin → Fallen Enigma, Silver Penning → Gold Penning) · Bosses drop ×2 Gil/AP while Notorious Marks drop ×3 Gil / ×2 AP · Sidequest EXP scales ×400 (×300 on Blacksmith’s Blues IV & Even Weirder Science).',
           'COLOR-CODED QTE RULE: FF Mode removes button icons — Blue screen flash = Attack (Strike), Red flash = Dodge (Evasion), Orange flash = Mash Attack (Clash).',
           'Timely Rings remain 100% trophy-safe in Final Fantasy Mode if you want a stress-free boss rush.',
         ],
@@ -2108,9 +2339,9 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Enter Kairos Gate at the Arete Stone (ZERO mid-run saves across 20 Circles; fixed gear/stats, free Eikon swaps between Circles; Boss Circles 5, 10, 15, and 20). Clearing Circle 20 unlocks Occasio Calva + 4× Eludium (for Eludium Belt & Wristlets) + 8 Creator Accessories, and clearing Circle 20 on Final Fantasy Mode awards Opportunity -> combine Ultima Weapon + Tidestrike Reforged + Opportunity + Flawless Water Shard to craft Original Sin (750/750)! For prestige perfection, S-Rank all 20 FF Mode Circles to battle Circle 21 secret boss The Shadow Within (enemy-24) for Emblem of Proof.',
         tactics: [
-          '0-BP Timely Boons NEVER block Occasio Calva or Opportunity — use them freely if you only want the trophy & Original Sin!',
+          'Easy Standard-Clear Setup (Occasio Calva & Opportunity): Equip Ultima (Ultimate Demise + Judgment Bolt), Leviathan (Diamond Dust + Tsunami), and Odin (Dancing Steel + Gigaflare). Turn ON free 0-BP Timely Evasion, Focus & Assistance (leave Timely Strikes OFF so Zantetsuken isn’t spent below Lv. 5!), max Ability Potency & Defense, hoard BP until C15–C20, run Limit Break Potency (5 BP) on C15–C19, and buy every positive combat boon for C20 Odin!',
           'Circle 1 FF Mode S-Rank Bottleneck: You start with ONLY 5 BP while Score Bonus costs 6 BP — buy Technical Combos (4 BP) on Circle 1 and finish with ~2.5M–3.0M raw points under 3:10 (~4.0M+ after the 1.5× Lv. 3 Time Bonus)! From Circle 2+, keep Score Bonus (6 BP) + Technical Combos (4 BP) + Aerial Attack Improvement (4 BP) permanently active.',
-          'EP & Spare BP Order: Boon Potency Rank 2 (4,500 EP) -> Boon Duration Rank 1 (1,000 EP) -> Max HP & Defense -> Ability/Attack Potency LAST (early damage starves Technical score!). Spare BP: Stagger Score Bonus (4 BP, 200% stagger cap!) -> Eikonic Ability Score Bonus (5 BP) -> Technical Fenrir (4 BP) -> Magic Burst Cooldown (4 BP).',
+          'S-Rank EP & Spare BP Order: Boon Potency Rank 2 (4,500 EP) -> Boon Duration Rank 1 (1,000 EP) -> Max HP & Defense -> Ability/Attack Potency LAST (early damage starves Technical score!). Spare BP: Stagger Score Bonus (4 BP, 200% stagger cap!) -> Eikonic Ability Score Bonus (5 BP) -> Technical Fenrir (4 BP) -> Magic Burst Cooldown (4 BP).',
           'Watch FF Mode Boss Walls: C1 Kairos Chimera, C5 Infernal Ifrit, C10 Warden of Wind, C14 3× Flans + Ogre (Agni), C15 Warden of Stone, C16 Lype (Thanatos), C18 Acedia (Necrophobe), C19 Philargyria (Prince of Death) + 2× Giants + Kairos King Lv. 100 (Behemoth King), and C20 Warden of Darkness.',
         ],
         bossQuickCards: [
@@ -2140,6 +2371,7 @@ export const STORY_WALKTHROUGH: StoryActEntry[] = [
         details:
           'Fast-travel to Waloed’s Ravenwit Walls Obelisk on FF Mode with BOTH The Wages of Warcraft (+20%) and The Wages of Warcraft +1 (+40%) equipped (+60% AP = 1,280 AP every 20 seconds off the 5 Akashic Hyenas to the east!). Cap all 118,400 Base AP (Masterclass -> The Chronicler!) and all 32,500 Rising Tide AP (A Most Worthy Vessel -> 69/69 Complete Edition!). Beyond 69/69, chase all 18 Boss Medals of Valor and Ultimaniac Arcade leaderboards.',
         tactics: [
+          'TROPHY vs. PRESTIGE BOUNDARY (Not Required for 69/69): All 18 Medals of Valor, Ultimaniac Arcade Mode S-ranks/leaderboards, Kairos Gate All-20 S-Ranks, and Secret Circle 21 (Emblem of Proof) are prestige-only challenges — NONE are required for any trophy or achievement.',
           'PATCH 1.31 MASTERCLASS FIX: If Masterclass stalls after spending 118,400 Base AP with DLC installed, Hold Touch Pad ("Forget all upgrades") then press L3 ("Learn all recommended abilities") to pop it instantly!',
           'Quick shortcut for A Most Worthy Vessel (32,500 AP): you can temporarily Reset Base Eikon AP and pour 32,500 AP into Leviathan (11,900) + 9th Eikon (20,600), or finish the full 150,900 AP grind in ~20 minutes at Ravenwit Walls.',
         ],

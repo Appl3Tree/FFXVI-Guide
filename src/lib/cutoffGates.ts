@@ -95,8 +95,9 @@ export interface PreCutoffGateStatus {
 
 export function getStagePickupId(
   stepId: string,
-  pickup: Pick<StagePickupEntry, 'item' | 'location'>,
+  pickup: Pick<StagePickupEntry, 'item' | 'location' | 'progressId'>,
 ): string {
+  if (pickup.progressId) return pickup.progressId;
   const text = `${pickup.item}|${pickup.location}`;
   let hash = 2166136261;
   for (let i = 0; i < text.length; i += 1) {

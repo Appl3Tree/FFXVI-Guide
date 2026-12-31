@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Clock, Eye, EyeOff, Search } from 'lucide-react';
+import { ChevronDown, Clock, Eye, EyeOff, Search } from 'lucide-react';
 import {
   ARCADE_ULTIMANIAC_NOTE,
   CHRONOLITH_ADDITIONAL_BONUSES,
@@ -134,7 +134,9 @@ export function ChronolithsKairosView({
       if (q) {
         const eikonName =
           spoilerSafe && trial.isDlc ? 'Lost Water Eikon (DLC)' : trial.eikon;
-        const stageText = trial.stageLoadouts.flatMap((s) => s.abilities).join(' ');
+        const stageText = trial.stageLoadouts
+          .map((s) => `${s.abilities.join(' ')} ${s.actionWaves ?? ''} ${s.ffWaves ?? ''}`)
+          .join(' ');
         const bonusText = trial.timeBonuses
           .map((b) => `${b.technique} ${b.trigger} ${b.trapNote ?? ''}`)
           .join(' ');
@@ -407,6 +409,11 @@ export function ChronolithsKairosView({
                     ))}
                   </tbody>
                 </table>
+              </div>
+
+              <div className="callout-ember flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ember-strong)]" />
+                <p>{CHRONOLITH_SHARED_RULES.timelyStrikesRule}</p>
               </div>
 
               <div className="callout-gold flex items-start gap-2.5 p-3 text-xs leading-relaxed text-[var(--text-primary)]">
@@ -694,13 +701,72 @@ export function ChronolithsKairosView({
                   </li>
                 ))}
               </ol>
-              <div className="border-t border-[var(--border-subtle)] pt-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                <strong className="font-semibold text-[var(--text-primary)]">
-                  Standard Clear Shortcut (Occasio Calva / Opportunity Only):{' '}
-                </strong>
-                <SpoilerText text={KAIROS_GATE_GUIDE.epAndBpStrategy[0] ?? ''} />
+              <div className="border-t border-[var(--border-subtle)] pt-3 space-y-2">
+                <h5 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-aether-strong)]">
+                  {KAIROS_GATE_GUIDE.standardClearBlueprint.headline}
+                </h5>
+                <div className="flex flex-wrap gap-1.5 text-xs">
+                  {KAIROS_GATE_GUIDE.standardClearBlueprint.loadout.map((slot, idx) => (
+                    <span
+                      key={idx}
+                      className="xvi-badge-aether rounded-[2px] px-2 py-0.5 font-semibold"
+                    >
+                      <SpoilerText text={slot} />
+                    </span>
+                  ))}
+                </div>
+                <ul className="space-y-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {KAIROS_GATE_GUIDE.standardClearBlueprint.steps.map((st, idx) => (
+                    <li key={idx}>
+                      • <SpoilerText text={st} />
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
+
+            <details className="xvi-disclosure">
+              <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                <span>
+                  Complete Kairos Gate Boons Reference ({KAIROS_GATE_GUIDE.allBoonsCatalog.length}{' '}
+                  Boons — Cost, Duration &amp; Exact Effects)
+                </span>
+                <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+              </summary>
+              <div className="overflow-x-auto border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      <th scope="col" className="px-3 py-2">Boon</th>
+                      <th scope="col" className="px-3 py-2">Category</th>
+                      <th scope="col" className="px-3 py-2">Cost / Duration</th>
+                      <th scope="col" className="px-3 py-2">Effect</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {KAIROS_GATE_GUIDE.allBoonsCatalog.map((b) => (
+                      <tr key={b.boon}>
+                        <th
+                          scope="row"
+                          className="whitespace-nowrap px-3 py-1.5 font-semibold text-[var(--text-primary)]"
+                        >
+                          {b.boon}
+                        </th>
+                        <td className="whitespace-nowrap px-3 py-1.5 text-[11px] text-[var(--text-muted)]">
+                          {b.type}
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-1.5 xvi-num text-[11px] text-[var(--accent-gold-strong)]">
+                          {b.costBp} BP · {b.duration}
+                        </td>
+                        <td className="px-3 py-1.5 leading-snug text-[var(--text-secondary)]">
+                          <SpoilerText text={b.effect} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
 
             <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs leading-relaxed text-[var(--text-primary)]">
               <WaxSealAlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
@@ -713,7 +779,7 @@ export function ChronolithsKairosView({
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h4 className="font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)] sm:text-sm">
-                  All 20 Circles (+ Secret Circle 21) — Lv. 3 Time Targets, Enemy Walls &amp; Rewards
+                  All 20 Circles (+ Secret Circle 21) — Lv. 3 Time Targets, Waves &amp; Rewards
                 </h4>
                 <span className="text-xs text-[var(--text-muted)]">
                   Lv. 3 Time Bonus = 1.5× Final Score + 3 BP
@@ -726,7 +792,7 @@ export function ChronolithsKairosView({
                     <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                       <th scope="col" className="px-3 py-2">Circle</th>
                       <th scope="col" className="px-3 py-2">Lv. 3 Time (Action / FF)</th>
-                      <th scope="col" className="px-3 py-2">Notable Wave &amp; Boss Walls</th>
+                      <th scope="col" className="px-3 py-2">Enemy Waves by Mode</th>
                       <th scope="col" className="px-3 py-2">First-Time Reward (Repeat)</th>
                     </tr>
                   </thead>

@@ -148,9 +148,21 @@ export const HuntEntryBody = memo(function HuntEntryBody({
         <span className="xvi-num text-[var(--text-primary)]">
           Lv.{mark.baseLevel} · FF Lv.{mark.ffLevel}
         </span>
+        {mark.baseExp !== undefined && (
+          <span className="xvi-num text-[var(--text-secondary)]">
+            {mark.baseExp.toLocaleString()} EXP
+          </span>
+        )}
+        {mark.baseAp !== undefined && (
+          <span className="xvi-num text-[var(--accent-gold-strong)]">
+            {mark.baseAp} AP (FF {mark.baseAp * 2})
+          </span>
+        )}
         <span className="xvi-num inline-flex items-center gap-1 text-[var(--accent-gold-strong)]">
           <Coins className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{mark.baseGil.toLocaleString()} Gil</span>
+          <span>
+            {mark.baseGil.toLocaleString()} Gil (FF {(mark.baseGil * 3).toLocaleString()})
+          </span>
         </span>
         <span className="xvi-num text-[var(--accent-aether-strong)]">
           +{mark.renown} Renown
@@ -248,6 +260,18 @@ export const TrialEntryBody = memo(function TrialEntryBody({
               <p className="mt-0.5 font-semibold text-[var(--text-primary)]">
                 {sl.abilities.join(' + ')}
               </p>
+              {sl.actionWaves && (
+                <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                  <strong className="text-[var(--text-primary)]">Action: </strong>
+                  <SpoilerText text={sl.actionWaves} idLookup={idLookup} />
+                </p>
+              )}
+              {sl.ffWaves && (
+                <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
+                  <strong className="text-[var(--accent-gold-strong)]">FF Mode: </strong>
+                  <SpoilerText text={sl.ffWaves} idLookup={idLookup} />
+                </p>
+              )}
               {sl.bossNote && (
                 <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                   <SpoilerText text={sl.bossNote} idLookup={idLookup} />

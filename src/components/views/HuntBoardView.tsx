@@ -270,7 +270,10 @@ export function HuntBoardView({
               &amp; Prince of Death — strictly 2/run), <strong>Primitive Battlehorn</strong>{' '}
               (Gobermouch — 1/run), <strong>Electrum</strong> (Severian — 1/run), or{' '}
               <strong>Orichalcum</strong> (S-Rank Marks Atlas, Svarog, Gorgimera, Behemoth King).
-              Gil values below are unbuffed Base Gil (before The Golden Testament’s +35% ring).
+              Rewards show Action/Story Base EXP, AP, and unbuffed Base Gil (before The Golden
+              Testament’s +35% ring). In <strong>Final Fantasy Mode</strong>, Notorious Marks award{' '}
+              <strong>AP ×2</strong>, <strong>Gil ×3</strong> (unlike story bosses at Gil ×2),
+              sharply scaled EXP, and <strong>Flawless</strong> rare materials.
             </p>
           </div>
         </section>

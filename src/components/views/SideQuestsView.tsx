@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Eye, EyeOff, Search } from 'lucide-react';
 import { isIdInPlaystyle } from '../../data/progressIds';
-import { SIDE_QUESTS } from '../../data/sideQuests';
+import { ChevronDown } from 'lucide-react';
+import { SIDE_QUEST_FF_REWARD_RULES, SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ALL_SCOPES } from '../../lib/storage';
 import type { SideQuestEntry } from '../../types/guide';
@@ -305,9 +306,28 @@ export function SideQuestsView({
             in <strong>#26 The Crystals’ Curse</strong>. Skipping them costs 0 Renown, 0
             Curiosities, and 0 Trophies, but permanently prevents a 100% Quest Log. Post-Timeskip
             DLC access requires reaching <strong>#67 Back to Their Origin</strong> and completing{' '}
-            <strong>Where There’s a Will</strong> + <strong>Priceless</strong>.
+            <strong>Where There’s a Will</strong> (req. <em>Phoenix, Heal Thyself</em>) +{' '}
+            <strong>Priceless</strong> (req. <em>Where There’s a Will</em> + reading ‘Concern for
+            Jill’; <em>Cut from the Cloth</em> is NOT required).
           </p>
         </section>
+
+        <details className="xvi-disclosure">
+          <summary className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+            <span>Final Fantasy Mode Quest Reward Scaling &amp; Patch 1.31 AP Buffs</span>
+            <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+          </summary>
+          <div className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <ul className="space-y-1">
+              {SIDE_QUEST_FF_REWARD_RULES.ffModeConversions.map((rule, idx) => (
+                <li key={idx}>• {rule}</li>
+              ))}
+            </ul>
+            <p className="border-t border-[var(--border-subtle)] pt-2 text-[var(--text-muted)]">
+              {SIDE_QUEST_FF_REWARD_RULES.patch131ApBuffNote}
+            </p>
+          </div>
+        </details>
 
         {groupedByPhase.length === 0 ? (
           <div className="xvi-grimoire p-6 text-center text-sm text-[var(--text-secondary)]">

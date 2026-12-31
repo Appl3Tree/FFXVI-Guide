@@ -211,7 +211,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     name: 'Sigma',
     category: 'DLC Boss',
     realm: 'The Sagespire',
-    questOrLocation: 'The Sagespire — Lower Ring (Echoes of the Fallen DLC)',
+    questOrLocation: 'The Sagespire — Initial entry/ground section before lift to Lower Ring (Echoes of the Fallen DLC)',
     keyDrops: 'Fallen Enforcer (390/390 | FF 650/650), Living Tissue ×3 (DO NOT SELL!)',
     telegraphs:
       'Opens with Assault Mode -> Ballistic Kick (backflip dive followed immediately by Energy Blast), Colossal Blow ground lines, and Fulmination (~60% HP: expanding orb spirals + triple Colossal Blow + flying torpedo orb). Hard HP lock: Sigma cannot die before casting Fulmination!',
@@ -305,7 +305,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     category: 'DLC Boss',
     realm: 'Mysidia',
     questOrLocation: 'The Aire of Hours Exterior Gate (The Rising Tide DLC)',
-    keyDrops: 'Reflection of Lightning (Blind Justice), Billious Scales ×3 (Minwu / Eludium Wristlets)',
+    keyDrops: 'Reflection of Lightning (Blind Justice), Bilious Scales ×3 (Minwu / Eludium Wristlets)',
     telegraphs:
       'Toxic cousin of Fafnir: opens with Rampage double slams, enters Outbreak around 60% HP to coat the floor in slowing toxic ooze, and spirals across the arena during Toxic Spin.',
     staggerAndCounterTips:
@@ -337,7 +337,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     telegraphs:
       'Hardest Eikon fight in the game across 4 phases: Spinning Dive, Riptide shrinking rings, Breach pop-up geysers, Phase 3 Troubled Waters (infamous tight DPS check before instant-KO Tsunami!), Maelstrom gravity pull + converging waves, Phase 4 Waterspout chasing whirlpool, and Angry Seas medley.',
     staggerAndCounterTips:
-      'Troubled Waters DPS check: fire Spitflare immediately on cooldown (aim for 3 uses!) plus Brimstone (3 uses) and pure 4-hit combos -> Backdraft Finish (skip mid-combo Magic Bursts to reach Backdraft faster!). For Maelstrom, Jump + Aerial Combo right before the explosion to clear both blast and waves; for Waterspout, Wildfire 4–5 times straight toward the bottom-right corner.',
+      'The head takes +5% damage. For the Troubled Waters shield, open with Spitflare, close with Wildfire, use Brimstone, and loop Burst Finish (□□□△△) while both abilities recharge. Jump into an Aerial Combo over Maelstrom’s shockwaves. When phase 4 Waterspout begins, use Wildfire repeatedly to the left edge — being caught is fatal regardless of heals.',
     tags: ['dlc', 'ng-plus'],
   },
 
@@ -459,7 +459,7 @@ export const COMBAT_ENEMIES: CombatEnemyEntry[] = [
     category: 'Enemy Archetype',
     realm: 'Global',
     questOrLocation: 'Stillwind, Whispering Waters (Carrot) & Mysidia (Master Tonberry, Tonberry King)',
-    keyDrops: 'Morbol Flower, Fool’s Gold, Notched Tang',
+    keyDrops: 'Carrot → Morbol Flower (Stillwind Morbol drops NO items!); Master Tonberry → Fool’s Gold; Tonberry King → Notched Tang',
     telegraphs:
       'Morbols sweep Bad Breath cones and tentacle slams. Mysidian Tonberries sharpen red-glowing Chef’s Knives for lethal lunges; Tonberry King teleports into Reaper Combo and Everyone’s Grudge adds.',
     staggerAndCounterTips:

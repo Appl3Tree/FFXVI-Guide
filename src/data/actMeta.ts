@@ -50,7 +50,7 @@ export const VALISTHEA_PRIMER_GUIDE: Record<
       'Arete Stone Stage Replay lets you revisit completed story dungeons anytime for missed chests, Fallen Bits, AP farming, or Medals of Valor.',
     ],
     warning:
-      'To unlock BOTH DLCs (Echoes of the Fallen & The Rising Tide), you MUST reach #67 Back to Their Origin AND complete both Where There’s a Will (req. Phoenix, Heal Thyself) and Priceless (req. Cut from the Cloth + reading ‘Concern for Jill’).',
+      'To unlock BOTH DLCs (Echoes of the Fallen & The Rising Tide), you MUST reach #67 Back to Their Origin AND complete both Where There’s a Will (req. Phoenix, Heal Thyself) and Priceless (req. Where There’s a Will + reading ‘Concern for Jill’).',
   },
   crafting: {
     id: 'crafting',
@@ -153,7 +153,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     stepId: 'act4-08',
     title: 'Mandatory DLC Unlock Gate (#67 + 2 Companion Chains)',
     cutoffPoint: 'At #67 Back to Their Origin (Base & again in NG+ FF Mode!)',
-    summary: 'Complete Where There’s a Will (req. Phoenix, Heal Thyself) and Priceless (req. Cut from the Cloth + ‘Concern for Jill’) to unlock BOTH DLCs.',
+    summary: 'Complete Where There’s a Will (req. Phoenix, Heal Thyself) and Priceless (req. Where There’s a Will + ‘Concern for Jill’) to unlock BOTH DLCs.',
     recoveryStatus: 'recoverable-postgame',
     recoveryNote: 'Recoverable — clearable anytime on your Clear Save before or after Origin.',
   },

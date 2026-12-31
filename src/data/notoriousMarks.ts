@@ -15,6 +15,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #31 Release (first Notorious Mark encountered along the path to Riddock’s Jump; introduces the Hunt Board)',
     renown: 10,
     baseGil: 5000,
+    baseExp: 200,
+    baseAp: 35,
     keyDrops: 'Magicked Ash ×10, Meteorite ×1',
     tactics:
       'Watch its floating purple orb projectiles and ground sigil beams — reflect projectiles with Heatwave for instant Will Gauge shred, then Deadly Takedown at 50% partial stagger.',
@@ -33,6 +35,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Complete Main Sub-Quest #31 Release',
     renown: 10,
     baseGil: 6200,
+    baseExp: 350,
+    baseAp: 40,
     keyDrops: 'Clouded Eye ×1',
     tactics:
       'Aerial harpy variant using sweeping dive claws and wind cutters. Use Garuda’s Deadly Embrace to stay airborne and counter its ranged wind sickles with Heatwave or Rook’s Gambit.',
@@ -50,6 +54,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Complete Main Sub-Quest #31 Release',
     renown: 20,
     baseGil: 8000,
+    baseExp: 700,
+    baseAp: 60,
     keyDrops: 'Dragon Talon ×2',
     tactics:
       'Heavy wyvern that chains tail sweeps into fiery breath cones. Stay under its flank during breath sweeps, trigger Deadly Takedown at 50% Will Gauge, and punish its head (+20% damage) during stagger.',
@@ -67,6 +73,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #35 Here Be Monsters + accept Side Quest Blacksmith’s Blues',
     renown: 20,
     baseGil: 8500,
+    baseExp: 650,
+    baseAp: 55,
     keyDrops: 'Scarletite ×1, Meteorite ×1',
     tactics:
       'Aggressive griffin with sudden dive-bomb charges (Noble Dive) and wind shockwaves. Precision Dodge or Rook’s Gambit the landing impact, then dump Gouge and Pile Drive to crack its Will Gauge.',
@@ -84,6 +92,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #37 After the Storm (after #36 Fire and Ice)',
     renown: 20,
     baseGil: 8200,
+    baseExp: 800,
+    baseAp: 60,
     keyDrops: 'Minotaur Mane ×1',
     tactics:
       'Minotaur brute whose delayed axe slams and Rage bull-charges punish early dodges. Wait for the overhead flash to trigger Precision Dodge or Titanic Block counters, then punish its wide recovery frames.',
@@ -101,6 +111,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #37 After the Storm (after #36 Fire and Ice)',
     renown: 20,
     baseGil: 8500,
+    baseExp: 800,
+    baseAp: 70,
     keyDrops: 'Electrum ×1 (ONLY source in Base Game — required for Drakeslayer’s Belt!)',
     tactics:
       'Fallen Guardian construct with spinning laser sweeps and shockwave slams. Counter its ground rings with Titanic Block or Rook’s Gambit and break its Will Gauge cleanly before its overdrive beam.',
@@ -120,6 +132,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #39 Bolts from the Blue (after #38 Capital Punishment)',
     renown: 30,
     baseGil: 12000,
+    baseExp: 5200,
+    baseAp: 95,
     keyDrops: 'Gelatinous Mass ×1 (required for Drakeslayer’s Bracelets)',
     tactics:
       'Massive flan that chains ranged spell salvos and liquefying body-drop slams. Heatwave shreds its magic volleys for huge Will damage; watch for its underwater-style merge slam and Precision Dodge sideways.',
@@ -138,6 +152,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #41 Riddle of the Sands',
     renown: 20,
     baseGil: 10000,
+    baseExp: 1100,
+    baseAp: 65,
     keyDrops: 'Scarletite ×2',
     tactics:
       'Armored desert tortoise — melee strikes on its shell bounce off, so stay locked on its head (+20% damage) and bait its spinning shell charge into a Raging Fists or Titanic Block counter.',
@@ -155,6 +171,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #44 Out of the Shadow (after #43 Into the Darkness)',
     renown: 10,
     baseGil: 5500,
+    baseExp: 400,
+    baseAp: 40,
     keyDrops: 'Sharp Fang ×50, Bloody Hide ×20, Magicked Ash ×10',
     tactics:
       'Swarm of 5 wasps that unleash lethal red-glowing Apipuncture stinger dives below 50% HP. Group them with Ignition or Scarlet Cyclone and burn them down before they trigger simultaneous stinger charges.',
@@ -172,6 +190,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #44 Out of the Shadow (after #43 Into the Darkness)',
     renown: 10,
     baseGil: 6100,
+    baseExp: 500,
+    baseAp: 45,
     keyDrops: 'Grimalkin Hide ×1 (required for Excalibur)',
     tactics:
       'Spawns with a pack of wild hounds before entering the arena. Sweep the hounds immediately with Pile Drive or Ignition, then treat Grimalkin like an agile panther using Raging Fists on its pounce leaps.',
@@ -189,6 +209,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #44 Out of the Shadow (after #43 Into the Darkness)',
     renown: 30,
     baseGil: 10500,
+    baseExp: 5000,
+    baseAp: 90,
     keyDrops: 'Wyrrite ×25, Meteorite ×2',
     tactics:
       'Twin-blade assassin with rapid blink-slashes and smoke feints. Keep Will-o’-the-Wykes active to absorb stray multi-hits and counter its dash-slash opener with Raging Fists or Rook’s Gambit.',
@@ -207,6 +229,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #44 Out of the Shadow (after #43 Into the Darkness)',
     renown: 50,
     baseGil: 20000,
+    baseExp: 15000,
+    baseAp: 120,
     keyDrops: 'Orichalcum ×1 (Base supply #1/6 — DO NOT SELL!), Fallen Iron ×1',
     tactics:
       'Colossal Fallen Iron Giant with colossal sword arcs (Golden Section & Saber Dance) and ground laser trails. Every sweeping swing has a crisp visual wind-up — farm Titanic Block / Raging Fists counters to shred its Will Gauge, then unload Judgment Bolt and Limit Break during stagger.',
@@ -225,6 +249,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #47 Letting Off Steam III + accept Side Quest Weird Science',
     renown: 20,
     baseGil: 9000,
+    baseExp: 1000,
+    baseAp: 65,
     keyDrops: 'Bomb Ember ×1 (required for Excalibur)',
     tactics:
       'Expands and spawns explosive mini-bombs during Witan. Wipe the adds fast with Scarlet Cyclone or Ignition, reflect its fireballs with Heatwave, and dodge out whenever its body swells for an AoE detonation.',
@@ -242,6 +268,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #52 Things Fall Apart (after #51 Fire in the Sky)',
     renown: 20,
     baseGil: 9200,
+    baseExp: 2200,
+    baseAp: 70,
     keyDrops: 'Scarletite ×1, Meteorite ×1',
     tactics:
       'Heavy-mace bandit executioner that chains sweeping cleave combos into shockwave slams. Bait its slow overhead slam for easy Titanic Counters or Raging Fists, then follow partial stagger with Deadly Takedown.',
@@ -259,6 +287,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #52 Things Fall Apart (after #51 Fire in the Sky)',
     renown: 30,
     baseGil: 13000,
+    baseExp: 5100,
+    baseAp: 90,
     keyDrops: 'Meteorite ×2',
     tactics:
       'Trio of elite foes (Sandwydd, Cindwydd, Mindwydd) attacking simultaneously. Keep all three in camera view, burn down the ranged caster first with Gigaflare or Judgment Bolt, and use Will-o’-the-Wykes to prevent stunlocks.',
@@ -277,6 +307,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #52 Things Fall Apart (after #51 Fire in the Sky)',
     renown: 60,
     baseGil: 30000,
+    baseExp: 25000,
+    baseAp: 300,
     keyDrops: 'Orichalcum ×1 (Base supply #2/6 — DO NOT SELL!), Fallen Enigma ×1, Amber ×1, Empty Shard ×1',
     tactics:
       'Highest-level Base Game Mark (Lv. 50 / FF 93) — ancient dragon with lethal sweeping fire beams, Red Shift projectile barrages, and multi-orb laser grids. Heatwave counters its orb barrages cleanly, Cold Snap Permafrost locks its melee lunges, and Diamond Dust + Gigaflare melts its stagger window.',
@@ -295,6 +327,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #56 Cloak and Dagger',
     renown: 10,
     baseGil: 5800,
+    baseExp: 700,
+    baseAp: 50,
     keyDrops: 'Sharp Fang ×20, Bloody Hide ×50, Magicked Ash ×10',
     tactics:
       'Coordinated pack of five swift desert wolves. Use Aerial Blast, Ignition, or Upheaval to cluster and burst the entire pack together before their staggered flanking lunges clip you.',
@@ -313,6 +347,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #56 Cloak and Dagger + complete Side Quest For Great Justice II',
     renown: 20,
     baseGil: 9800,
+    baseExp: 2200,
+    baseAp: 75,
     keyDrops: 'Scarletite ×1, Meteorite ×1',
     tactics:
       'Tight subterranean corridor against a heavy cannonier spamming Mortar Combo, straight Rocketeer dashes, and triple leaping Recoil crystal slams. Sidestep Recoil’s delayed crystal bursts, counter mortar swings with Raging Fists or Rook’s Gambit, and keep camera clearance from the cellar walls.',
@@ -330,6 +366,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #58 A Song of Hope (after #57 Evenfall)',
     renown: 30,
     baseGil: 13000,
+    baseExp: 5300,
+    baseAp: 90,
     keyDrops: 'Comet Feather ×1 (required for Ouroboros Belt)',
     tactics:
       'Classic Red Chocobo nightmare with NO Will Gauge (cannot be staggered!) spamming Choco Meteor, Choco Meteorain, and Lightning Kicks. Sprint laterally through meteor rings, Permafrost its Lightning Kicks backwards, and drop Lightning Rod + Dancing Steel -> Gigaflare + Lv. 5 Zantetsuken.',
@@ -347,6 +385,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #59 Like Father, Like Daughter + accept Side Quest Please Sir, Can I Have Some Morbol',
     renown: 20,
     baseGil: 10000,
+    baseExp: 2000,
+    baseAp: 70,
     keyDrops: 'Morbol Tendril (Quest Key Item), Morbol Flower ×1 (required for The Sons of Ouroboros)',
     tactics:
       'Oversized Morbol that sprays sweeping Bad Breath cones, toxic puddle lobbing, and tentacle slams. Circle tightly behind its flanks during Bad Breath, counter its charging lunge with Raging Fists, and burn it down in one stagger.',
@@ -365,6 +405,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #62 Across the Narrow (after Infirmary cutscene and completing Side Quest Blacksmith’s Blues IV)',
     renown: 50,
     baseGil: 20000,
+    baseExp: 15000,
+    baseAp: 120,
     keyDrops: 'Orichalcum ×1 (Base supply #3/6 — DO NOT SELL!)',
     tactics:
       'Three-headed Chimera opening with Delta Attack (step outside the converging tri-pillar ground marker!) and cycling Ram’s Voice (point-blank AoE) with Dragon’s Voice (donut AoE — dash INSIDE!). Use Cold Snap Permafrost on its paw swipes, then chain Diamond Dust -> Judgment Bolt -> Gigaflare during stagger.',
@@ -383,6 +425,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #63 Footfalls in Ash',
     renown: 50,
     baseGil: 20000,
+    baseExp: 15000,
+    baseAp: 120,
     keyDrops: 'Stained Loincloth ×1 (required for The Sons of Ouroboros)',
     tactics:
       'Orcish Warlord S-Rank opening with Sanguine Rite (massive descending orb above Clive — dash clear before impact!), colossal axe sweeps, and sweeping blood-wave beams. Freeze its dash-cleaves with Cold Snap Permafrost and burst with Diamond Dust + Gigaflare.',
@@ -400,6 +444,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #65 Brotherhood (after #64 The Last King)',
     renown: 30,
     baseGil: 15000,
+    baseExp: 4800,
+    baseAp: 90,
     keyDrops: 'Primitive Battlehorn ×1 (ONLY 1 per playthrough — mandatory for Gotterdammerung!)',
     tactics:
       'Fast Goblin Prince with NO Will Gauge (cannot be staggered!) using Little Swing and Goblin Punch. Parry Little Swing or knock it down with Thunderstorm/Judgment Bolt, then unleash Lightning Rod + Dancing Steel -> Gigaflare + Lv. 5 Zantetsuken.',
@@ -418,6 +464,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #65 Brotherhood (after #64 The Last King)',
     renown: 35,
     baseGil: 15500,
+    baseExp: 8000,
+    baseAp: 100,
     keyDrops: 'Stone Tongue ×1 (required for Ouroboros Belt)',
     tactics:
       'Flame Lizard brute that spams spinning body-roll barrages (Spin Cycle) and triple fireballs. Counter fireballs with Heatwave, parry or Permafrost its final roll slam, and focus its head (+20% damage) during stagger.',
@@ -435,6 +483,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #65 Brotherhood (after #64 The Last King)',
     renown: 35,
     baseGil: 16000,
+    baseExp: 8000,
+    baseAp: 100,
     keyDrops: 'Coeurl Whisker ×1, Meteorite ×1',
     tactics:
       'Lightning-whip Coeurl with rapid double-claw swipes and sweeping Thunder whips. Cold Snap Permafrost stops its agile leaps cold so you can set up Lightning Rod + Dancing Steel into Lv. 5 Zantetsuken.',
@@ -453,6 +503,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #65 Brotherhood (after #64 The Last King)',
     renown: 45,
     baseGil: 17000,
+    baseExp: 9000,
+    baseAp: 110,
     keyDrops: 'Darksteel ×1 (1 of ONLY 2 per playthrough — mandatory for Gotterdammerung!)',
     tactics:
       'Towering Undertaker giant (+20% head damage) opening with Spirits Without (sweeping laser — drop Lightning Rod in front and dodge left!) and Destrudo (jump + Deadly Embrace to avoid stun). Pull 50% partial stagger with Deadly Takedown and focus its head during stagger.',
@@ -472,6 +524,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #65 Brotherhood (after #64 The Last King)',
     renown: 35,
     baseGil: 9800,
+    baseExp: 3200,
+    baseAp: 85,
     keyDrops: 'Meteorite ×2',
     tactics:
       'Fallen Control Node spamming crisscrossing red laser grids and missile volleys. Stay airborne with Garuda or glide out with Cold Snap, then burst its exposed core during stagger with Gigaflare and Zantetsuken.',
@@ -490,6 +544,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #67 Back to Their Origin + complete Side Quest An Inconvenient Truth',
     renown: 45,
     baseGil: 9700,
+    baseExp: 3000,
+    baseAp: 80,
     keyDrops: 'Clouded Eye ×1, Sharp Fang ×20, Magicked Ash ×10',
     tactics:
       'Upgraded wind harpy combining wide tornado pillars with rapid aerial dive-slashes. Keep Will-o’-the-Wykes up, trigger Permafrost on its diving swoop, and pull it down with Deadly Takedown at 50% Will Gauge.',
@@ -507,6 +563,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #67 Back to Their Origin — fought during Side Quest Nobody’s Tool',
     renown: 35,
     baseGil: 15000,
+    baseExp: 5500,
+    baseAp: 90,
     keyDrops: 'Behemoth Shackle ×1, Meteorite ×2',
     tactics:
       'Caged Behemoth encountered inside Balmung Dark. Its horn charges and ground tremors hit hard in the enclosed yard — Permafrost the bull-rush and chain Diamond Dust + Dancing Steel -> Lv. 5 Zantetsuken.',
@@ -525,6 +583,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #67 Back to Their Origin + complete Side Quest Nobody’s Tool',
     renown: 55,
     baseGil: 20000,
+    baseExp: 20000,
+    baseAp: 200,
     keyDrops: 'Orichalcum ×1 (Base supply #6/6 — DO NOT SELL!), Behemoth Shackle ×1',
     tactics:
       'Fierce S-Rank Behemoth unleashing Apocalypse meteor barrages, Maelstrom shockwaves, and multi-hit claw rampages. Save Cold Snap for its rushing swipes, clear the massive meteor circles on foot/slide, and burst with Diamond Dust -> Lightning Rod + Dancing Steel -> Limit Break -> Gigaflare + Lv. 5 Zantetsuken.',
@@ -543,6 +603,8 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     unlockCondition: 'Main Quest #67 Back to Their Origin + complete Side Quest Under New Management II',
     renown: 35,
     baseGil: 17000,
+    baseExp: 9000,
+    baseAp: 105,
     keyDrops: 'Meteorite ×2',
     tactics:
       'Elite Dragoon Knight chaining leaping Mirage Dive plunges and spear-thrust shockwaves. Dodge just as its spear flashes before impact to land Permafrost or Raging Fists, then shred it in one stagger rotation.',
@@ -557,10 +619,12 @@ export const NOTORIOUS_MARKS: NotoriousMarkEntry[] = [
     baseLevel: 40,
     ffLevel: 83,
     realm: 'Sanbreque',
-    location: 'Eastern grasslands of Cape Orsiere, northwest of Northreach',
+    location: 'Western Royal Meadows (Sanbreque), northeast of Westwatch just before Cape Orsiere — exit Northreach north and head west toward the drowned tower',
     unlockCondition: 'Main Quest #67 Back to Their Origin + complete Side Quest Under New Management II',
     renown: 45,
     baseGil: 15000,
+    baseExp: 8000,
+    baseAp: 100,
     keyDrops: 'Darksteel ×1 (2 of ONLY 2 per playthrough — mandatory for Gotterdammerung!)',
     tactics:
       'Lich wraith cycling teleporting scythe swings and lingering death-orb rings. Never chase blindly — let it blink onto you, trigger Permafrost on the scythe wind-up, and dump Diamond Dust + Gigaflare + Lv. 5 Zantetsuken.',

@@ -75,7 +75,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     source: 'Link 7 of the Eikon chain — forged from Icebrand + Dark Shard (#64 The Last King) + Meteorite ×8 + Sharp Fang ×400.',
     craftTrapWarning:
       'MANDATORY FOR ULTIMA WEAPON! In NG+ FF Mode, Everdark Reforged (completing all 7 Reforged Eikon swords) is consumed to craft Ultima Weapon.',
-    notes: 'Radiant Everdark cosmetic glamour drops from Kairos Gate Circle 20.',
+    notes: 'Kairos Gate Circle 20 drops Radiant Everdark as a cosmetic appearance only (NOT a crafting ingredient — keep your forged Everdark / Everdark Reforged!).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -118,7 +118,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Weapon',
     baseStats: '390 ATK / 390 STG',
     ngPlusStats: '650 ATK / 650 STG (Reforged)',
-    source: 'Dropped by Sigma in The Sagespire Lower Ring (Echoes of the Fallen DLC).',
+    source: 'Dropped by Sigma at the end of The Sagespire initial entry/ground section, before the lift to the Lower Ring (Echoes of the Fallen DLC).',
     craftTrapWarning:
       'NEVER SELL FALLEN ENFORCER! Strictly consumed as the base sword to forge Omega Weapon (and Omega Weapon Reforged in FF Mode).',
     notes: 'Immediately eclipses Gotterdammerung mid-dungeon inside The Sagespire.',
@@ -145,7 +145,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     source: 'Craft after defeating Perykos in The Surge (The Rising Tide DLC): Aqueous Orb + Wyrrite ×75 + Magicked Ash ×75.',
     craftTrapWarning:
       'NEVER SELL TIDESTRIKE IN FF MODE! Tidestrike Reforged is strictly required alongside Ultima Weapon + Opportunity + Flawless Water Shard to forge Original Sin!',
-    notes: 'Radiant Tidestrike glamour drops from Kairos Gate Circle 18.',
+    notes: 'Kairos Gate Circle 18 drops Radiant Tidestrike as a cosmetic appearance only (NOT a crafting ingredient — keep your forged Tidestrike / Tidestrike Reforged!).',
     tags: ['dlc', 'ng-plus'],
   },
   {
@@ -245,7 +245,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Belt',
     baseStats: '110–116 DEF / +45–55 HP (+2)',
     ngPlusStats: '190–196 DEF / +100–110 HP (Reinforced)',
-    source: 'Bought from Nadena in Haven (8,000 Gil / 35,000 Gil FF Mode after The Pursuit of Knowledge); reinforced with Billious Scales & Timeless Gardbrace.',
+    source: 'Bought from Nadena in Haven (8,000 Gil / 35,000 Gil FF Mode after The Pursuit of Knowledge); reinforced with Bilious Scales & Timeless Gardbrace.',
     notes: 'Immediately outclasses Fallen Belt +2 even at Base level — buy as soon as Nadena opens.',
     tags: ['dlc'],
   },
@@ -255,7 +255,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Vambraces',
     baseStats: '110–116 DEF / +45–55 HP (+2)',
     ngPlusStats: '190–196 DEF / +100–110 HP (Reinforced)',
-    source: 'Bought from Nadena in Haven (8,000 Gil / 35,000 Gil FF Mode after The Pursuit of Knowledge); reinforced with Billious Scales & Timeless Gardbrace.',
+    source: 'Bought from Nadena in Haven (8,000 Gil / 35,000 Gil FF Mode after The Pursuit of Knowledge); reinforced with Bilious Scales & Timeless Gardbrace.',
     notes: 'Pairs with Minwu Waistcloth for massive mid-DLC survivability against Timekeeper and Leviathan.',
     tags: ['dlc'],
   },
@@ -275,7 +275,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     slot: 'Vambraces',
     baseStats: '125 DEF / +70 HP',
     ngPlusStats: '225 DEF / +150 HP (Reinforced)',
-    source: 'Craft after unlocking Kairos Gate: Aqueous Membrane (Thalaos) + Billious Scales (Hreidmar) + Water Shard (Leviathan) + Eludium ×2 (Kairos Circles 1, 6, 11, 16).',
+    source: 'Craft after unlocking Kairos Gate: Aqueous Membrane (Thalaos) + Bilious Scales (Hreidmar) + Water Shard (Leviathan) + Eludium ×2 (Kairos Circles 1, 6, 11, 16).',
     notes: 'Strongest Vambraces in FFXVI Complete Edition — complete Circles 1–16 of Kairos Gate to gather all 4 Eludium for both pieces.',
     tags: ['dlc', 'postgame'],
   },
@@ -407,7 +407,7 @@ export const FFXVI_GEAR: GearEntry[] = [
     name: 'Escapement Bit',
     slot: 'Fallen Bit',
     baseStats: 'Precision Dodges reduce Eikonic Ability cooldowns & restore HP Regain gauge',
-    source: 'White chest in The Sagespire Lower Ring right after the 3 Surveillance Unit MMCs (Bit 1/6 for Bit Fit).',
+    source: 'White chest in The Sagespire initial entry/ground section right after the 3 Surveillance Unit MMCs, BEFORE Sigma and the lift to the Lower Ring (Bit 1/6 for Bit Fit).',
     notes: 'Stronger dodged attacks grant steeper cooldown cuts — shines in fast solo duels.',
     tags: ['dlc'],
   },
@@ -544,7 +544,7 @@ export const LIMITED_MATERIALS_AND_SHOPS: MaterialShopEntry[] = [
     name: 'Darksteel (Flawless Darksteel in FF Mode)',
     kind: 'Limited Material',
     supplyOrRealm: 'STRICTLY 2 per playthrough',
-    sourcesOrStock: '1× from Hunt #26 Thanatos (Titan’s Wake) + 1× from Hunt #32 Prince of Death (Cape Orsiere, after Under New Management II).',
+    sourcesOrStock: '1× from Hunt #26 Thanatos (Titan’s Wake) + 1× from Hunt #32 Prince of Death (Western Royal Meadows, Sanbreque, northeast of Westwatch just before Cape Orsiere — exit Northreach north and head west toward the drowned tower; after Under New Management II).',
     warningOrTip:
       'CRITICAL TRAP: Selling even ONE Darksteel permanently locks Gotterdammerung (and Ultima Weapon in NG+ FF Mode) for that entire playthrough!',
     tags: ['base', 'missable'],
@@ -707,6 +707,7 @@ export const NG_PLUS_CARRYOVER_GUIDE = {
     'Clive’s Character Level (cap raised to Lv. 100 Base / Lv. 105 Echoes / Lv. 110 Rising Tide), EXP, Gil, and all AP + Mastered Eikons & Abilities (all unlocked Eikons remain usable from the very first Act I fight!).',
     'All Weapons, Belts, Vambraces, Accessories, Crafting Materials, Orchestrion Rolls, Potion Potency & Satchel capacity upgrades, and Medals of Valor.',
     'All Trophies / Achievements and Harpocrates Thousand Tomes knowledge progress.',
+    'FF Mode Loot & Scaling Conversions: Shop gear starts at +3; chest/enemy/quest weapons become Reforged and armor becomes Reinforced; Meteorites and rare materials become Flawless variants; valuables upgrade (Gil Bug → Empty Shard, Black Blood → Amber, Goblin Coin → Fallen Enigma, Silver Penning → Gold Penning); Bosses drop ×2 Gil/AP while Notorious Marks drop ×3 Gil / ×2 AP; Sidequest EXP scales ×400 (×300 for Blacksmith’s Blues IV & Even Weirder Science).',
   ],
   resets: [
     'Main Scenario Story (Prologue #1–#6 may be skipped directly to #7 A Chance Encounter; Utterance of Creation is granted immediately), World Map Obelisks/fog, Chocobo unlock, and Torgal’s story-gated skills.',
@@ -1348,7 +1349,7 @@ export const FFXVI_ACHIEVEMENTS: AchievementEntry[] = [
     grade: 'Bronze',
     conditionSafe: 'Defeat the Lost Eikon of Water on "Final Fantasy" mode.',
     conditionReal: 'Defeat Leviathan on New Game+ Final Fantasy Mode.',
-    guideTip: 'Hardest DPS check in the game during Troubled Waters: fire Spitflare immediately on cooldown (3×) + Brimstone (3×) + pure 4-hit combos into Backdraft Finish (skip mid-combo Magic Bursts)!',
+    guideTip: 'Troubled Waters: open with Spitflare, Wildfire into range, use Brimstone, then loop Burst Finish (□□□△△) while both abilities recharge. Recast as soon as they’re ready. In the final phase, use Wildfire repeatedly to the left at the start of Waterspout — getting caught is fatal regardless of heals.',
     ffModeRequired: true,
     tags: ['dlc', 'ng-plus'],
   },
@@ -1367,7 +1368,7 @@ export const FFXVI_ACHIEVEMENTS: AchievementEntry[] = [
     pack: 'The Rising Tide',
     grade: 'Bronze',
     conditionSafe: 'DEFEAT (not merely strike!) 3+ enemies with Tidal attacks during one unlimited-ammo Quick Refill (♾️) window.',
-    guideTip: 'ENGLISH MISTRANSLATION WARNING! The English description says "Strike", but the true requirement is DEFEATING 3+ enemies before the ♾️ Quick Refill timer expires! Master Serpent’s Cry first for a longer ♾️ window, weaken a pack of 4+ low-level Rosarian wolves/goblins, trigger Quick Refill (Feat -> Feat inside white ring), and kill 3+ with Tidal Torrent/Stream!',
+    guideTip: 'PS5 ENGLISH MISTRANSLATION WARNING! The PS5 English trophy text erroneously says "Strike three or more enemies", whereas the original Japanese & Xbox/TrueAchievements text confirm the real requirement is DEFEATING 3+ enemies before the ♾️ Quick Refill timer expires! Master Serpent’s Cry first for a longer ♾️ window, weaken a pack of 4+ low-level Rosarian wolves/goblins, trigger Quick Refill (Feat -> Feat inside white ring), and kill 3+ with Tidal Torrent/Stream!',
     tags: ['dlc'],
   },
   {

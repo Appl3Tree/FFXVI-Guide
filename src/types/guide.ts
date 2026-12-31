@@ -46,6 +46,8 @@ export interface StagePickupEntry {
   location: string;
   category?: string;
   recoveryStatus?: RecoveryStatus;
+  /** The original pickup key, when an existing pickup is renamed or moved. */
+  progressId?: string;
 }
 
 export interface BossQuickCard {
@@ -166,6 +168,8 @@ export interface NotoriousMarkEntry {
   unlockCondition: string;
   renown: number;
   baseGil: number;
+  baseExp?: number;
+  baseAp?: number;
   keyDrops: string;
   tactics: string;
   craftingCritical?: boolean;
@@ -185,6 +189,8 @@ export interface ChronolithStageLoadout {
   stage: number;
   label: string;
   abilities: string[];
+  actionWaves?: string;
+  ffWaves?: string;
   bossNote?: string;
 }
 

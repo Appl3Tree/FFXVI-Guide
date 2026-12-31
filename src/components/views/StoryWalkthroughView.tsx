@@ -1474,7 +1474,7 @@ export function StoryWalkthroughView({
                           <span className="inline-flex items-center gap-2">
                             <KairosGateSigilIcon className="h-4 w-4 shrink-0 text-[var(--accent-aether-strong)]" />
                             <span className="font-crest uppercase tracking-wider text-[var(--accent-aether-strong)]">
-                              Kairos Gate Circles 1–21 Target Times, Boss Walls &amp; Rewards Ledger
+                              Kairos Gate Circles 1–21 — Target Times, Enemy Waves &amp; Rewards
                             </span>
                           </span>
                           <ChevronDown
@@ -1496,7 +1496,7 @@ export function StoryWalkthroughView({
                                 <tr className="border-b border-[var(--border-gilded)] bg-[var(--bg-elevated)] font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                                   <th scope="col" className="px-2.5 py-1.5">Circle</th>
                                   <th scope="col" className="px-2.5 py-1.5">Lv. 3 Time (Act / FF)</th>
-                                  <th scope="col" className="px-2.5 py-1.5">Wave / Boss Walls</th>
+                                  <th scope="col" className="px-2.5 py-1.5">Enemy Waves by Mode</th>
                                   <th scope="col" className="px-2.5 py-1.5">First-Time Reward</th>
                                 </tr>
                               </thead>

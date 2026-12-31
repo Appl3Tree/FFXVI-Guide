@@ -70,7 +70,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '135 ATK / 135 STG',
     ffModeStatsOrEffect: 'Reforged: 385 ATK / 385 STG',
     source: 'Available for crafting during The Wages of Guilt Main Quest and after',
-    notes: 'Radiant Stormcry gained after completing Circle 10 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Stormcry — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 10 Radiant Stormcry is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -99,7 +99,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '180 ATK / 180 STG',
     ffModeStatsOrEffect: 'Reforged: 430 ATK / 430 STG',
     source: 'Available for crafting during Righting Wrongs Main Quest and after',
-    notes: 'Radiant Flametongue gained after completing Circle 5 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Flametongue — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 5 Radiant Flametongue is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -119,7 +119,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '195 ATK / 195 STG',
     ffModeStatsOrEffect: 'Reforged: 445 ATK / 445 STG',
     source: 'Available for crafting during Home, Sweet Home Main Quest and after',
-    notes: 'Radiant Levinbolt gained after completing Circle 3 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Levinbolt — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 3 Radiant Levinbolt is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -139,7 +139,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '225 ATK / 225 STG',
     ffModeStatsOrEffect: 'Reforged: 475 ATK / 475 STG',
     source: 'Available for crafting during Bolts from the Blue Main Quest and after',
-    notes: 'Radiant Grindstone gained after completing Circle 15 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Grindstone — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 15 Radiant Grindstone is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -188,7 +188,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '270 ATK / 270 STG',
     ffModeStatsOrEffect: 'Reforged: 520 ATK / 520 STG',
     source: 'Available for crafting during Things Fall Apart Main Quest and after',
-    notes: 'Radiant Brightburn gained after completing Circle 13 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Brightburn — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 13 Radiant Brightburn is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -208,7 +208,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '300 ATK / 300 STG',
     ffModeStatsOrEffect: 'Reforged: 550 ATK / 550 STG',
     source: 'Available for crafting during Across the Narrow Main Quest and after',
-    notes: 'Radiant Icebrand gained after completing Circle 8 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Icebrand — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 8 Radiant Icebrand is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -228,7 +228,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '315 ATK / 315 STG',
     ffModeStatsOrEffect: 'Reforged: 565 ATK / 565 STG',
     source: 'Available for crafting during Brotherhood Main Quest and after',
-    notes: 'Radiant Everdark gained after completing Circle 20 of the Kairos Gate. DO NOT SELL — required in the NG+ Reforged Eikon sword chain.',
+    notes: 'DO NOT SELL this Everdark — required in the NG+ Reforged Eikon sword chain (the Kairos Gate Circle 20 Radiant Everdark is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['base', 'ng-plus'],
   },
   {
@@ -297,7 +297,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     baseStatsOrEffect: '400 ATK / 400 STG',
     ffModeStatsOrEffect: 'Reforged: 675 ATK / 675 STG',
     source: 'Available for crafting after defeating Perykos in the Surge',
-    notes: 'Requires The Rising Tide DLC. Radiant Tidestrike gained after completing Circle 18 of the Kairos Gate. DO NOT SELL — Tidestrike Reforged is required alongside Ultima Weapon to forge Original Sin in NG+ FF Mode.',
+    notes: 'Requires The Rising Tide DLC. DO NOT SELL Tidestrike — Tidestrike Reforged is required alongside Ultima Weapon to forge Original Sin in NG+ FF Mode (the Kairos Gate Circle 18 Radiant Tidestrike is a separate cosmetic weapon appearance, NOT a crafting ingredient).',
     tags: ['dlc', 'ng-plus'],
   },
   {
@@ -1734,7 +1734,7 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
     name: 'Escapement Bit',
     category: 'Accessory',
     baseStatsOrEffect: 'Eikonic ability CD reduced and restores a small bit of the HP regain gauge after each Precision Dodge (power of effect is determined by power of attack that is dodged)',
-    source: 'Found in the Sagespire',
+    source: 'White chest after three Surveillance Unit MMCs in the Sagespire’s entry section, before Sigma and the lift to the Lower Ring.',
     notes: 'Requires Echoes of the Fallen DLC.',
     tags: ['dlc'],
   },
@@ -2707,10 +2707,10 @@ export const FULL_INVENTORY: InventoryItemEntry[] = [
   },
   {
     id: 'inv-273',
-    name: 'Billious Scales',
+    name: 'Bilious Scales',
     category: 'Material',
     baseStatsOrEffect: 'Blue Rarity Crafting Material',
-    ffModeStatsOrEffect: 'Flawless Billious Scales variant drops in Final Fantasy Mode for Reforged / Reinforced recipes.',
+    ffModeStatsOrEffect: 'Flawless Bilious Scales variant drops in Final Fantasy Mode for Reforged / Reinforced recipes.',
     buySell: 'Sell 1,000 Gil',
     source: 'Enemies: Hreidmar',
     notes: 'Requires The Rising Tide DLC.',

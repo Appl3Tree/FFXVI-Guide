@@ -16,6 +16,8 @@ export const CHRONOLITH_SHARED_RULES = {
     'All Eikon abilities are automatically Mastered inside the trial (even if unlearned outside), with predetermined 2-ability loadouts per stage.',
   healingRule:
     'Consumables and Potions are disabled — recover green HP regain via Limit Break regen (or Phoenix’s Flames of Rebirth during Trial by Fire).',
+  timelyStrikesRule:
+    'Easy Clear Setup & Trial #7 Odin Warning: Story-Focused mode + Ring of Timely Evasion + Ring of Timely Strikes effortlessly clears Trials #1–#6 (and #8) by auto-chaining bonus-scoring combos while you trigger Eikon abilities on cooldown — UNEQUIP Ring of Timely Strikes before Trial #7 (Odin / The Hand of Enceladus), because auto-combos waste Zantetsuken below Lv. 5 and starve your +15s Lv. 5 Zantetsuken bonuses!',
 };
 
 export const CHRONOLITH_ADDITIONAL_BONUSES: ChronolithAdditionalBonus[] = [
@@ -83,10 +85,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     trapWarning:
       'Shift Combo (+8s) Trap: Do NOT end your 4-hit melee combo after Phoenix Shift with a Magic Burst — weaving a Magic Burst onto the 4th hit cancels the Shift Combo bonus!',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Rising Flames', 'Scarlet Cyclone'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Heatwave', 'Scarlet Cyclone'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Heatwave', 'Flames of Rebirth'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Rising Flames', 'Flames of Rebirth'], bossNote: 'Firebound Plague (FF Mode adds Firebound Wraiths)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Rising Flames', 'Scarlet Cyclone'],
+        actionWaves: '1-1 Orcs · 1-2 Scorpions, Vultures · 1-3 Wivre',
+        ffWaves: '1-1 Elemental, Revenants · 1-2 Scorpions, Dragonets · 1-3 Wivre, Astrologers',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Heatwave', 'Scarlet Cyclone'],
+        actionWaves: '2-1 Guardian, Hunters · 2-2 Crabs, Nodes · 2-3 Cannonier, Hornets',
+        ffWaves: '2-1 Guardian, Hunters · 2-2 Mesmerizers, Specters · 2-3 Cannonier, Thorns, Hornets',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Heatwave', 'Flames of Rebirth'],
+        actionWaves: '3-1 Mousse, Bugs · 3-2 Revenants, Dragonets · 3-3 Undertaker, Lich',
+        ffWaves: '3-1 Mousse, Nodes · 3-2 Salamander, Vultures · 3-3 Undertaker, Lich',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Rising Flames', 'Flames of Rebirth'],
+        bossNote: 'Firebound Plague (FF Mode adds Firebound Wraiths)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -151,10 +176,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     trapWarning:
       'Deadly Combo (+8s) & Full Gouge (+12s) Traps: Do NOT end Deadly Combo’s 4-hit melee combo with a Magic Burst, and never cast Gouge on a near-dead foe or cancel early — it must reach full mashed duration to grant +12s.',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Wicked Wheel', 'Gouge'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Rook’s Gambit', 'Wicked Wheel'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Aerial Blast', 'Rook’s Gambit'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Aerial Blast', 'Gouge'], bossNote: 'Windbound Coeurl (FF Mode adds Windbound Worgens)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Wicked Wheel', 'Gouge'],
+        actionWaves: '1-1 Mesmerizers, Worgens · 1-2 Muggers, Thorns · 1-3 Minotaur',
+        ffWaves: '1-1 Champion, Nodes · 1-2 Muggers, Thorns · 1-3 Panther, Specter',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Rook’s Gambit', 'Wicked Wheel'],
+        actionWaves: '2-1 Aevis, Hornets · 2-2 Orcs, Weavers · 2-3 Tognvaldr, Specters',
+        ffWaves: '2-1 Aevis, Scorpions · 2-2 Orcs, Gandfreyrs · 2-3 Tognvaldr, Bugs',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Aerial Blast', 'Rook’s Gambit'],
+        actionWaves: '3-1 Bighorn, Weaver · 3-2 Osfreyr, Vulture · 3-3 Gigas, Elemental',
+        ffWaves: '3-1 Bighorn, Wraiths · 3-2 Fool, Sigfreyrs · 3-3 Gigas, Elemental',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Aerial Blast', 'Gouge'],
+        bossNote: 'Windbound Coeurl (FF Mode adds Windbound Worgens)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -220,10 +268,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     trapWarning:
       'Thunderfall (+12s) & Striking Thrice (+12s) Setup: Knock a foe down first (Lunge or Pile Drive) before casting Thunderstorm, and use Taunt (R2 + Touchpad) beside Lightning Rod if enemies stay passive so they trigger all 3 rod hits.',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Pile Drive', 'Thunderstorm'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Pile Drive', 'Lightning Rod'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Lightning Rod', 'Judgment Bolt'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Judgment Bolt', 'Thunderstorm'], bossNote: 'Thunderbound Griffon (FF Mode adds Thunderbound Widows)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Pile Drive', 'Thunderstorm'],
+        actionWaves: '1-1 Muggers, Antelopes · 1-2 Bugs, Vultures · 1-3 Salamander',
+        ffWaves: '1-1 Gigas, Antelopes · 1-2 Claws, Specters · 1-3 Salamander, Purobolos',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Pile Drive', 'Lightning Rod'],
+        actionWaves: '2-1 Bighorn, Mesmerizers · 2-2 Folkstaf, Sigfreyrs, Dragonets · 2-3 Bavarois, Bombs',
+        ffWaves: '2-1 Bighorn, Vultures · 2-2 Revenants, Nodes · 2-3 Bavarois, Raptors',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Lightning Rod', 'Judgment Bolt'],
+        actionWaves: '3-1 Undertaker, Nodes · 3-2 Crusaders, Orcs · 3-3 Guardian, Panther',
+        ffWaves: '3-1 Undertaker, Folkstaf · 3-2 Lancer, Hunters · 3-3 Guardian, Panther',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Judgment Bolt', 'Thunderstorm'],
+        bossNote: 'Thunderbound Griffon (FF Mode adds Thunderbound Widows)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -289,10 +360,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     trapWarning:
       'Red-Zone Sweet Spot Trap: Holding Upheaval or Windup past the red gauge segment overcharges and drops them out of Perfect timing — release squarely inside the red zone to earn +12s!',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Raging Fists', 'Upheaval'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Windup', 'Upheaval'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Windup', 'Earthen Fury'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Raging Fists', 'Earthen Fury'], bossNote: 'Earthbound Giant (FF Mode adds Earthbound Hunters)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Raging Fists', 'Upheaval'],
+        actionWaves: '1-1 Hunters · 1-2 Revenants, Wolfs · 1-3 Gigas',
+        ffWaves: '1-1 Undertaker, Muggers · 1-2 Chocobos, Thorns · 1-3 Aevis, Revenants',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Windup', 'Upheaval'],
+        actionWaves: '2-1 Adamantoise, Widows · 2-2 Lieutenants, Wraiths · 2-3 Marshal, Bombs',
+        ffWaves: '2-1 Adamantoise, Crabs · 2-2 Orcs, Scepters · 2-3 Marshal, Bugs',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Windup', 'Earthen Fury'],
+        actionWaves: '3-1 Panther, Muggers · 3-2 Orcs, Scepters · 3-3 Fool, Tognvaldr',
+        ffWaves: '3-1 Panther, Widows · 3-2 Gunnvaldr, Wraiths · 3-3 Fool, Tognvaldr',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Raging Fists', 'Earthen Fury'],
+        bossNote: 'Earthbound Giant (FF Mode adds Earthbound Hunters)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -356,10 +450,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     rewardEffect: 'Gigaflare damage +5% (+10% at +1 in NG+)',
     tips: 'Keep Satellite active constantly (+12s at 60 shots) — mash Magic to fire Satellite beams even while charging Wings of Light or channeling Flare Breath! Chain Megaflare Dodges to hit Lv. 4 fast (+8s + 50 strikes +8s), sweep packs with Flare Breath for 120 hits (+12s), and cleave 2+ foes with Impulse (+12s) and Gigaflare (+15s).',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Flare Breath', 'Satellite'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Impulse', 'Satellite'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Impulse', 'Gigaflare'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Flare Breath', 'Gigaflare'], bossNote: 'Lightbound Warlord (FF Mode adds Lightbound Orcs)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Flare Breath', 'Satellite'],
+        actionWaves: '1-1 Revenants · 1-2 Bugs, Nodes · 1-3 Bavarois',
+        ffWaves: '1-1 Lich, Revenants · 1-2 Scorpions, Nodes · 1-3 Bavarois, Vultures',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Impulse', 'Satellite'],
+        actionWaves: '2-1 Lich, Wolfs · 2-2 Raptors, Weavers · 2-3 Champion, Vultures',
+        ffWaves: '2-1 Wivre, Legionnaires · 2-2 Raptors, Dragonets · 2-3 Champion, Purobolos',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Impulse', 'Gigaflare'],
+        actionWaves: '3-1 Guardian, Specters · 3-2 Scorpions, Astrologers · 3-3 Cannonier, Lancer',
+        ffWaves: '3-1 Guardian, Hunter · 3-2 Aevis, Specters · 3-3 Champion, Lancer',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Flare Breath', 'Gigaflare'],
+        bossNote: 'Lightbound Warlord (FF Mode adds Lightbound Orcs)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -424,10 +541,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     trapWarning:
       'Perfect Ice (+12s) & Collateral Rime (+12s) Setup: Release Ice Age inside the red sweet spot (do not overcharge), and cast Mesmerize right before Rime in Stage 1 so 3+ foes sit inside the crystal.',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Rime', 'Mesmerize'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Ice Age', 'Mesmerize'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Diamond Dust', 'Ice Age'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Diamond Dust', 'Rime'], bossNote: 'Icebound Necrophobe (FF Mode adds Icebound Revenants)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Rime', 'Mesmerize'],
+        actionWaves: '1-1 Wraiths, Wolfs · 1-2 Bugs, Hornets · 1-3 Jelly',
+        ffWaves: '1-1 Gunnvaldr, Claws · 1-2 Commanders, Wolfs · 1-3 Jelly, Vultures',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Ice Age', 'Mesmerize'],
+        actionWaves: '2-1 Adamantoise, Muggers · 2-2 Bluebirds, Purobolos · 2-3 Fanatic, Thorns',
+        ffWaves: '2-1 Adamantoise, Thorns · 2-2 Orcs, Mesmerizers · 2-3 Fanatic, Bluebirds',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Diamond Dust', 'Ice Age'],
+        actionWaves: '3-1 Wivre, Mesmerizers · 3-2 Commanders, Scorpions · 3-3 Lich, Bighorn',
+        ffWaves: '3-1 Wivre, Nodes · 3-2 Lancer, Weavers · 3-3 Lich, Bighorn',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Diamond Dust', 'Rime'],
+        bossNote: 'Icebound Necrophobe (FF Mode adds Icebound Revenants)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -491,12 +631,35 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     rewardEffect: 'Dancing Steel Will damage +20% (+40% at +1 in NG+)',
     tips: 'Mash Gungnir and Heaven’s Cloud to max duration (+12s each), parry with Arm of Darkness (+5s), chain 3 consecutive Rift Slip attack cancels (+8s), lock onto one healthy target for full-hit Dancing Steel (+15s), and unleash Lv. 5 Zantetsuken (+15s). Clearing all 7 Base Chronoliths unlocks The Circle of Malius Curiosity!',
     trapWarning:
-      'Perfect Steel (+15s) & Rift Combo (+8s) Traps: Lock onto a single healthy target before Dancing Steel so ALL hits land on ONE enemy (killing it early or splitting hits misses +15s!). For Rift Combo, you must land an attack -> Rift Slip cancel -> strike 3 times in a row.',
+      'UNEQUIP RING OF TIMELY STRIKES! Auto-combo triggers Zantetsuken below Lv. 5, costing you +15s Lv. 5 Zantetsuken bonuses and massive boss damage (keep Timely Evasion on if desired). Also lock onto ONE healthy heavy target before Dancing Steel so all hits land on a single foe (+15s), and chain strike -> Rift Slip -> strike 3× consecutively for Rift Combo (+8s).',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Gungnir', 'Heaven’s Cloud'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Heaven’s Cloud', 'Rift Slip'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Rift Slip', 'Dancing Steel'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Gungnir', 'Dancing Steel'], bossNote: 'Darkbound Chimera (FF Mode adds Darkbound Scorpions)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Gungnir', 'Heaven’s Cloud'],
+        actionWaves: '1-1 Muggers · 1-2 Hunters, Wolfs · 1-3 Minotaur',
+        ffWaves: '1-1 Bighorn, Wolfs · 1-2 Hunters, Raiders · 1-3 Minotaur, Crabs',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Heaven’s Cloud', 'Rift Slip'],
+        actionWaves: '2-1 Panther, Nodes · 2-2 Orcs, Bugs · 2-3 Lancer, Legionnaires',
+        ffWaves: '2-1 Panther, Weavers · 2-2 Orcs, Specters · 2-3 Lancer, Legionnaires',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Rift Slip', 'Dancing Steel'],
+        actionWaves: '3-1 Guardian, Orcs · 3-2 Raptors, Specters · 3-3 Marshal, Salamander',
+        ffWaves: '3-1 Guardian, Bugs · 3-2 Trifle, Raptors · 3-3 Marshal, Salamander',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Gungnir', 'Dancing Steel'],
+        bossNote: 'Darkbound Chimera (FF Mode adds Darkbound Scorpions)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -563,10 +726,33 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
     trapWarning:
       'Exact Hit Thresholds: Constant Torrent (+6s) requires 40 Tidal/Charged/Precision Torrent hits, Constant Stream (+6s) requires 20 Stream hits, and Multi Deluge (+12s) requires 40 Deluge hits — use Quick Refill (♾️) cleanly so reloads do not stall your hit count.',
     stageLoadouts: [
-      { stage: 1, label: 'Stage 1', abilities: ['Deluge', 'Cross Swell'] },
-      { stage: 2, label: 'Stage 2', abilities: ['Abyssal Tear', 'Cross Swell'] },
-      { stage: 3, label: 'Stage 3', abilities: ['Abyssal Tear', 'Tsunami'] },
-      { stage: 4, label: 'Stage 4 (Boss)', abilities: ['Deluge', 'Tsunami'], bossNote: 'Waterbound King (FF Mode adds Waterbound Wraiths)' },
+      {
+        stage: 1,
+        label: 'Stage 1',
+        abilities: ['Deluge', 'Cross Swell'],
+        actionWaves: '1-1 Worgens, Wolf Traps · 1-2 Domovikhas, Domovois · 1-3 Guardian',
+        ffWaves: '1-1 Egi, Nodes · 1-2 Domovikhas, Domovois · 1-3 Guardian, Widows',
+      },
+      {
+        stage: 2,
+        label: 'Stage 2',
+        abilities: ['Abyssal Tear', 'Cross Swell'],
+        actionWaves: '2-1 Ibis, Antelopes · 2-2 Creepers, Hexers · 2-3 Terminal, Hunters',
+        ffWaves: '2-1 Ibis, Hexers · 2-2 Worgens, Dragonets · 2-3 Terminal, Bugs',
+      },
+      {
+        stage: 3,
+        label: 'Stage 3',
+        abilities: ['Abyssal Tear', 'Tsunami'],
+        actionWaves: '3-1 Undertaker, Frost Bombs · 3-2 Raptors, Vultures · 3-3 Master, Trifle',
+        ffWaves: '3-1 Undertaker, Wolf Traps · 3-2 Panther, Creepers · 3-3 Master, Trifle',
+      },
+      {
+        stage: 4,
+        label: 'Stage 4 (Boss)',
+        abilities: ['Deluge', 'Tsunami'],
+        bossNote: 'Waterbound King (FF Mode adds Waterbound Wraiths)',
+      },
     ],
     timeBonuses: [
       ...UNIVERSAL_CHRONOLITH_BONUSES,
@@ -617,6 +803,14 @@ export const CHRONOLITH_TRIALS: ChronolithTrialEntry[] = [
   },
 ];
 
+export interface KairosBoonCatalogRow {
+  boon: string;
+  type: 'Survival' | 'Attack' | 'Technical' | 'Score' | 'Action' | 'Timely';
+  duration: string;
+  costBp: number;
+  effect: string;
+}
+
 export interface KairosGateGuide {
   unlockCondition: string;
   coreRules: string[];
@@ -626,8 +820,14 @@ export interface KairosGateGuide {
     summary: string;
     steps: string[];
   };
+  standardClearBlueprint: {
+    headline: string;
+    loadout: string[];
+    steps: string[];
+  };
   epPriorities: KairosEnhancementPriority[];
   boonPriorities: KairosBoonPriority[];
+  allBoonsCatalog: KairosBoonCatalogRow[];
   pointFarmingRotation: string[];
   bossCircles: { circle: number; boss: string; reward: string }[];
   circles: KairosCircleRow[];
@@ -682,6 +882,20 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       'Circle 1 Mandatory Buy: Spend 4 BP on Technical Combos (cannot afford Score Bonus 6 BP yet).',
       'Circle 1 Score Target: Drag Waves 1–3 cleanly to finish with ~2.5M–3.0M raw points under the 3:10 FF Target Time -> 1.5× Lv. 3 Time Bonus pushes you past the ~4.0M S-Rank threshold (~4M needed across Circles 1–5).',
       'Circle 2 Onward: Immediately buy Score Bonus (6 BP) + Aerial Attack Improvement (4 BP) alongside Technical Combos (4 BP) and keep all 3 active permanently (repurchase every 2 Circles).',
+    ],
+  },
+  standardClearBlueprint: {
+    headline: 'Easy Standard-Clear Strategy (Occasio Calva Trophy & FF Mode Opportunity)',
+    loadout: [
+      'Ultima — Ultimate Demise + Judgment Bolt',
+      'Leviathan — Diamond Dust + Tsunami',
+      'Odin — Dancing Steel + Gigaflare',
+    ],
+    steps: [
+      'Free 0-BP Boons (Circle 1): Turn on Timely Evasion, Timely Focus, and Timely Assistance immediately (last all 20 Circles for 0 BP!). Leave Timely Strikes OFF so it never wastes Zantetsuken below Lv. 5.',
+      'EP Upgrade Path: Put 2–3 ranks into Eikonic Ability Potency first, then 2–3 into Defense -> max Eikonic Ability Potency & Defense -> add 1–2 ranks of Boon Potency -> spend leftover EP on Max HP (skip Attack Potency since abilities + Tidal Torrent carry your damage).',
+      'Wave Formula: Open Wave 1 with Tsunami and Wave 2 with Ultimate Demise to clear packs instantly. On Wave 3 elites and Boss Circles (5, 10, 15, 20), keep safe distance spamming Serpent’s Cry Tidal Torrent + Diamond Dust to stagger fast, then dump Judgment Bolt + Gigaflare + Lv. 5 Zantetsuken.',
+      'Hoard BP Until Circle 15–20: Save nearly all BP across Circles 1–14. From Circle 15 onward, buy Limit Break Potency (5 BP — survives fatal hits at 1 HP and auto-triggers Limit Break regen!), then spend your remaining 65–75+ BP bank on Circle 20 (Odin) to activate every offensive/survival boon at once (do not mash Tidal Torrent nonstop into Odin’s partial blocks, and respect his one-shot Zantetsuken!).',
     ],
   },
   epPriorities: [
@@ -779,6 +993,33 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       effect: 'Post-Battle HP Recovery (5 BP, 1 Circle: +10% HP after clear) and HP Regain Potential (4 BP, 2 Circles: 40% regain + 3%/3s).',
     },
   ],
+  allBoonsCatalog: [
+    { boon: 'Near Death Resilience', type: 'Survival', duration: '1 Circle', costBp: 4, effect: 'Reduces damage taken by 40% whenever HP is below 25%.' },
+    { boon: 'HP Regain Potential', type: 'Survival', duration: '2 Circles', costBp: 4, effect: 'Raises HP Regain potential after damage to 40% and restores the Regain gauge by 3% every 3s.' },
+    { boon: 'Precision Dodge HP Regain', type: 'Survival', duration: '2 Circles', costBp: 3, effect: 'Restores at least 2% Max HP to the HP Regain gauge per Precision Dodge (scales with attack power).' },
+    { boon: 'Post-battle HP Recovery', type: 'Survival', duration: '1 Circle', costBp: 5, effect: 'Restores +10% Max HP upon clearing a Circle.' },
+    { boon: 'Limit Break Potency', type: 'Survival', duration: '1 Circle', costBp: 5, effect: 'Limit Break stat boosts +15%, LB HP regen +50%, and fatal hits leave Clive at 1 HP while auto-activating Limit Break.' },
+    { boon: 'Damage Boost', type: 'Attack', duration: '2 Circles', costBp: 4, effect: 'Increases all HP damage and Will damage dealt by +5%.' },
+    { boon: 'Counter Potency', type: 'Attack', duration: '2 Circles', costBp: 4, effect: 'Heatwave, Rook’s Gambit, Raging Fists, and Titanic Block deal +10% HP/Will damage and grant +30% score on successful counters.' },
+    { boon: 'Recast Timer Reduction', type: 'Attack', duration: '2 Circles', costBp: 5, effect: 'Reduces Eikonic Ability cooldowns by 10%.' },
+    { boon: 'Magic Burst Cooldown', type: 'Attack', duration: '2 Circles', costBp: 4, effect: 'Reduces Eikonic Ability cooldowns by 50% for 2s after landing a Magic Burst.' },
+    { boon: 'Stagger Score Bonus', type: 'Attack', duration: '2 Circles', costBp: 4, effect: 'Speeds up stagger multiplier gain, raises max stagger cap to 200%, and boosts score by +30% during stagger.' },
+    { boon: 'Precision Dodge Slowdown', type: 'Technical', duration: '2 Circles', costBp: 3, effect: 'Extends Precision Dodge time-slow by 0.3s and slows Technical Gauge decay for 5s.' },
+    { boon: 'Technical Fenrir', type: 'Technical', duration: '2 Circles', costBp: 4, effect: 'Keeps Torgal in Fenrir form all Circle and cuts Technical Gauge decay by 95% for 5s after Precision Sic.' },
+    { boon: 'Technical Combos', type: 'Technical', duration: '2 Circles', costBp: 4, effect: 'Boosts Technical Gauge charge rate by +20% for 2s after rapid multi-hit strings.' },
+    { boon: 'Aerial Attack Improvement', type: 'Technical', duration: '2 Circles', costBp: 4, effect: 'Aerial Will damage +110%, aerial Technical charge +60%, and Stomp cap raised to 6 (when Mastered).' },
+    { boon: 'Score Bonus', type: 'Score', duration: '2 Circles', costBp: 6, effect: 'Increases battle performance score by +20% (scales higher with Boon Potency).' },
+    { boon: 'Eikonic Ability Score Bonus', type: 'Score', duration: '2 Circles', costBp: 5, effect: 'Grants +30% score and -50% Technical Gauge decay for 14s after defeating a foe with an Eikonic Ability.' },
+    { boon: 'Parry Score Bonus', type: 'Score', duration: '3 Circles', costBp: 3, effect: 'Grants +30% battle performance score for 14s after a successful parry.' },
+    { boon: 'Quick Charge', type: 'Score', duration: '2 Circles', costBp: 4, effect: 'Upheaval, Windup, and Ice Age charge +20% faster; hold-button Attack/Magic charges 0.4s faster; +20% score on all above.' },
+    { boon: 'Parry Window Extension', type: 'Action', duration: '3 Circles', costBp: 3, effect: 'Highlights parry frames via target name color change and extends parry time-slow by +20%.' },
+    { boon: 'Magic Auto-charge', type: 'Action', duration: 'Permanent', costBp: 3, effect: 'Automatically charges Magic spells and holds the charge until fired (requires Charged Magic learned).' },
+    { boon: 'Berserker Ring', type: 'Action', duration: 'Permanent', costBp: 3, effect: 'Boosts attack power by +10% briefly after a Precision Dodge (inactive while Arm of Darkness, Serpent’s Cry, or Ascension is active).' },
+    { boon: 'Timely Strikes', type: 'Timely', duration: 'Permanent', costBp: 0, effect: 'Pressing Attack executes automatic ability/melee combos; lowers battle performance score (avoid with Odin Zantetsuken).' },
+    { boon: 'Timely Evasion', type: 'Timely', duration: 'Permanent', costBp: 0, effect: 'Automatically evades dodgeable attacks; lowers battle performance score (100% safe for Occasio Calva & Opportunity).' },
+    { boon: 'Timely Focus', type: 'Timely', duration: 'Permanent', costBp: 0, effect: 'Slows time right before dodgeable attacks strike; lowers battle performance score.' },
+    { boon: 'Timely Assistance', type: 'Timely', duration: 'Permanent', costBp: 0, effect: 'Torgal attacks and heals automatically without manual D-Pad inputs; lowers battle performance score.' },
+  ],
   pointFarmingRotation: [
     'Open every Circle immediately with Abyssal Tear (20s CD) so Lv. 4 Vent charges passively while you fight Wave 1.',
     'Use basic & aerial sword combos (with Technical Combos + Aerial Attack Improvement) to push the Technical Meter to 2.0×+ before spending big abilities.',
@@ -802,7 +1043,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 1,
       actionTime: '2:20',
       ffTime: '3:10',
-      keyWalls: 'Action: Goblins/Wolves/Thorns · FF: Goblins/Wolves -> Kairos Chimera Lv. 85 (Tightest S-Rank: only 5 BP!)',
+      keyWalls: 'Action (Lv. 42): W1 Goblin ×5 → W2 Wolf ×5 → W3 Thorn ×5 · FF (Lv. 85): W1 Goblin ×7 → W2 Wolf ×6 → W3 Kairos Chimera (Tightest S-Rank: only 5 BP!)',
       firstTimeReward: 'Eludium (1/4)',
       subsequentReward: 'Rhema ×1',
     },
@@ -810,7 +1051,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 2,
       actionTime: '2:30',
       ffTime: '5:10',
-      keyWalls: 'Action: Widows/Wasps/Raptors · FF: Widows/Wasps -> Gastrimargia Lv. 85 (Flan Prince)',
+      keyWalls: 'Action (Lv. 42): W1 Widow ×5 → W2 Wasp ×5 → W3 Raptor ×4 · FF (Lv. 85): W1 Widow ×6 → W2 Wasp ×5 → W3 Gastrimargia (Flan Prince)',
       firstTimeReward: 'The Will of the Creator (Proselytize)',
       subsequentReward: 'Rhema ×1',
     },
@@ -818,7 +1059,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 3,
       actionTime: '2:40',
       ffTime: '3:30',
-      keyWalls: 'Action: Scorpions -> Kairos Gigas · FF: Scorpions/Vultures -> 2× Kairos Gigas Lv. 85',
+      keyWalls: 'Action (Lv. 42): W1 Goblin ×3 + Vulture ×2 → W2 Scorpion ×5 → W3 Kairos Gigas · FF (Lv. 85): W1 Wolf ×3 + Thorn ×3 → W2 Scorpion ×4 + Vulture ×2 → W3 Kairos Gigas ×2',
       firstTimeReward: 'Radiant Levinbolt',
       subsequentReward: 'Rhema ×1',
     },
@@ -826,7 +1067,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 4,
       actionTime: '3:50',
       ffTime: '5:40',
-      keyWalls: 'Action: Wyvern -> Fool · FF: Divine Griffon Lv. 85 -> Crabs/Wasps -> Porneia Lv. 85 (Bygul)',
+      keyWalls: 'Action (Lv. 42): W1 Wyvern → W2 Crab ×3 + Wasp ×2 → W3 Fool + Thorn ×2 · FF (Lv. 85): W1 Divine Griffon → W2 Crab ×3 + Wasp ×2 → W3 Porneia (Bygul)',
       firstTimeReward: 'The Breath of the Creator (Proselytize)',
       subsequentReward: 'Rhema ×1',
     },
@@ -835,7 +1076,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       isBoss: true,
       actionTime: '4:10',
       ffTime: '4:10',
-      keyWalls: 'Boss Wall: Infernal Ifrit (solo)',
+      keyWalls: 'Boss Wall (Action & FF): W1 Infernal Ifrit (solo)',
       firstTimeReward: 'Radiant Flametongue',
       subsequentReward: 'Rhema ×6',
     },
@@ -843,7 +1084,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 6,
       actionTime: '2:30',
       ffTime: '3:10',
-      keyWalls: 'Action: Hunters/Nodes/Captains · FF: Hunters/Captains -> Kairos Giant Lv. 87',
+      keyWalls: 'Action (Lv. 44): W1 Hunter ×6 → W2 Node ×5 → W3 Captain ×6 · FF (Lv. 87): W1 Hunter ×6 → W2 Captain ×5 → W3 Kairos Giant',
       firstTimeReward: 'Eludium (2/4)',
       subsequentReward: 'Rhema ×1',
     },
@@ -851,7 +1092,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 7,
       actionTime: '2:50',
       ffTime: '5:10',
-      keyWalls: 'Action: Astrologers/Wyrms -> Elemental · FF: Astrologers/Wyrms -> Hyperephania (Severian)',
+      keyWalls: 'Action (Lv. 44): W1 Bug ×6 → W2 Astrologer ×4 + Wyrm ×2 → W3 Kairos Elemental · FF (Lv. 87): W1 Bug ×6 → W2 Astrologer ×4 + Wyrm ×2 → W3 Hyperephania (Severian)',
       firstTimeReward: 'The Will of the Creator (Voice of God)',
       subsequentReward: 'Rhema ×1',
     },
@@ -859,7 +1100,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 8,
       actionTime: '3:00',
       ffTime: '5:20',
-      keyWalls: 'Action: 2× Kairos Champions · FF: Kairos Tognvaldr -> Hunters/Nodes -> Kairos Omicron Lv. 87 + 2× Captains',
+      keyWalls: 'Action (Lv. 44): W1 Captain ×2 + Wolf ×4 → W2 Hunter ×4 + Node ×2 → W3 Champion ×2 · FF (Lv. 87): W1 Tognvaldr + Wolf ×2 → W2 Hunter ×4 + Node ×2 → W3 Kairos Omicron + Captain ×2',
       firstTimeReward: 'Radiant Icebrand',
       subsequentReward: 'Rhema ×1',
     },
@@ -867,7 +1108,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 9,
       actionTime: '4:10',
       ffTime: '4:10',
-      keyWalls: 'Action: Terminal -> Omicron · FF: Coursers/Astrologers -> Terminal -> Kairos Lancer Lv. 87 & Wivre Lv. 85',
+      keyWalls: 'Action (Lv. 44): W1 Terminal → W2 Folkstaf ×3 + Courser ×2 → W3 Omicron + Bug ×2 · FF (Lv. 87): W1 Courser ×3 + Astrologer ×2 → W2 Terminal + Bug ×2 → W3 Lancer + Wivre (Lv. 85)',
       firstTimeReward: 'The Breath of the Creator (Voice of God)',
       subsequentReward: 'Rhema ×1',
     },
@@ -876,7 +1117,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       isBoss: true,
       actionTime: '4:40',
       ffTime: '5:00',
-      keyWalls: 'Boss Wall: Warden of Wind (Garuda / Benedikta)',
+      keyWalls: 'Boss Wall (Action & FF): W1 Warden of Wind (Garuda / Benedikta)',
       firstTimeReward: 'Radiant Stormcry',
       subsequentReward: 'Rhema ×6',
     },
@@ -884,7 +1125,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 11,
       actionTime: '2:50',
       ffTime: '3:50',
-      keyWalls: 'Action: Fodders/Bombs/Creepers · FF: Fodders -> Creepers/Hexers -> Kairos Torama Lv. 91',
+      keyWalls: 'Action (Lv. 48): W1 Fodder ×6 → W2 Raptor ×3 + Kaiser Bomb ×2 → W3 Creeper ×6 · FF (Lv. 91): W1 Fodder ×6 → W2 Creeper ×4 + Hexer ×2 → W3 Kairos Torama',
       firstTimeReward: 'Eludium (3/4)',
       subsequentReward: 'Rhema ×1',
     },
@@ -892,7 +1133,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 12,
       actionTime: '3:50',
       ffTime: '4:30',
-      keyWalls: 'Action: Wivre -> 2× Master Tonberries · FF: Wivre -> Domovikhas/Domovois -> Kenodoxia Lv. 91 (Dread Comet)',
+      keyWalls: 'Action (Lv. 48): W1 Wivre → W2 Scorpion ×4 + Mesmerizer ×2 → W3 Master Tonberry ×2 · FF (Lv. 91): W1 Wivre → W2 Domovikha ×4 + Domovoi ×2 → W3 Kenodoxia (Dread Comet)',
       firstTimeReward: 'The Favor of the Creator (Dominion)',
       subsequentReward: 'Rhema ×1',
     },
@@ -900,7 +1141,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 13,
       actionTime: '5:10',
       ffTime: '4:30',
-      keyWalls: 'Action: Torama -> Warlord · FF: Mesmerizers -> Master Tonberry & Hexers -> Kairos Asterios Lv. 91 & Minotaur',
+      keyWalls: 'Action (Lv. 48): W1 Torama → W2 Domovikha ×4 + Domovoi ×2 → W3 Warlord + Fodder ×3 · FF (Lv. 91): W1 Fodder ×4 + Mesmerizer ×2 → W2 Master Tonberry + Hexer ×2 → W3 Asterios + Minotaur (Lv. 89)',
       firstTimeReward: 'Radiant Brightburn',
       subsequentReward: 'Rhema ×1',
     },
@@ -908,7 +1149,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 14,
       actionTime: '6:20',
       ffTime: '7:00',
-      keyWalls: 'Action: Chimera -> Asterios -> Ogre (Agni) · FF: Warlord -> Marshmallow + Jelly + Trifle -> Ogre Lv. 93 (Agni)',
+      keyWalls: 'Action (Lv. 48): W1 Chimera + Creeper ×3 → W2 Asterios + Eater ×3 → W3 Ogre (Agni) · FF: W1 Warlord + Creeper ×3 (Lv. 91) → W2 Marshmallow + Jelly + Trifle (Lv. 91) → W3 Ogre Lv. 93 (Agni)',
       firstTimeReward: 'The Breath of the Creator (Dominion)',
       subsequentReward: 'Rhema ×1',
     },
@@ -917,7 +1158,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       isBoss: true,
       actionTime: '5:20',
       ffTime: '4:50',
-      keyWalls: 'Boss Wall: Warden of Stone (Titan / Hugo)',
+      keyWalls: 'Boss Wall (Action & FF): W1 Warden of Stone (Titan / Hugo)',
       firstTimeReward: 'Radiant Grindstone',
       subsequentReward: 'Rhema ×6',
     },
@@ -925,7 +1166,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 16,
       actionTime: '3:00',
       ffTime: '5:00',
-      keyWalls: 'Action: Revenants/Purobolos -> Giant · FF: Revenants/Wraiths/Purobolos -> Lype Lv. 93 (Thanatos)',
+      keyWalls: 'Action (Lv. 50): W1 Revenant ×7 → W2 Wraith ×5 + Purobolos ×2 → W3 Kairos Giant · FF (Lv. 93): W1 Revenant ×7 → W2 Wraith ×5 + Purobolos ×2 → W3 Lype (Thanatos)',
       firstTimeReward: 'Eludium (4/4)',
       subsequentReward: 'Rhema ×1',
     },
@@ -933,7 +1174,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 17,
       actionTime: '4:00',
       ffTime: '3:30',
-      keyWalls: 'Action: Plague -> 2× Kairos Egis · FF: Plague -> Captains/Specters -> 2× Champions & Divine Gunnvaldr Lv. 93',
+      keyWalls: 'Action (Lv. 50): W1 Plague + Wolf ×2 → W2 Wraith ×3 + Specter ×4 → W3 Kairos Egi ×2 · FF (Lv. 93): W1 Plague → W2 Captain ×3 + Specter ×4 → W3 Champion ×2 + Divine Gunnvaldr',
       firstTimeReward: 'The Favor of the Creator (Ultimate Demise)',
       subsequentReward: 'Rhema ×1',
     },
@@ -941,7 +1182,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 18,
       actionTime: '5:30',
       ffTime: '5:00',
-      keyWalls: 'Action: Divine Panther -> Acedia (Necrophobe) · FF: Divine Panther -> Egi & Frost Bombs -> Acedia Lv. 93 (Necrophobe)',
+      keyWalls: 'Action (Lv. 50): W1 Divine Panther + Kaiser Frost Bomb ×2 → W2 Captain ×4 + Astrologer ×3 → W3 Acedia (Necrophobe) · FF (Lv. 93): W1 Divine Panther → W2 Egi + Frost Bomb ×2 → W3 Acedia (Necrophobe)',
       firstTimeReward: 'Radiant Tidestrike',
       subsequentReward: 'Rhema ×1',
     },
@@ -949,7 +1190,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       circle: 19,
       actionTime: '6:30',
       ffTime: '6:00',
-      keyWalls: 'Action: Philargyria (Prince of Death) -> Undertaker -> Kairos King · FF: Philargyria -> 2× Kairos Giants Lv. 98 -> Kairos King Lv. 100 (Behemoth King)',
+      keyWalls: 'Action (Lv. 50): W1 Philargyria (Prince of Death) → W2 Undertaker + Captain ×4 → W3 Kairos King · FF: W1 Philargyria (Lv. 93) → W2 Kairos Giant ×2 (Lv. 98) → W3 Kairos King Lv. 100 (Behemoth King)',
       firstTimeReward: 'The Breath of the Creator (Ultimate Demise)',
       subsequentReward: 'Rhema ×1',
     },
@@ -958,7 +1199,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       isBoss: true,
       actionTime: '6:10',
       ffTime: '4:40',
-      keyWalls: 'Boss Wall: Warden of Darkness (Odin / Barnabas)',
+      keyWalls: 'Boss Wall (Action & FF): W1 Warden of Darkness (Odin / Barnabas)',
       firstTimeReward: 'Radiant Everdark + Emblem of the Dark Season (+ Opportunity on FF Mode)',
       subsequentReward: 'Rhema ×6',
     },
@@ -968,7 +1209,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       isSecret: true,
       actionTime: '—',
       ffTime: 'FF All-20 S-Rank',
-      keyWalls: 'Secret FF Mode Boss: The Shadow Within (Lv. 100 Infernal Shadow)',
+      keyWalls: 'Secret FF Mode Boss: W1 The Shadow Within (Lv. 100 Infernal Shadow)',
       firstTimeReward: 'Emblem of Proof Curiosity',
       subsequentReward: '—',
     },

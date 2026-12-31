@@ -1591,9 +1591,9 @@ export function ForgeGearNgPlusView({
                 Key Trophy Guards (Supersoaker · Masterclass · Timely Rings)
               </p>
               <p>
-                • <strong>Supersoaker Mistranslation:</strong> You must{' '}
-                <strong>DEFEAT</strong> (not merely strike) 3+ enemies during one Quick Refill
-                unlimited-ammo window.
+                • <strong>Supersoaker (PS5 English mistranslation):</strong> You must{' '}
+                <strong>defeat</strong>, not just strike, at least three enemies with Tidal attacks
+                during one Quick Refill unlimited-ammo window.
               </p>
               <p>
                 • <strong>Patch 1.31 Masterclass Fix:</strong> If Masterclass fails to unlock at

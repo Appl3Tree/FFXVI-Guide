@@ -3,6 +3,19 @@ import type { SideQuestEntry } from '../types/guide';
 const PRE_TIMESKIP_NOTE =
   'Permanently expires upon completing Main Quest #26 The Crystals’ Curse (0 Renown, 0 Curiosities, and 0 Trophies lost if skipped, but required for a 100% Quest Log).';
 
+export const SIDE_QUEST_FF_REWARD_RULES = {
+  ffModeConversions: [
+    'EXP ×400 (except Blacksmith’s Blues IV & Even Weirder Science, which scale at EXP ×300).',
+    'AP ×2, Gil ×2, and common crafting materials ×2 (Curiosities, Key Items, Weapons, Accessories, and rare materials stay 1×).',
+    'Meteorite → Flawless Meteorite; Silver Penning → Gold Penning; Gil Bug → Empty Shard.',
+    'Black Blood → Amber (EXCEPT The Root of the Problem & Weird Science → Empty Shard).',
+    'Goblin Coin → Fallen Enigma (EXCEPT Please Sir, Can I Have Some Morbol & Even Weirder Science → Amber).',
+    'Blacksmith’s Blues IV awards Ragnarok Reforged directly in place of Base Ragnarok.',
+  ],
+  patch131ApBuffNote:
+    'Patch 1.31 increased AP on selected quests. For early AP, clear Food for Thought (50 AP), Make Do and Mend (100 AP), and Moving Heaven and Earth (110 AP) before the timeskip. Later examples include Rekindling the Flame (750 AP) and Lines in the Sand (850 AP). Quest cards show the updated base rewards.',
+};
+
 export const SIDE_QUESTS: SideQuestEntry[] = [
   // =========================================================================
   // ALL 18 PRE-TIMESKIP EXPIRING SIDE QUESTS (sq-01 .. sq-18)
@@ -346,7 +359,7 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     giver: 'Hortense, Keeper of the Stores',
     unlockGate: 'Main Quest #37 After the Storm',
     objectives: 'Deliver the Handwritten Receipt to the Draper in Northreach → Visit the Traveling Trader in Glorieuse → Defeat the Killer → Receive the Bundle of Cloth from the Draper back in Northreach → Deliver the Bundle of Cloth to Hortense, Keeper of the Stores',
-    rewards: '350 EXP, 500 AP, 800 Gil, 15 Renown, Steelsilk ×50; chooses fabric for the endgame Handkerchief (Linen, Silken, or Velvet) and leads into Priceless',
+    rewards: '350 EXP, 500 AP, 800 Gil, 15 Renown, Steelsilk ×50; chooses the cosmetic fabric for Jill’s endgame Handkerchief (Linen, Silken, or Velvet — NOT required for Priceless or either DLC)',
     tags: ['base'],
   },
   {
@@ -476,7 +489,7 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     realm: 'The Hideaway',
     location: 'The Hideaway (Clive’s Reading Table → Hawk’s Cry Cliff & Royal Meadows)',
     giver: 'Reading Table Missive (‘Concern for Jill’)',
-    unlockGate: 'Main Quest #67 Back to Their Origin (requires Cut from the Cloth + Where There’s a Will + reading ‘Concern for Jill’)',
+    unlockGate: 'Main Quest #67 Back to Their Origin (requires Where There’s a Will + reading ‘Concern for Jill’ — Cut from the Cloth is NOT required)',
     objectives: 'Read ‘Concern for Jill’ at the Reading Table → visit Mann’s Hill in Hawk’s Cry Cliff → speak with Frederica in The Hideaway → defeat the Worgens, Dragonets, and Olliepheist Bull in Royal Meadows → return to Jill in The Hideaway',
     rewards: '7,200 EXP, 40 Renown, Snow Daisy Garland Curiosity, Shiva’s Kiss (Diamond Dust CD -7.5s); MANDATORY prerequisite for both Echoes of the Fallen and The Rising Tide!',
     curiosityReward: 'Snow Daisy Garland',
