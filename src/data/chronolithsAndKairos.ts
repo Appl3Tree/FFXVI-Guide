@@ -896,7 +896,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
       'Circles 1–5 are the hardest S-Ranks in Final Fantasy Mode: you start Circle 1 with only 5 BP while Score Bonus costs 6 BP, and you have no Boon Potency upgrades yet.',
     steps: [
       'Circle 1 First Buy: Spend 4 BP on Technical Combos (you cannot afford the 6-BP Score Bonus yet).',
-      'Circle 1: Build long combos across all three waves and finish in under 3:10. Aim for about 2.5–3.0 million points before the 1.5× Lv. 3 Time Bonus and about 4 million or more after it. These are tested targets, not exact S-Rank cutoffs.',
+      'Circle 1: Build long combos across all three waves and finish in under 3:10. Aim for roughly 2.5–3.0 million raw points before the 1.5× Lv. 3 Time Bonus—around 4 million total is a safe target, though S Ranks can trigger slightly lower (around 3.8–3.9 million total). These are safe targets, not exact S-Rank cutoffs.',
       'Circle 2 Onward: Buy Score Bonus (6 BP), Aerial Attack Improvement (4 BP), and Technical Combos (4 BP) together, and keep all 3 running by rebuying them every 2 Circles.',
     ],
   },
@@ -1232,7 +1232,7 @@ export const KAIROS_GATE_GUIDE: KairosGateGuide = {
   ],
   epAndBpStrategy: [
     'Standard Clear (Occasio Calva Trophy / Opportunity): Prioritize Eikonic Ability Potency and Attack Potency with EP, plus Damage Boost (4 BP), Stagger Score Bonus (4 BP), Recast Timer Reduction (5 BP), Limit Break Potency (5 BP), and Post-Battle HP Recovery (5 BP). Use Cross Swell -> Ignition + Lightning Rod -> Dancing Steel -> Lv. 5 Zantetsuken to melt waves fast.',
-    'All-S-Rank Final Fantasy Mode Run (Circle 21): Circle 1 starts with only 5 BP (Score Bonus costs 6 BP) — buy Technical Combos (4 BP) on Circle 1 and aim for ~2.5M–3.0M raw points (~4.0M+ after the 1.5× Lv. 3 Time Bonus). Do NOT buy Attack or Ability Potency early because killing enemies too quickly starves your Technical Gauge. Max Boon Potency (Rank 2, 4,500 EP) and Boon Duration (Rank 1, 1,000 EP) first, then Max HP and Defense.',
+    'All-S-Rank Final Fantasy Mode Run (Circle 21): Circle 1 starts with only 5 BP (Score Bonus costs 6 BP) — buy Technical Combos (4 BP) on Circle 1 and aim for ~2.5M–3.0M raw points (~4.0M+ total after the 1.5× Lv. 3 Time Bonus is a safe target, though ~3.8M–3.9M totals can also earn S). Do NOT buy Attack or Ability Potency early because killing enemies too quickly starves your Technical Gauge. Max Boon Potency (Rank 2, 4,500 EP) and Boon Duration (Rank 1, 1,000 EP) first, then Max HP and Defense.',
     'From Circle 2 onward, keep Score Bonus (6 BP), Technical Combos (4 BP), and Aerial Attack Improvement (4 BP) active permanently (repurchase every 2 Circles), spending spare BP on Stagger Score Bonus (4 BP, 200% stagger cap!) -> Eikonic Ability Score Bonus (5 BP) -> Technical Fenrir (4 BP) -> Magic Burst Cooldown (4 BP).',
     'Build the Technical Multiplier to 2.0×–3.0× with basic aerial combos, Abyssal Tear (Lv. 4 Vent), Aerial Blast, Thunderstorm, Deluge, and Satellite before unleashing big finishers; finish inside Target Time for the 1.5× Lv. 3 Time Bonus (+3 BP).',
   ],

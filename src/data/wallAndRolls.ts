@@ -651,9 +651,9 @@ export const ORCHESTRION_ROLLS: OrchestrionRollEntry[] = [
     title: 'Betrayal',
     releaseGroup: 'Base Game Launch',
     acquisitionType: 'Merchant',
-    price: '20,000 Gil (reported; some guides list 40,000)',
+    price: '20,000 Gil',
     location: 'Boklad Markets (Merchant)',
-    unlockCondition: 'Buy it from #48 Onward. Bring 40,000 Gil if you want to cover either reported price.',
+    unlockCondition: 'Buy it from #48 Onward.',
     tags: ['base'],
   },
   {

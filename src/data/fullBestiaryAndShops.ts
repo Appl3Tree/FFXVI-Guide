@@ -1021,7 +1021,7 @@ export const VALISTHEA_SHOPS: ShopEntry[] = [
       { item: "Meteorite", type: "Materials", cost: "1,000 Gil", available: "Onward" },
       { item: "Desert Rose", type: "Materials", cost: "40 Gil", available: "Onward" },
       { item: "Clutchmine", type: "Materials", cost: "50 Gil", available: "Brotherhood" },
-      { item: "Betrayal Orchestrion Roll", type: "Curiosities", cost: "20,000 Gil (reported; some guides list 40,000)", available: "Onward" },
+      { item: "Betrayal Orchestrion Roll", type: "Curiosities", cost: "20,000 Gil", available: "Onward" },
       { item: "O'er Shifting Sands Lie Orchestrion Roll", type: "Curiosities", cost: "25,000 Gil", available: "Onward [*1]" },
       { item: "Potion", type: "Consumables", cost: "200 Gil", available: "Onward" },
       { item: "High Potion", type: "Consumables", cost: "400 Gil", available: "Onward" },
