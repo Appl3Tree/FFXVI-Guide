@@ -579,10 +579,10 @@ export default function App() {
             gold/crimson sword-point underline + glowing amber-gold medallion.
            ================================================================= */}
         <div className="xvi-open-nav-bar hidden lg:block">
-          <div className="mx-auto max-w-7xl px-4 xl:px-5">
+          <div className="mx-auto max-w-7xl px-2.5 xl:px-5">
             <nav
               aria-label="Guide sections"
-              className="flex min-w-0 items-stretch justify-between gap-0.5 xl:gap-1"
+              className="flex min-w-0 max-w-full items-stretch justify-between gap-0.5 overflow-x-auto xl:gap-1"
             >
               {NAV_TABS.map((tab) => {
                 const selected = activeView === tab.id;
@@ -593,7 +593,7 @@ export default function App() {
                     type="button"
                     aria-current={selected ? 'page' : undefined}
                     onClick={() => handleSelectView(tab.id)}
-                    className={`xvi-open-nav-tab xvi-touch-target inline-flex shrink-0 items-center justify-center gap-1.5 px-2 py-2.5 font-crest text-[11px] font-bold uppercase tracking-[0.06em] xl:px-3 xl:tracking-[0.07em] ${
+                    className={`xvi-open-nav-tab xvi-touch-target inline-flex shrink-0 items-center justify-center gap-1 px-1.5 py-2.5 font-crest text-[10.5px] font-bold uppercase tracking-[0.03em] xl:gap-1.5 xl:px-3 xl:text-[11px] xl:tracking-[0.07em] ${
                       selected ? 'xvi-open-nav-tab-active' : ''
                     }`}
                   >
