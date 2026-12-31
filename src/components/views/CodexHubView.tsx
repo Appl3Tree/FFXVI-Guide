@@ -134,12 +134,6 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
     view: ActiveView;
   }[] = [
     {
-      label: `Overall (${playstyleLabel})`,
-      value: `${summary.overallPercent}%`,
-      note: `${summary.overallDone} / ${summary.overallTotal}`,
-      view: 'story',
-    },
-    {
       label: 'Walkthrough Steps',
       value: `${summary.storyDone} / ${summary.storyTotal}`,
       note:
@@ -232,15 +226,13 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
           and the Pre-Drake's-Head Point of No Return alert (AHEAD of stats).
          ================================================================= */}
       <section
-        aria-label="Final Fantasy XVI Title Banner and Reading Position"
+        aria-label="Route, cutoff, and progress"
         className="space-y-5"
       >
         <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-          {/* Open Unboxed Title-Screen Emblem + Overlapping Wordmark */}
           <ValistheaTitleLockup />
 
-          {/* Asymmetric Active-Time-Lore Play-Along Dispatch (Unboxed, ruled only) */}
-          <div className="space-y-3.5 border-t border-[var(--folio-inner-rule)] pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="xvi-grimoire xvi-grimoire-hero min-w-0 space-y-3.5 p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="xvi-section-ribbon font-crest text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--text-primary)]">
                 <span aria-hidden="true" className="text-[var(--accent-ember-strong)]">
@@ -258,10 +250,10 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
             <div className="space-y-1">
               <p className="font-crest text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]">
                 {resumeTarget.mode === 'begin'
-                  ? 'Start the Chronicle'
+                  ? 'Start Your Route'
                   : resumeTarget.mode === 'bookmark'
-                    ? `Bookmarked Reading Position · Step ${resumeTarget.stepIndex} of ${resumeTarget.meta.stepCount}`
-                    : `Continue Your Playthrough · Step ${resumeTarget.stepIndex} of ${resumeTarget.meta.stepCount}`}
+                    ? `Bookmarked Route · Step ${resumeTarget.stepIndex} of ${resumeTarget.meta.stepCount}`
+                    : `Resume Route · Step ${resumeTarget.stepIndex} of ${resumeTarget.meta.stepCount}`}
               </p>
               <h2 className="font-crest text-xl font-bold leading-snug tracking-[0.04em] text-[var(--text-primary)] sm:text-2xl">
                 <SpoilerRevealTitle
@@ -280,7 +272,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
               <button
                 type="button"
                 onClick={() => onOpenStory(resumeTarget.act, resumeTarget.stepId)}
-                className="xvi-menu-beam-active xvi-touch-target inline-flex items-center gap-2 rounded-[2px] border px-5 py-2.5 font-crest text-xs font-bold uppercase tracking-[0.09em] transition-all hover:brightness-110"
+                className="xvi-seal-cta xvi-touch-target inline-flex items-center gap-2 px-4 py-2.5 text-xs"
               >
                 <ActiveTimeLoreTomeIcon className="h-4 w-4 shrink-0" />
                 <span>
@@ -299,62 +291,15 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 <span>Bestiary &amp; Eikons</span>
               </button>
             </div>
-
-            {/* 8 Eikon Medallion Heraldic Frieze */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--folio-inner-rule)] pt-3">
-              <div
-                aria-label="Eight Eikonic Trials of Valisthea"
-                className="flex flex-wrap items-center gap-1"
-              >
-                {CORE_EIGHT_EIKONS.map((eikon) => (
-                  <EikonSigilMedallion
-                    key={eikon.id}
-                    eikon={eikon.name}
-                    spoilerMasked={spoilerSafe && eikon.isDlc}
-                    size={26}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigateView('trials')}
-                className="xvi-touch-target inline-flex items-center gap-1.5 px-2 py-1 font-crest text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--accent-gold-strong)] hover:text-[var(--text-primary)]"
-              >
-                <ChronolithObeliskIcon className="h-3.5 w-3.5" />
-                <span>8 Chronoliths →</span>
-              </button>
-            </div>
           </div>
         </div>
 
         <div aria-hidden="true" className="xvi-open-horizon-rule" />
 
-        {/* Playstyle Mode Bar — Native Valisthean 3-Way Playstyle Selector */}
-        <section
-          aria-label="Playstyle Mode Selection"
-          className="xvi-grimoire p-4 sm:px-5"
-        >
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <p className="inline-flex items-center gap-2 font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]">
-              <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
-              <span>Playstyle Mode · Active Completion Target</span>
-            </p>
-            <span className="xvi-badge-gold xvi-num px-2 py-0.5 text-xs font-bold">
-              {playstyleLabel}: {summary.overallPercent}% ({summary.overallDone}/
-              {summary.overallTotal})
-            </span>
-          </div>
-          <PlaystyleSelector
-            value={playstyle}
-            onChange={setPlaystyle}
-            showDescription
-          />
-        </section>
-
-        {/* Pre-Drake's-Head Point of No Return Alert — Positioned strictly AHEAD of stats */}
+        {/* Pre-Drake's-Head Point of No Return Alert — Positioned right after Resume Route */}
         <aside
           aria-label="Pre-Drake's-Head Point of No Return Warning"
-          className="callout-ember grid gap-4 p-4 sm:px-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center"
+          className="callout-ember xvi-grimoire-cutoff grid gap-4 p-4 sm:px-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center"
         >
           <div className="flex items-start gap-3">
             <WaxSealAlertIcon className="mt-0.5 h-6 w-6 shrink-0 text-[var(--accent-ember-strong)]" />
@@ -398,7 +343,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                 onClick={() => onOpenStory(2, 'act2-07')}
                 className="xvi-btn-active xvi-touch-target inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold"
               >
-                <span>Open #26 Cutoff Audit</span>
+                <span>Review Cutoff Checklist</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <button
@@ -411,13 +356,102 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
             </div>
           </div>
         </aside>
+
+        <section className="xvi-grimoire p-4 sm:px-5" aria-labelledby="hub-ledger-heading">
+          <div className="xvi-rubric-divider mb-3 flex flex-wrap items-center justify-between gap-2 pb-2">
+            <h2
+              id="hub-ledger-heading"
+              className="inline-flex items-center gap-2 font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]"
+            >
+              <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
+              <span>Codex Progress · {playstyleLabel}</span>
+            </h2>
+            <span className="xvi-num text-sm text-[var(--text-primary)]">
+              {summary.overallPercent}% ({summary.overallDone} / {summary.overallTotal})
+            </span>
+          </div>
+          <IlluminatedProgressRule
+            value={summary.overallDone}
+            max={summary.overallTotal}
+            ariaLabel={`Overall guide completion: ${summary.overallPercent} percent`}
+            className="mb-3"
+          />
+          <details className="xvi-disclosure">
+            <summary className="flex items-center justify-between gap-2 px-3 py-2 text-xs font-semibold text-[var(--text-secondary)]">
+              <span>Progress by Category</span>
+              <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+            </summary>
+            <ul className="grid divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 text-xs sm:grid-cols-2 sm:gap-x-4 sm:divide-y-0">
+              {ledgerRows.map((row) => (
+                <li key={row.label} className="sm:border-b sm:border-[var(--border-subtle)]">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateView(row.view)}
+                    className="xvi-touch-target flex w-full items-center justify-between gap-2 rounded-[2px] px-1.5 py-2 text-left transition-colors hover:bg-[var(--bg-elevated)]"
+                  >
+                    <span className="min-w-0 font-medium text-[var(--text-secondary)]">
+                      {row.label}
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <span className="xvi-num text-xs text-[var(--text-primary)]">
+                        {row.value}
+                      </span>
+                      {row.note && (
+                        <span className="block text-[11px] text-[var(--text-muted)]">
+                          {row.note}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+
+        <section className="xvi-grimoire p-4 sm:px-5" aria-labelledby="hub-playstyle-heading">
+          <h2
+            id="hub-playstyle-heading"
+            className="mb-2.5 inline-flex items-center gap-2 font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]"
+          >
+            <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
+            <span>Playstyle</span>
+          </h2>
+          <PlaystyleSelector value={playstyle} onChange={setPlaystyle} showDescription />
+        </section>
       </section>
 
-      {/* =================================================================
-          TWO-COLUMN BOUND FIELD GUIDE SPREAD
-          Left Folio: Seven-Act Chronicle Index + Tabbed Field Primer + Flow SVG
-          Right Marginalia: Codex Ledger Table + Platform + Cutoff Watchlist + Notes
-         ================================================================= */}
+      <details className="xvi-disclosure">
+        <summary className="flex items-center justify-between gap-2 px-4 py-2 font-crest text-xs font-bold tracking-wide text-[var(--text-secondary)]">
+          <span className="inline-flex items-center gap-2">
+            <ChronolithObeliskIcon className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
+            <span>{CORE_EIGHT_EIKONS.length} Chronoliths / Eikon Trials</span>
+          </span>
+          <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+        </summary>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]">
+            {CORE_EIGHT_EIKONS.map((eikon) => {
+              const masked = spoilerSafe && eikon.isDlc;
+              return (
+                <li key={eikon.id} className="inline-flex items-center gap-1.5">
+                  <EikonSigilMedallion eikon={eikon.name} spoilerMasked={masked} size={26} />
+                  <span>{masked ? 'DLC Trial' : eikon.name}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <button
+            type="button"
+            onClick={() => onNavigateView('trials')}
+            className="xvi-btn-ghost xvi-touch-target inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold"
+          >
+            <span>Open Trials</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </details>
+
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
         {/* MAIN READING FOLIO */}
         <div className="min-w-0 space-y-6">
@@ -456,17 +490,17 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
                             {meta.questSpan}
                           </span>
                           {meta.hasCutoff && (
-                            <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            <span className="xvi-badge-ember rounded-[2px] px-1.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
                               {meta.act === 2 ? 'Point of No Return' : 'Trap Guard'}
                             </span>
                           )}
                           {!inPlaystyle && (
-                            <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            <span className="xvi-badge-neutral rounded-[2px] px-1.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
                               Optional in {playstyleLabel}
                             </span>
                           )}
                           {isCurrent && (
-                            <span className="xvi-badge-aether rounded-[2px] px-1.5 py-0.5 font-crest text-[10px] font-bold uppercase tracking-wider">
+                            <span className="xvi-badge-aether rounded-[2px] px-1.5 py-0.5 font-crest text-[11px] font-bold uppercase tracking-wider">
                               Active
                             </span>
                           )}
@@ -590,12 +624,12 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
             </div>
           </section>
 
-          {/* Collapsible Progression & Cutoff Schematic SVG */}
+          {/* Collapsible Progression & Cutoff Map */}
           <details className="xvi-disclosure">
             <summary className="flex items-center justify-between gap-3 px-4 py-3 font-crest text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
               <span className="inline-flex items-center gap-2">
                 <ValistheaCompassIcon className="h-4 w-4 shrink-0" />
-                <span>Valisthea Timeskip, DLC Unlock &amp; NG+ Flow Schematic</span>
+                <span>Valisthea Timeskip, DLC Unlock &amp; NG+ Progression Map</span>
               </span>
               <ChevronDown className="xvi-chevron h-4 w-4 shrink-0" aria-hidden="true" />
             </summary>
@@ -606,54 +640,7 @@ export function CodexHubView({ onNavigateView, onOpenStory }: CodexHubViewProps)
         </div>
 
         {/* RIGHT INKED MARGINALIA SPINE */}
-        <aside aria-label="Codex Ledger, Platform, and Watchlist" className="min-w-0 space-y-5">
-          {/* Codex Ledger (compact ruled table — zero duplicate stat grids!) */}
-          <section className="xvi-grimoire p-4" aria-labelledby="hub-ledger-heading">
-            <div className="xvi-rubric-divider mb-3 flex items-center justify-between pb-2">
-              <h2
-                id="hub-ledger-heading"
-                className="inline-flex items-center gap-1.5 font-crest text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]"
-              >
-                <ValistheaKnotGlyph className="h-3.5 w-6 shrink-0" />
-                <span>Codex Ledger</span>
-              </h2>
-              <span className="xvi-num text-sm text-[var(--text-primary)]">
-                {summary.overallPercent}%
-              </span>
-            </div>
-            <IlluminatedProgressRule
-              value={summary.overallDone}
-              max={summary.overallTotal}
-              ariaLabel={`Overall guide completion: ${summary.overallPercent} percent`}
-              className="mb-3"
-            />
-            <ul className="divide-y divide-[var(--border-subtle)] text-xs">
-              {ledgerRows.map((row) => (
-                <li key={row.label}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateView(row.view)}
-                    className="xvi-touch-target flex w-full items-center justify-between gap-2 rounded-[2px] px-1.5 py-2 text-left transition-colors hover:bg-[var(--bg-elevated)]"
-                  >
-                    <span className="min-w-0 font-medium text-[var(--text-secondary)]">
-                      {row.label}
-                    </span>
-                    <span className="shrink-0 text-right">
-                      <span className="xvi-num text-[12px] text-[var(--text-primary)]">
-                        {row.value}
-                      </span>
-                      {row.note && (
-                        <span className="block text-[11px] text-[var(--text-muted)]">
-                          {row.note}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-
+        <aside aria-label="Platform, Watchlist, and Notes" className="min-w-0 space-y-5">
           {/* Platform Edition Selector */}
           <fieldset className="xvi-grimoire p-4">
             <legend className="px-1 font-crest text-xs font-bold uppercase tracking-[0.12em] text-[var(--accent-gold-strong)]">

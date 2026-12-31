@@ -202,7 +202,7 @@ export const STORY_ACT_META: StoryActMeta[] = [
     safeTitle: 'Act I — The Branded Bearer & Drake’s Head',
     realTitle: 'Act I — Benedikta, Phoenix Gate Truth & Drake’s Head',
     realms: 'Old Hideaway, Rosaria & Sanbreque',
-    questSpan: 'Main Quests #7–#26 (PONR!)',
+    questSpan: 'Main Quests #7–#26 (Cutoff)',
     summary:
       'Claim Garuda and Limit Break, collect early chest Orchestrion Rolls, sweep ALL 18 permanently expiring Pre-Timeskip Side Quests before #26 The Crystals’ Curse, and shatter Drake’s Head.',
     cutoffWarning:

@@ -464,13 +464,15 @@ export default function App() {
 
           {/* Compact Reachable Masthead Controls (all >= 44px touch targets) */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <div className="hidden xl:block">
-              <PlaystyleSelector
-                value={playstyle}
-                onChange={setPlaystyle}
-                compact
-              />
-            </div>
+            {activeView !== 'hub' && (
+              <div className="hidden xl:block">
+                <PlaystyleSelector
+                  value={playstyle}
+                  onChange={setPlaystyle}
+                  compact
+                />
+              </div>
+            )}
 
             <button
               type="button"
@@ -480,7 +482,7 @@ export default function App() {
             >
               <Search className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded-[1px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] lg:inline">
+              <kbd className="hidden rounded-[1px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] lg:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -591,7 +593,7 @@ export default function App() {
                     type="button"
                     aria-current={selected ? 'page' : undefined}
                     onClick={() => handleSelectView(tab.id)}
-                    className={`xvi-open-nav-tab xvi-touch-target inline-flex shrink-0 items-center justify-center gap-1.5 px-2 py-2.5 font-crest text-[10.5px] font-bold uppercase tracking-[0.06em] xl:px-3 xl:text-[11px] xl:tracking-[0.07em] ${
+                    className={`xvi-open-nav-tab xvi-touch-target inline-flex shrink-0 items-center justify-center gap-1.5 px-2 py-2.5 font-crest text-[11px] font-bold uppercase tracking-[0.06em] xl:px-3 xl:tracking-[0.07em] ${
                       selected ? 'xvi-open-nav-tab-active' : ''
                     }`}
                   >
@@ -619,15 +621,21 @@ export default function App() {
             <div className="flex min-w-0 items-center gap-2">
               <a
                 href="https://appl3tree.github.io/FF-Guides/"
-                className="xvi-hub-link inline-flex min-h-11 shrink-0 px-2.5 text-[10px] sm:hidden"
+                className="xvi-hub-link inline-flex min-h-11 shrink-0 px-2.5 text-[11px] sm:hidden"
               >
                 <span aria-hidden="true">←</span>{' '}
                 <span>All Guides</span>
               </a>
               <span className="truncate font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                <span className="hidden sm:inline">{activeTabMeta.label} · </span>
-                <span>{playstyleShortLabel} </span>
-                <span className="xvi-num">{summary.overallPercent}%</span>
+                {activeView === 'hub' ? (
+                  activeTabMeta.label
+                ) : (
+                  <>
+                    <span className="hidden sm:inline">{activeTabMeta.label} · </span>
+                    <span>{playstyleShortLabel} </span>
+                    <span className="xvi-num">{summary.overallPercent}%</span>
+                  </>
+                )}
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -815,7 +823,7 @@ export default function App() {
 
             <div className="space-y-3 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs">
               <div className="space-y-1.5">
-                <p className="font-crest text-[10px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                <p className="font-crest text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                   Playstyle Mode
                 </p>
                 <PlaystyleSelector

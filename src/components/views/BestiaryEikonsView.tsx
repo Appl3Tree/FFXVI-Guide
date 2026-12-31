@@ -415,7 +415,7 @@ export function BestiaryEikonsView({
                   onToggleScope={toggleScope}
                   onResetScopes={() => updatePreferences({ activeScopes: [...ALL_SCOPES] })}
                   compact
-                  caption="Combat dossiers and boss tells are never hidden by scope filters — matching-scope foes are prioritized first."
+                  caption="Combat guides and boss tells are never hidden by scope filters — matching-scope foes are prioritized first."
                 />
               </div>
             </div>
@@ -440,13 +440,13 @@ export function BestiaryEikonsView({
             </section>
 
             <p className="text-xs text-[var(--text-muted)]">
-              Showing {filteredEnemies.length} of {COMBAT_ENEMIES.length} combat dossiers (open by
+              Showing {filteredEnemies.length} of {COMBAT_ENEMIES.length} combat entries (open by
               default)
             </p>
 
             {filteredEnemies.length === 0 ? (
               <div className="xvi-grimoire p-6 text-center text-sm text-[var(--text-secondary)]">
-                No combat dossiers match your current filters.
+                No combat entries match your current filters.
               </div>
             ) : (
               <div className="space-y-3">

@@ -563,12 +563,12 @@ export function StoryWalkthroughView({
                             </span>{' '}
                             {act.shortLabel}
                             {act.act === 2 && (
-                              <span className="ml-1.5 font-crest text-[10px] font-bold text-[var(--accent-ember-strong)]">
-                                PONR
+                              <span className="ml-1.5 font-crest text-[11px] font-bold text-[var(--accent-ember-strong)]">
+                                Cutoff
                               </span>
                             )}
                             {!isActInPlaystyle(act.act, playstyle) && (
-                              <span className="ml-1 font-crest text-[9px] font-semibold uppercase text-[var(--text-muted)]">
+                              <span className="ml-1 font-crest text-[11px] font-semibold uppercase text-[var(--text-muted)]">
                                 · Opt
                               </span>
                             )}
@@ -1082,7 +1082,9 @@ export function StoryWalkthroughView({
                   id={step.id}
                   tabIndex={-1}
                   className={`xvi-grimoire p-4 sm:p-5 ${
-                    step.kind === 'cutoff' ? 'border-[var(--accent-ember-strong)]' : ''
+                    step.kind === 'cutoff'
+                      ? 'xvi-grimoire-cutoff border-[var(--accent-ember-strong)]'
+                      : ''
                   } ${highlightedAnchorId === step.id ? 'xvi-target-highlight' : ''}`}
                 >
                   {/* Step Header */}

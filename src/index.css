@@ -120,37 +120,37 @@
   --emblem-crystal-mid: #9a7ad9;
   --emblem-crystal-edge: #5b21b6;
 
-  /* 8 Core Eikon Medallions + Ifrit & Ultima (Parchment Light) */
-  --eikon-phoenix-bg: #fae2de;
-  --eikon-phoenix-rim: #b45309;
-  --eikon-phoenix-ink: #991b1b;
-  --eikon-garuda-bg: #d8f0e4;
-  --eikon-garuda-rim: #0f766e;
-  --eikon-garuda-ink: #065f46;
-  --eikon-ramuh-bg: #ebe3fa;
-  --eikon-ramuh-rim: #7c3aed;
-  --eikon-ramuh-ink: #5b21b6;
-  --eikon-titan-bg: #f6e7c8;
-  --eikon-titan-rim: #a16207;
-  --eikon-titan-ink: #78350f;
-  --eikon-bahamut-bg: #fcf3d4;
-  --eikon-bahamut-rim: #b48224;
-  --eikon-bahamut-ink: #6e470e;
-  --eikon-shiva-bg: #dceef9;
-  --eikon-shiva-rim: #0284c7;
-  --eikon-shiva-ink: #0c4a6e;
-  --eikon-odin-bg: #e2e2ee;
-  --eikon-odin-rim: #4338ca;
-  --eikon-odin-ink: #312e81;
-  --eikon-leviathan-bg: #d6f1f4;
-  --eikon-leviathan-rim: #0e7490;
-  --eikon-leviathan-ink: #115e59;
-  --eikon-ifrit-bg: #f8dcd8;
-  --eikon-ifrit-rim: #b91c1c;
-  --eikon-ifrit-ink: #7f1d1d;
-  --eikon-ultima-bg: #efe7fb;
-  --eikon-ultima-rim: #6d28d9;
-  --eikon-ultima-ink: #4c1d95;
+  /* 8 Core Eikon Medallions + Ifrit & Ultima — Muted Mineral Pigments (Parchment Light) */
+  --eikon-phoenix-bg: #f3e4dd;
+  --eikon-phoenix-rim: #9a5534;
+  --eikon-phoenix-ink: #7c241f;
+  --eikon-garuda-bg: #e3ece5;
+  --eikon-garuda-rim: #4f7363;
+  --eikon-garuda-ink: #274c3d;
+  --eikon-ramuh-bg: #ebe6f0;
+  --eikon-ramuh-rim: #6b5888;
+  --eikon-ramuh-ink: #473268;
+  --eikon-titan-bg: #f1e8d6;
+  --eikon-titan-rim: #8e6c38;
+  --eikon-titan-ink: #5c4018;
+  --eikon-bahamut-bg: #f5eedb;
+  --eikon-bahamut-rim: #9b7d3e;
+  --eikon-bahamut-ink: #5f4514;
+  --eikon-shiva-bg: #e4ecf0;
+  --eikon-shiva-rim: #4d7085;
+  --eikon-shiva-ink: #24455a;
+  --eikon-odin-bg: #e6e5ec;
+  --eikon-odin-rim: #595676;
+  --eikon-odin-ink: #34314f;
+  --eikon-leviathan-bg: #e2ecec;
+  --eikon-leviathan-rim: #477176;
+  --eikon-leviathan-ink: #224a4f;
+  --eikon-ifrit-bg: #f2e1dc;
+  --eikon-ifrit-rim: #963932;
+  --eikon-ifrit-ink: #6e1e1a;
+  --eikon-ultima-bg: #ece7f2;
+  --eikon-ultima-rim: #6d588a;
+  --eikon-ultima-ink: #453063;
 
   --scrim: rgba(22, 16, 11, 0.74);
   --xvi-header-height: 118px;
@@ -258,37 +258,37 @@
   --emblem-crystal-mid: #b79cff;
   --emblem-crystal-edge: #7c3aed;
 
-  /* 8 Core Eikon Medallions + Ifrit & Ultima (Obsidian Dark) */
-  --eikon-phoenix-bg: #341310;
-  --eikon-phoenix-rim: #dc2626;
-  --eikon-phoenix-ink: #f7b267;
-  --eikon-garuda-bg: #0f2920;
-  --eikon-garuda-rim: #10b981;
-  --eikon-garuda-ink: #5eead4;
-  --eikon-ramuh-bg: #211534;
-  --eikon-ramuh-rim: #8b5cf6;
-  --eikon-ramuh-ink: #d8b4fe;
-  --eikon-titan-bg: #2c1f10;
-  --eikon-titan-rim: #b45309;
-  --eikon-titan-ink: #f5c26b;
-  --eikon-bahamut-bg: #2e2512;
-  --eikon-bahamut-rim: #e2b659;
-  --eikon-bahamut-ink: #fef08a;
-  --eikon-shiva-bg: #0f2433;
-  --eikon-shiva-rim: #38bdf8;
-  --eikon-shiva-ink: #bae6fd;
-  --eikon-odin-bg: #1b1a2d;
-  --eikon-odin-rim: #818cf8;
-  --eikon-odin-ink: #c7d2fe;
-  --eikon-leviathan-bg: #0c2830;
-  --eikon-leviathan-rim: #06b6d4;
-  --eikon-leviathan-ink: #67e8f9;
-  --eikon-ifrit-bg: #2b100e;
-  --eikon-ifrit-rim: #ef4444;
-  --eikon-ifrit-ink: #fca5a5;
-  --eikon-ultima-bg: #231538;
-  --eikon-ultima-rim: #a78bfa;
-  --eikon-ultima-ink: #e9d5ff;
+  /* 8 Core Eikon Medallions + Ifrit & Ultima — Muted Heraldic Enamel (Obsidian Dark) */
+  --eikon-phoenix-bg: #261814;
+  --eikon-phoenix-rim: #a6553b;
+  --eikon-phoenix-ink: #e0b083;
+  --eikon-garuda-bg: #16221d;
+  --eikon-garuda-rim: #528270;
+  --eikon-garuda-ink: #9cc4b3;
+  --eikon-ramuh-bg: #1d1926;
+  --eikon-ramuh-rim: #7d6aa1;
+  --eikon-ramuh-ink: #c5b6e0;
+  --eikon-titan-bg: #231c14;
+  --eikon-titan-rim: #967242;
+  --eikon-titan-ink: #d9bb89;
+  --eikon-bahamut-bg: #241f15;
+  --eikon-bahamut-rim: #ad8d4c;
+  --eikon-bahamut-ink: #e6cf98;
+  --eikon-shiva-bg: #162027;
+  --eikon-shiva-rim: #597e96;
+  --eikon-shiva-ink: #adc7d8;
+  --eikon-odin-bg: #1a1a24;
+  --eikon-odin-rim: #6d6a91;
+  --eikon-odin-ink: #bbb8d6;
+  --eikon-leviathan-bg: #152124;
+  --eikon-leviathan-rim: #4f7e85;
+  --eikon-leviathan-ink: #9ec4ca;
+  --eikon-ifrit-bg: #251513;
+  --eikon-ifrit-rim: #a8473e;
+  --eikon-ifrit-ink: #dfa19a;
+  --eikon-ultima-bg: #1e1928;
+  --eikon-ultima-rim: #8570a8;
+  --eikon-ultima-ink: #cabbe3;
 
   --scrim: rgba(6, 4, 3, 0.86);
 }
@@ -299,7 +299,7 @@ html {
   scroll-padding-top: calc(var(--xvi-header-height, 118px) + 18px);
 }
 
-/* Matte Valisthean Vellum Parchment (Light) — subtle organic vellum warmth, zero grid */
+/* Matte Valisthean Vellum Parchment (Light) — calm single vellum wash, zero grid */
 body {
   background-color: var(--bg-ground);
   color: var(--text-primary);
@@ -308,29 +308,13 @@ body {
   line-height: 1.65;
   min-height: 100vh;
   background-image:
-    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(251, 247, 238, 0.85) 0%, transparent 62%),
-    radial-gradient(circle at 10% 10%, rgba(153, 27, 27, 0.06) 0%, transparent 42%),
-    radial-gradient(circle at 90% 14%, rgba(139, 94, 26, 0.075) 0%, transparent 40%),
-    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(139, 94, 26, 0.055) 0%, transparent 65%),
-    repeating-linear-gradient(
-      115deg,
-      transparent 0 7px,
-      rgba(92, 75, 58, 0.014) 7px 8px
-    );
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(139, 94, 26, 0.06) 0%, transparent 65%);
 }
 
-/* Matte Charcoal-Obsidian Stone-Cloth Slate (Dark) — subtle fine-weave stone cloth, zero grid */
+/* Matte Charcoal-Obsidian Vellum (Dark) — calm single candlelit wash, zero grid */
 .dark body {
   background-image:
-    radial-gradient(ellipse 56% 36% at 14% 6%, rgba(196, 52, 24, 0.17) 0%, transparent 56%),
-    radial-gradient(ellipse 52% 38% at 88% 12%, rgba(56, 52, 98, 0.18) 0%, transparent 58%),
-    radial-gradient(ellipse 68% 36% at 50% 0%, rgba(207, 163, 85, 0.085) 0%, transparent 56%),
-    radial-gradient(ellipse 75% 42% at 50% 100%, rgba(139, 94, 26, 0.07) 0%, transparent 60%),
-    repeating-linear-gradient(
-      115deg,
-      transparent 0 6px,
-      rgba(207, 163, 85, 0.016) 6px 7px
-    );
+    radial-gradient(ellipse 72% 38% at 50% 0%, rgba(207, 163, 85, 0.07) 0%, transparent 60%);
 }
 
 select option {
@@ -352,28 +336,28 @@ iframe[src*='/__/auth/iframe'] {
 }
 
 @layer components {
-/* =========================================================================
-   SHARP BOOK-PLATE FOLIOS (2px corners, Inset Engraved Double Borders
-   & 4-Corner Brass Registration Cross Ticks — pure CSS, zero inline styles)
-   ========================================================================= */
+/* Plain folio borders for reading; engraved double rules for key moments. */
 .xvi-grimoire {
   position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--folio-outer-rule);
   border-radius: 2px;
-  box-shadow:
-    inset 0 0 0 3px var(--folio-gap),
-    inset 0 0 0 4px var(--folio-inner-rule),
-    0 4px 16px var(--folio-shadow);
 }
 
-.xvi-grimoire::after {
+.xvi-grimoire-cutoff {
+  position: relative;
+}
+
+.xvi-grimoire-hero::after,
+.xvi-grimoire-cutoff::after,
+.xvi-boss-card::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  border-radius: 2px;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px var(--folio-gap), inset 0 0 0 4px var(--folio-inner-rule);
   background:
     /* Top-left engraved cross tick */
     linear-gradient(var(--folio-tick), var(--folio-tick)) left 2px top 4px / 11px 1px no-repeat,
@@ -449,9 +433,6 @@ iframe[src*='/__/auth/iframe'] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow:
-    inset 0 0 0 2px var(--bg-header),
-    inset 0 0 0 3px var(--folio-inner-rule);
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
@@ -555,11 +536,10 @@ iframe[src*='/__/auth/iframe'] {
 }
 
 .xvi-boss-card {
+  position: relative;
   background-color: var(--bg-inset);
-  border: 1px solid var(--seal-border);
-  border-top: 3px solid var(--accent-ember);
+  border: 1px solid var(--folio-outer-rule);
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px var(--folio-inner-rule);
 }
 
 /* =========================================================================
@@ -753,10 +733,9 @@ iframe[src*='/__/auth/iframe'] {
 
 .xvi-marginalia {
   background-color: var(--bg-inset);
-  border: 1px solid var(--folio-outer-rule);
-  border-left: 4px solid var(--border-gilded);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-gilded);
   border-radius: 2px;
-  box-shadow: inset 0 0 0 2px var(--bg-inset), inset 0 0 0 3px var(--folio-inner-rule);
 }
 
 .xvi-disclosure {
@@ -808,60 +787,46 @@ iframe[src*='/__/auth/iframe'] {
 }
 }
 
-/* =========================================================================
-   WAX-SEAL CRIMSON TAGS & HAMMERED BRONZE / IRON EIKONIC PLATES (1px sharp)
-   All pairs strictly >= 7.5:1 AA contrast in both Light and Dark themes
-   ========================================================================= */
+/* Matte semantic manuscript badges */
 .xvi-badge-ember {
-  background: linear-gradient(180deg, var(--seal-bg-top) 0%, var(--seal-bg-bot) 100%);
-  color: var(--seal-ink);
+  background-color: var(--accent-ember-soft);
+  color: var(--accent-ember-strong);
   border: 1px solid var(--seal-border);
-  border-radius: 1px;
-  box-shadow:
-    inset 0 0 0 1px var(--seal-inner-glint),
-    0 1px 2px rgba(0, 0, 0, 0.22);
+  border-radius: 2px;
 }
 
 .xvi-badge-gold {
-  background: linear-gradient(180deg, var(--plate-gold-top) 0%, var(--plate-gold-bot) 100%);
+  background-color: var(--accent-gold-soft);
   color: var(--plate-gold-ink);
-  border: 1px solid var(--border-gilded);
-  border-radius: 1px;
-  box-shadow:
-    inset 0 1px 0 var(--plate-gold-glint),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--folio-outer-rule);
+  border-radius: 2px;
 }
 
 .xvi-badge-aether {
-  background: linear-gradient(180deg, var(--plate-aether-top) 0%, var(--plate-aether-bot) 100%);
+  background-color: var(--accent-aether-soft);
   color: var(--plate-aether-ink);
-  border: 1px solid var(--accent-aether-strong);
-  border-radius: 1px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--accent-aether);
+  border-radius: 2px;
 }
 
 .xvi-badge-emerald {
-  background: linear-gradient(180deg, var(--plate-emerald-top) 0%, var(--plate-emerald-bot) 100%);
+  background-color: var(--accent-emerald-soft);
   color: var(--plate-emerald-ink);
   border: 1px solid var(--accent-emerald-strong);
-  border-radius: 1px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
 }
 
 .xvi-badge-neutral {
   background-color: var(--bg-inset);
   color: var(--text-secondary);
-  border: 1px solid var(--border-control);
-  border-radius: 1px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
 }
 
 .xvi-target-highlight {
   box-shadow:
-    inset 0 0 0 3px var(--folio-gap),
-    inset 0 0 0 4px var(--accent-gold),
     0 0 0 2px var(--accent-gold),
-    0 4px 20px rgba(0, 0, 0, 0.28);
+    0 4px 18px var(--folio-shadow);
 }
 
 :focus-visible {
